@@ -23,6 +23,7 @@ const itemVariants = {
 export default function Navbar() {
   const { isMenuOpen, toggleMenu, closeMenu, scrolled } = useApp();
   const { t, language, setLanguage, isTelugu } = useTranslation();
+  const isTe = isTelugu || language === 'te';
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
