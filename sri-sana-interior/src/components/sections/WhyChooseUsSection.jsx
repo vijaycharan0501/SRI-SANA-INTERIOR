@@ -67,14 +67,14 @@ export default function WhyChooseUsSection() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#C2A477]" />
-              <span className="eyebrow text-[#C2A477]">
+              <span className="w-8 h-px bg-[#D5B45B]" />
+              <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#193B80]">
                 {isTe ? 'శ్రీ సానా విశిష్టత' : 'The Sri Sana Distinction'}
               </span>
             </div>
             <h2
               id="why-us-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#292724] leading-tight"
+              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#26313D] leading-tight"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
               {isTe ? 'శ్రీ సానా ఇంటీరియర్స్‌ను ఎందుకు ఎంచుకోవాలి?' : 'Why Homeowners Choose SRI SANA Interiors'}
@@ -85,7 +85,7 @@ export default function WhyChooseUsSection() {
             href="#book-consultation"
             className="btn-outline self-start md:self-auto shrink-0"
           >
-            <span>{isTe ? 'సంప్రదింపు బుక్ చేయండి' : 'Book a Consultation'}</span>
+            <span>{isTe ? 'ప్రాజెక్ట్ ప్రారంభించండి' : 'Start Your Interior Project'}</span>
             <span className="text-xs">→</span>
           </a>
         </div>
@@ -99,17 +99,17 @@ export default function WhyChooseUsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="bg-white border border-[#E8E2D7] p-8 flex flex-col justify-between hover:border-[#1D4ED8]/60 hover:shadow-[0_10px_30px_rgba(6,16,43,0.08)] transition-all duration-300 group rounded-xs relative"
+              className="bg-white border border-[#E8E2D7] p-8 flex flex-col justify-between hover:border-[#193B80] hover:shadow-[0_12px_32px_rgba(25,59,128,0.08)] transition-all duration-300 group rounded-xs relative"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <span
-                    className="font-serif text-3xl font-light text-[#C2A477] group-hover:text-[#1D4ED8] transition-colors"
+                    className="font-serif text-3xl font-light text-[#D5B45B] group-hover:text-[#193B80] transition-colors"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
                     {item.num}
                   </span>
-                  <span className="text-[0.62rem] uppercase tracking-wider font-semibold text-[#1D4ED8] bg-[#E0F2FE] px-2.5 py-1 rounded-xs border border-[#38BDF8]/30">
+                  <span className="text-[0.62rem] uppercase tracking-wider font-bold text-[#193B80] bg-[#42AFC7]/15 px-2.5 py-1 rounded-xs border border-[#42AFC7]/40">
                     {item.highlight}
                   </span>
                 </div>

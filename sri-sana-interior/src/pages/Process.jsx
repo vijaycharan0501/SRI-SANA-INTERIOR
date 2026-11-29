@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import SectionHeading from '@components/ui/SectionHeading';
+import ThreeDToRealitySection from '@components/sections/ThreeDToRealitySection';
 import { PROCESS_STEPS_DETAILED, getWhatsAppUrl } from '@constants/brand';
 import { useApp } from '@context/AppContext';
 import Lightbox from '@components/ui/Lightbox';
@@ -86,20 +87,20 @@ export default function Process() {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(/images/projects/living-rooms/luxury-living-room-tv-unit-arch.jpg)` }}
         />
-        <div className="absolute inset-0 bg-[#06102B]/85 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-[#26313D]/85 backdrop-blur-[2px]" />
         <div className="relative z-10 container-luxury pb-10 sm:pb-16">
-          <p className="eyebrow mb-1 text-[#C2A477]">{isTe ? 'పారదర్శక పని విధానం' : 'Our Complete Turn-Key Working Process'}</p>
-          <span className="w-12 h-0.5 bg-[#C2A477] block mb-3" />
+          <p className="eyebrow mb-1 text-[#D5B45B]">{isTe ? 'పారదర్శక పని విధానం' : 'Our Complete Turn-Key Working Process'}</p>
+          <span className="w-12 h-0.5 bg-[#D5B45B] block mb-3" />
           <h1
             className="font-serif text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-semibold text-white mt-2 leading-[1.15]"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            {isTe ? 'మీ స్థలం నుండి మీ కలల గృహం వరకు' : 'From Your Space to Your Dream Home'}
+            {isTe ? 'మీ దృష్టి నుండి మీ కలల ప్రదేశం వరకు' : 'From Your Vision to Your Dream Space'}
           </h1>
-          <p className="text-white/80 text-xs sm:text-sm md:text-base max-w-2xl mt-3 sm:mt-4 leading-relaxed font-normal">
+          <p className="text-white/85 text-xs sm:text-sm md:text-base max-w-2xl mt-3 sm:mt-4 leading-relaxed font-normal">
             {isTe
-              ? 'శ్రీ సానా ఇంటీరియర్స్‌లో విచారణ, ప్రాథమిక చర్చ, కస్టమర్ ఆసక్తి, సైట్ సందర్శన, 3D డిజైన్, ఆమోదం మరియు పూర్తి ఎగ్జిక్యూషన్‌తో కూడిన 9 దశల స్పష్టమైన ప్రయాణం.'
-              : 'Discover how SRI SANA Interiors operates: starting with customer inquiry and an initial discussion, followed by arranging the site visit, 3D modeling, customer approval, and complete on-site turnkey execution.'}
+              ? 'మీ అవసరాలను అర్థం చేసుకోవడం మరియు 3D కాన్సెప్ట్‌లను అన్వేషించడం నుండి మీ ఆమోదించబడిన డిజైన్‌ను ప్రత్యక్షంగా సాకారం చేయడం వరకు ఒక ఆలోచనాత్మక ఇంటీరియర్ డిజైన్ ప్రయాణాన్ని కనుగొనండి.'
+              : 'Discover a thoughtful interior design journey, from understanding your requirements and exploring 3D concepts to bringing your approved design to life.'}
           </p>
         </div>
       </section>
@@ -270,78 +271,15 @@ export default function Process() {
         </div>
       </section>
 
-      {/* ── 3D DESIGN APPROVAL FEATURE ── */}
-      <section className="section-padding bg-white border-t border-[#E8E0D6]">
-        <div className="container-luxury">
-          <div className="max-w-3xl mb-12">
-            <span className="eyebrow text-[#06102B]">
-              {isTe ? 'పారదర్శక డిజైన్ ప్రక్రియ' : 'The Sri Sana 3D Workflow'}
-            </span>
-            <h2
-              className="font-serif text-2xl sm:text-4xl font-semibold text-[#242424] mt-2 mb-3"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              {isTe
-                ? 'వాస్తవ సైట్ → 3D డిజైన్ ప్రతిపాదన → పూర్తయిన ఇంటీరియర్'
-                : 'Actual Site → 3D Design Proposal → Completed Interior'}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5C5549] leading-relaxed">
-              Customers can review the proposed 3D design and request changes before interior execution starts. If adjustments are needed, our team revises the design and presents it again. Execution proceeds only after customer approval.
-            </p>
-          </div>
+      {/* ── 3D DESIGN TO REALITY PRESENTATION ── */}
+      <ThreeDToRealitySection />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {/* Step 1 */}
-            <div className="bg-[#FAF7F2] border border-[#E8E2D7] p-6 rounded-xs flex flex-col justify-between">
-              <div>
-                <span className="text-[0.65rem] tracking-wider uppercase text-[#C5A46D] font-bold block mb-1">Step 1</span>
-                <h3 className="font-serif text-lg font-semibold text-[#242424] mb-2">Actual Site & Dimensions</h3>
-                <p className="text-xs text-[#5C5549] leading-relaxed mb-4">
-                  On-site laser room survey, structural assessment, and understanding customer lifestyle and functional requirements.
-                </p>
-              </div>
-              <span className="text-[0.7rem] text-[#786957] font-semibold pt-3 border-t border-[#E8E2D7]">
-                ✓ Laser Precision Site Survey
-              </span>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-[#06102B] text-white border-2 border-[#00D2FF]/60 p-6 rounded-xs flex flex-col justify-between shadow-md">
-              <div>
-                <span className="text-[0.65rem] tracking-wider uppercase text-[#00D2FF] font-bold block mb-1">Step 2 (Customer Gate)</span>
-                <h3 className="font-serif text-lg font-semibold text-white mb-2">3D Design Proposal & Review</h3>
-                <p className="text-xs text-white/80 leading-relaxed mb-4">
-                  The team prepares a 3D interior model based on measurements. Customers review the proposed design and can request changes. We revise and present it again until approved.
-                </p>
-              </div>
-              <span className="text-[0.7rem] text-[#00D2FF] font-semibold pt-3 border-t border-white/10">
-                ✓ Review & Revise Before Work Starts
-              </span>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-[#FAF7F2] border border-[#E8E2D7] p-6 rounded-xs flex flex-col justify-between">
-              <div>
-                <span className="text-[0.65rem] tracking-wider uppercase text-[#C5A46D] font-bold block mb-1">Step 3</span>
-                <h3 className="font-serif text-lg font-semibold text-[#242424] mb-2">Completed Interior Handover</h3>
-                <p className="text-xs text-[#5C5549] leading-relaxed mb-4">
-                  Carpentry, modular fabrication, granite, lighting, and finishes executed on-site strictly matching the approved 3D design.
-                </p>
-              </div>
-              <span className="text-[0.7rem] text-[#786957] font-semibold pt-3 border-t border-[#E8E2D7]">
-                ✓ 100% Faithful On-Site Delivery
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── ALL 9 STEPS SUMMARY GRID ── */}
+      {/* ── ALL 10 STEPS SUMMARY GRID ── */}
       <section className="section-padding bg-[#FAF7F2] border-t border-[#E8E0D6]">
         <div className="container-luxury">
           <SectionHeading
             eyebrow={isTe ? 'సంక్షిప్త సారాంశం' : 'Complete Methodology'}
-            title={isTe ? 'తొమ్మిది దశల సమగ్ర వివరణ' : 'Nine Stages at a Glance'}
+            title={isTe ? 'పది దశల సమగ్ర వివరణ' : 'Ten Steps at a Glance'}
             subtitle="Click any stage to examine its detailed scope, deliverables, and timeline."
             align="center"
             className="mb-14"
@@ -438,10 +376,10 @@ export default function Process() {
         </div>
       </section>
 
-      {/* ── FINAL CALL TO ACTION (SECTION 5) ── */}
-      <section className="bg-[#06102B] text-white py-16 sm:py-20 border-t border-[#C2A477]/30">
-        <div className="container-luxury max-w-3xl text-center">
-          <span className="text-xs uppercase tracking-widest text-[#00D2FF] mb-2 block font-semibold">
+      {/* ── FINAL CALL TO ACTION (PART 10) ── */}
+      <section className="bg-[#26313D] text-white py-16 sm:py-20 border-t border-[#D5B45B]/30 relative overflow-hidden">
+        <div className="container-luxury max-w-3xl text-center relative z-10">
+          <span className="text-xs uppercase tracking-widest text-[#42AFC7] mb-2 block font-bold">
             {isTe ? 'మీ ఇంటీరియర్ ప్రయాణాన్ని ప్రారంభించండి' : 'Initial Discussion & Inquiry'}
           </span>
           <h2
@@ -458,15 +396,21 @@ export default function Process() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/contact#book-consultation"
-              className="btn-primary text-xs sm:text-sm px-8 py-3.5"
+              className="btn-primary text-xs sm:text-sm px-8 py-3.5 bg-[#D5B45B] text-[#26313D] hover:bg-white font-bold"
             >
-              {isTe ? 'ప్రాజెక్ట్ చర్చ ప్రారంభించండి' : 'Discuss Your Project'}
+              {isTe ? 'ప్రాజెక్ట్ ప్రారంభించండి' : 'Start Your Interior Project'}
+            </Link>
+            <Link
+              to="/projects"
+              className="px-6 py-3.5 border border-white/40 text-white hover:bg-white hover:text-[#26313D] transition-all text-xs uppercase tracking-wider font-semibold rounded-xs"
+            >
+              {isTe ? 'ప్రాజెక్టులను చూడండి' : 'Explore Our Projects'}
             </Link>
             <a
               href={getWhatsAppUrl('Hello Sri Sana, I would like to inquire about interior design services for my property.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 border border-[#00D2FF]/60 text-[#00D2FF] hover:bg-[#00D2FF] hover:text-[#06102B] transition-colors text-xs uppercase tracking-wider font-semibold rounded-xs"
+              className="px-6 py-3.5 border border-[#42AFC7]/60 text-[#42AFC7] hover:bg-[#42AFC7] hover:text-[#26313D] transition-colors text-xs uppercase tracking-wider font-semibold rounded-xs"
             >
               Chat on WhatsApp 💬
             </a>

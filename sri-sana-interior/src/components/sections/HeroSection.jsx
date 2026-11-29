@@ -225,18 +225,12 @@ export default function HeroSection() {
           {/* Interactive CTA Buttons with Magnetic Glow & Micro-interactions */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
             <a
-              href="#featured-projects"
-              onClick={(e) => {
-                const el = document.getElementById('featured-projects');
-                if (el) {
-                  e.preventDefault();
-                  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-              }}
-              className="relative group inline-flex items-center justify-center gap-3 bg-[#C5A46D] hover:bg-[#B3935D] text-white text-[0.72rem] sm:text-[0.75rem] font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 overflow-hidden transition-all duration-300 shadow-[0_8px_25px_rgba(197,164,109,0.35)] hover:shadow-[0_12px_30px_rgba(197,164,109,0.55)] hover:-translate-y-0.5 text-center cursor-pointer"
+              href="#book-consultation"
+              onClick={handleConsultationClick}
+              className="relative group inline-flex items-center justify-center gap-3 bg-[#D5B45B] hover:bg-[#C2A477] text-[#26313D] text-[0.72rem] sm:text-[0.75rem] font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 overflow-hidden transition-all duration-300 shadow-[0_8px_25px_rgba(213,180,91,0.4)] hover:shadow-[0_12px_30px_rgba(213,180,91,0.6)] hover:-translate-y-0.5 text-center cursor-pointer"
             >
               <span className="relative z-10">
-                {isTelugu ? 'మా ప్రాజెక్టులను అన్వేషించండి' : 'Explore Portfolio'}
+                {isTelugu ? 'ప్రాజెక్ట్ ప్రారంభించండి' : 'Start Your Interior Project'}
               </span>
               <svg
                 className="w-4 h-4 relative z-10 transform group-hover:translate-x-1.5 transition-transform duration-300"
@@ -247,16 +241,22 @@ export default function HeroSection() {
               >
                 <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
             </a>
 
             <a
-              href="#book-consultation"
-              onClick={handleConsultationClick}
-              className="relative group inline-flex items-center justify-center gap-2.5 bg-black/45 hover:bg-[#06102B]/85 border border-white/60 hover:border-[#00D2FF]/80 text-white text-[0.72rem] sm:text-[0.75rem] font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 backdrop-blur-md transition-all duration-300 shadow-[0_8px_25px_rgba(0,0,0,0.4)] hover:shadow-[0_8px_25px_rgba(0,210,255,0.3)] hover:-translate-y-0.5 text-center cursor-pointer"
+              href="#featured-projects"
+              onClick={(e) => {
+                const el = document.getElementById('featured-projects');
+                if (el) {
+                  e.preventDefault();
+                  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+              className="relative group inline-flex items-center justify-center gap-2.5 bg-[#26313D]/70 hover:bg-[#193B80]/90 border border-white/60 hover:border-[#42AFC7] text-white text-[0.72rem] sm:text-[0.75rem] font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 backdrop-blur-md transition-all duration-300 shadow-[0_8px_25px_rgba(0,0,0,0.4)] hover:shadow-[0_8px_25px_rgba(66,175,199,0.3)] hover:-translate-y-0.5 text-center cursor-pointer"
             >
-              <span>{isTelugu ? 'కన్సల్టేషన్ బుక్ చేయండి' : 'Book a Consultation'}</span>
-              <span className="text-xs text-[#00D2FF] group-hover:translate-x-1 transition-transform duration-300">→</span>
+              <span>{isTelugu ? 'మా ప్రాజెక్టులను అన్వేషించండి' : 'Explore Our Projects'}</span>
+              <span className="text-xs text-[#42AFC7] group-hover:translate-x-1 transition-transform duration-300">→</span>
             </a>
           </motion.div>
         </motion.div>

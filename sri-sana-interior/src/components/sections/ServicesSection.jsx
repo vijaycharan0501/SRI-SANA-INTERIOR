@@ -55,19 +55,19 @@ export default function ServicesSection() {
                   onMouseEnter={() => setActiveTab(index)}
                   onClick={() => setActiveTab(index)}
                   className={`py-4 sm:py-4.5 px-3 transition-all duration-300 cursor-pointer group flex items-start justify-between gap-4 ${
-                    isActive ? 'bg-[#F5F1E9] border-l-2 border-[#1D4ED8]' : 'hover:bg-[#F5F1E9]/50'
+                    isActive ? 'bg-[#F5F1E9] border-l-2 border-[#193B80]' : 'hover:bg-[#F5F1E9]/50'
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
                     <span className={`font-serif text-xs font-semibold tracking-wider pt-0.5 transition-colors ${
-                      isActive ? 'text-[#1D4ED8]' : 'text-[#786957]'
+                      isActive ? 'text-[#193B80]' : 'text-[#786957]'
                     }`}>
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <div>
                       <h3
                         className={`font-serif text-base sm:text-lg font-medium transition-colors ${
-                          isActive ? 'text-[#06102B]' : 'text-[#292724]/80 group-hover:text-[#292724]'
+                          isActive ? 'text-[#26313D]' : 'text-[#292724]/80 group-hover:text-[#292724]'
                         }`}
                         style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
                       >
@@ -82,7 +82,7 @@ export default function ServicesSection() {
                   <Link
                     to={service.path}
                     className={`shrink-0 p-1.5 text-xs transition-transform duration-300 ${
-                      isActive ? 'text-[#1D4ED8] translate-x-1' : 'text-[#786957] opacity-0 group-hover:opacity-100'
+                      isActive ? 'text-[#193B80] translate-x-1' : 'text-[#786957] opacity-0 group-hover:opacity-100'
                     }`}
                     aria-label={`View ${service.title}`}
                   >

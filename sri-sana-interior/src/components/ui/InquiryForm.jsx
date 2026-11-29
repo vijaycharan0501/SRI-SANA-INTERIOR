@@ -37,6 +37,8 @@ export default function InquiryForm({ defaultService = '', lightTheme = false })
   const [submitted, setSubmitted] = useState(false);
   const [submissionResult, setSubmissionResult] = useState(null);
 
+  const [submitError, setSubmitError] = useState(null);
+
   const validate = () => {
     const errs = {};
     if (!form.name.trim()) {
@@ -57,12 +59,8 @@ export default function InquiryForm({ defaultService = '', lightTheme = false })
       errs.projectType = 'Please select a project type.';
     }
 
-    if (!form.preferredDate) {
-      errs.preferredDate = 'Please select a preferred date.';
-    }
-
     if (!form.projectLocation.trim()) {
-      errs.projectLocation = 'Project location / locality is required.';
+      errs.projectLocation = 'Property location / locality is required.';
     }
 
     return errs;
@@ -74,10 +72,12 @@ export default function InquiryForm({ defaultService = '', lightTheme = false })
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: null }));
     }
+    if (submitError) setSubmitError(null);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError(null);
     
     // Ensure form values are synced from inputs or state
     const formElement = e.currentTarget;
@@ -85,7 +85,7 @@ export default function InquiryForm({ defaultService = '', lightTheme = false })
     const phoneVal = form.phone.trim() || formElement.elements['phone']?.value?.trim() || '';
     const emailVal = form.email.trim() || formElement.elements['email']?.value?.trim() || '';
     const projectTypeVal = form.projectType || formElement.elements['projectType']?.value || 'Home Interior';
-    const preferredDateVal = form.preferredDate || formElement.elements['preferredDate']?.value || '';
+    const preferredDateVal = form.preferredDate || formElement.elements['preferredDate']?.value || today;
     const preferredTimeVal = form.preferredTime || formElement.elements['preferredTime']?.value || timeSlots[0];
     const projectLocationVal = form.projectLocation.trim() || formElement.elements['projectLocation']?.value?.trim() || '';
     const additionalReqsVal = form.additionalRequirements.trim() || formElement.elements['additionalRequirements']?.value?.trim() || '';
@@ -101,8 +101,7 @@ export default function InquiryForm({ defaultService = '', lightTheme = false })
       errs.email = 'Please enter a valid email address.';
     }
     if (!projectTypeVal) errs.projectType = 'Please select a project type.';
-    if (!preferredDateVal) errs.preferredDate = 'Please select a preferred date.';
-    if (!projectLocationVal) errs.projectLocation = 'Project location / locality is required.';
+    if (!projectLocationVal) errs.projectLocation = 'Property location / locality is required.';
 
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
@@ -125,21 +124,24 @@ export default function InquiryForm({ defaultService = '', lightTheme = false })
       };
 
       const res = await api.submitInquiry(payload);
-      setSubmissionResult(res);
-      setForm(prev => ({
-        ...prev,
-        name: nameVal,
-        phone: phoneVal,
-        projectType: projectTypeVal,
-        preferredDate: preferredDateVal,
-        preferredTime: preferredTimeVal,
-        projectLocation: projectLocationVal,
-      }));
-      setSubmitted(true);
+      if (res && (res.success || res._id || res.id || res.status === 'success')) {
+        setSubmissionResult(res);
+        setForm(prev => ({
+          ...prev,
+          name: nameVal,
+          phone: phoneVal,
+          projectType: projectTypeVal,
+          preferredDate: preferredDateVal,
+          preferredTime: preferredTimeVal,
+          projectLocation: projectLocationVal,
+        }));
+        setSubmitted(true);
+      } else {
+        throw new Error(res?.message || 'Server did not acknowledge inquiry.');
+      }
     } catch (err) {
-      console.warn('API submission notice:', err.message);
-      setSubmissionResult({ success: true, message: 'Consultation request received locally.' });
-      setSubmitted(true);
+      console.error('Inquiry submission error:', err.message);
+      setSubmitError('Unable to connect to the inquiry service at this moment. Please call or WhatsApp us directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -223,6 +225,31 @@ export default function InquiryForm({ defaultService = '', lightTheme = false })
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      {/* Initial Discussion & Site Visit Transparency Note */}
+      <div className={`p-3.5 mb-5 border rounded-xs text-xs leading-relaxed ${
+        lightTheme ? 'bg-[#FAF7F2] border-[#E8E2D7] text-[#5C5549]' : 'bg-[#1F1C18] border-[#3E3830] text-[#C4BBB0]'
+      }`}>
+        <p className="flex items-start gap-2">
+          <span className="text-[#193B80] dark:text-[#D5B45B] font-bold text-sm leading-none">ℹ</span>
+          <span>
+            <strong>How It Works:</strong> We first connect for an initial discussion to understand your requirements, preferences, and project scope. When you are interested in moving forward, our team arranges the property site visit and 3D design modeling.
+          </span>
+        </p>
+      </div>
+
+      {submitError && (
+        <div className="p-3 mb-5 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xs flex items-center justify-between">
+          <span>{submitError}</span>
+          <button
+            type="button"
+            onClick={() => setSubmitError(null)}
+            className="text-red-700 font-bold ml-2 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {/* Full Name */}
         <div>
@@ -370,14 +397,14 @@ export default function InquiryForm({ defaultService = '', lightTheme = false })
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-4 bg-[#06102B] hover:bg-[#C2A477] text-white hover:text-[#06102B] transition-all duration-300 text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-lg disabled:opacity-60"
+          className="w-full py-4 bg-[#26313D] hover:bg-[#D5B45B] text-white hover:text-[#26313D] transition-all duration-300 text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-lg disabled:opacity-60"
         >
-          <span>{isSubmitting ? 'Registering Consultation...' : 'SUBMIT CONSULTATION REQUEST ✓'}</span>
+          <span>{isSubmitting ? 'Registering Your Inquiry...' : 'START YOUR INTERIOR PROJECT →'}</span>
         </button>
       </div>
 
       <p className="text-center text-[0.68rem] text-[#786957] font-normal">
-        No obligations. Our senior design consultants will review your floor plan and connect directly with you.
+        No obligations. Our design team will connect with you to understand your requirements before arranging any site visits.
       </p>
     </form>
   );

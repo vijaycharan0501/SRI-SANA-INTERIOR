@@ -26,27 +26,27 @@ export default function ContactSection() {
             className="lg:col-span-5"
           >
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#C2A477]" />
-              <span className="eyebrow text-[#C2A477]">
-                {isTe ? 'సంప్రదింపు బుక్ చేయండి' : 'BOOK YOUR CONSULTATION'}
+              <span className="w-8 h-px bg-[#D5B45B]" />
+              <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#193B80]">
+                {isTe ? 'ప్రాజెక్ట్ ప్రారంభించండి' : 'START YOUR INTERIOR PROJECT'}
               </span>
             </div>
 
             <h2
               id="contact-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#292724] leading-tight mb-5"
+              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#26313D] leading-tight mb-5"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
               {isTe
-                ? 'మీ కలల స్థలాన్ని కలిసి ప్లాన్ చేద్దాం.'
-                : "Let's Plan Your Dream Space."
+                ? 'మీ కలల ఇంటీరియర్ ప్రాజెక్ట్ ప్రారంభించండి.'
+                : 'Start Your Interior Project With SRI SANA.'
               }
             </h2>
 
-            <p className="text-[0.95rem] text-[#786957] leading-relaxed mb-8 font-normal">
+            <p className="text-[0.95rem] text-[#5C5549] leading-relaxed mb-8 font-normal">
               {isTe
-                ? 'ప్రతి అందమైన స్థలం ఒక సంభాషణతో ప్రారంభమవుతుంది. శ్రీ సానా ఇంటీరియర్స్‌తో సంప్రదింపు బుక్ చేసుకోండి మరియు మీ ఆలోచనలు, ప్రాధాన్యతలు మరియు ప్రాజెక్ట్ అవసరాలను మా బృందంతో పంచుకోండి.'
-                : 'Every beautiful space begins with a conversation. Book a consultation with SRI SANA Interiors and share your ideas, preferences and project requirements with our team.'
+                ? 'మీ ప్రాజెక్ట్ అవసరాలు, స్థల లేఅవుట్ మరియు డిజైన్ ప్రాధాన్యతలను చర్చించడానికి మా డిజైన్ బృందాన్ని సంప్రదించండి. ప్రాథమిక చర్చ తర్వాత, మీరు ముందుకు సాగాలనుకున్నప్పుడు సైట్ విజిట్ మరియు 3D డిజైన్ ప్రపోజల్ ఏర్పాటు చేయబడుతుంది.'
+                : 'Connect with our design team to discuss your project requirements, space layout, and aesthetic preferences. Following our initial discussion, we arrange an on-site property inspection and 3D design proposal when you are ready to proceed.'
               }
             </p>
 

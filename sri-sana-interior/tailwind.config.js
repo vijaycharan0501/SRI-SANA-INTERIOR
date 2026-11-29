@@ -18,11 +18,16 @@ export default {
         // Official SRI SANA Interiors Brand Palette
         navy:         '#06102B',
         'navy-deep':   '#03091E',
-        'royal-blue':  '#1D4ED8',
+        'royal-blue':  '#193B80',
         'royal-dark':  '#0A1C4D',
         cyan:         '#00D2FF',
         'cyan-light':  '#38BDF8',
         'cyan-soft':   '#E0F2FE',
+        // Enhanced Complementary Palette
+        teal:          '#42AFC7',
+        forest:        '#263B35',
+        'soft-gold':   '#D5B45B',
+        graphite:      '#26313D',
       },
       fontFamily: {
         serif:   ["'Playfair Display'", 'Georgia', 'serif'],

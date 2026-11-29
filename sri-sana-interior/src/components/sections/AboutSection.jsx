@@ -38,7 +38,7 @@ export default function AboutSection() {
             <div className="relative">
               {/* Primary Architectural Image */}
               <motion.div
-                className="overflow-hidden bg-[#DED4C5]"
+                className="overflow-hidden bg-[#DED4C5] relative"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -50,11 +50,14 @@ export default function AboutSection() {
                   className="w-full h-[520px] object-cover transition-transform duration-700 hover:scale-103"
                   loading="lazy"
                 />
+                <div className="absolute top-4 left-4 bg-[#26313D]/90 text-white text-[0.6rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#D5B45B]/40">
+                  Studio Atelier & Experience Centre
+                </div>
               </motion.div>
 
               {/* Offset Detail Image (Architectural Fragment) */}
               <motion.div
-                className="hidden sm:block absolute -bottom-10 -right-8 w-56 lg:w-64 overflow-hidden border-8 border-[#F5F1E9] shadow-2xl bg-[#DED4C5]"
+                className="hidden sm:block absolute -bottom-10 -right-8 w-56 lg:w-64 overflow-hidden border-8 border-[#F5F1E9] shadow-2xl bg-[#DED4C5] relative"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -66,6 +69,9 @@ export default function AboutSection() {
                   className="w-full h-44 object-cover"
                   loading="lazy"
                 />
+                <div className="absolute bottom-2 left-2 bg-[#26313D]/90 text-white text-[0.55rem] tracking-wider uppercase px-2 py-0.5 border border-[#D5B45B]/40">
+                  Completed Interior Project
+                </div>
               </motion.div>
 
               {/* Subtle Architectural Corner Accent */}

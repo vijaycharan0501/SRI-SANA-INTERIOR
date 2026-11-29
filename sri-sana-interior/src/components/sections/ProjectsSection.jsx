@@ -90,8 +90,8 @@ export default function ProjectsSection() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`text-[0.68rem] sm:text-xs uppercase tracking-[0.16em] px-4 py-2 sm:py-2.5 transition-all duration-300 rounded-xs whitespace-nowrap cursor-pointer border ${
                   isActive
-                    ? 'bg-[#06102B] text-[#00D2FF] border-[#06102B] font-semibold shadow-sm'
-                    : 'bg-white/80 text-[#6B6B6B] border-[#E8E2D7] hover:border-[#C2A477] hover:text-[#06102B]'
+                    ? 'bg-[#26313D] text-[#D5B45B] border-[#26313D] font-bold shadow-sm'
+                    : 'bg-white/80 text-[#6B6B6B] border-[#E8E2D7] hover:border-[#D5B45B] hover:text-[#26313D]'
                 }`}
               >
                 {isTe ? cat.labelTe : cat.labelEn}
@@ -208,9 +208,9 @@ export default function ProjectsSection() {
         </motion.div>
 
         {/* ── SHOWROOM STUDIO VISIT STRIP ── */}
-        <div className="bg-[#06102B] text-white p-6 sm:p-8 rounded-xs border border-[#C2A477]/30 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-[#26313D] text-white p-6 sm:p-8 rounded-xs border border-[#D5B45B]/30 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
-            <span className="text-[0.65rem] tracking-[0.2em] uppercase text-[#00D2FF] font-semibold block">
+            <span className="text-[0.65rem] tracking-[0.2em] uppercase text-[#42AFC7] font-bold block">
               Experience the Craftsmanship In Person
             </span>
             <h4
@@ -227,15 +227,15 @@ export default function ProjectsSection() {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <a
               href="#book-consultation"
-              className="btn-primary text-xs"
+              className="btn-primary text-xs bg-[#D5B45B] text-[#26313D] hover:bg-white font-bold"
             >
-              Book Studio Consultation
+              Start Project Inquiry
             </a>
             <a
               href="https://maps.app.goo.gl/skxVRWUYu6cQjfUk6"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 border border-[#00D2FF]/60 text-[#00D2FF] hover:bg-[#00D2FF] hover:text-[#06102B] transition-colors text-xs uppercase tracking-wider font-semibold"
+              className="px-5 py-2.5 border border-[#42AFC7]/60 text-[#42AFC7] hover:bg-[#42AFC7] hover:text-[#26313D] transition-colors text-xs uppercase tracking-wider font-semibold"
             >
               Get Directions 📍
             </a>

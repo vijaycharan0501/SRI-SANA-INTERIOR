@@ -2,6 +2,7 @@ import React from 'react';
 import HeroSection from '@components/sections/HeroSection';
 import AboutSection from '@components/sections/AboutSection';
 import ProjectsSection from '@components/sections/ProjectsSection';
+import ThreeDToRealitySection from '@components/sections/ThreeDToRealitySection';
 import ServicesSection from '@components/sections/ServicesSection';
 import WhyChooseUsSection from '@components/sections/WhyChooseUsSection';
 import WhyChooseUs from '@components/sections/WhyChooseUs';
@@ -21,22 +22,25 @@ export default function Home() {
       {/* 3. Featured Interior Design Projects (Digital Showroom) */}
       <ProjectsSection />
 
-      {/* 4. Services Overview (All Seven Architectural Disciplines) */}
+      {/* 4. See Your Space Before It Becomes Reality (3D to Execution) */}
+      <ThreeDToRealitySection />
+
+      {/* 5. Services Overview (All Seven Architectural Disciplines) */}
       <ServicesSection />
 
-      {/* 5. Why Choose SRI SANA Interiors (6 Core Differentiators) */}
+      {/* 6. Why Choose SRI SANA Interiors (6 Core Differentiators) */}
       <WhyChooseUsSection />
 
-      {/* 6. Genuine Customer Feedback (Verified Google Maps Reviews) */}
+      {/* 7. Genuine Customer Feedback (Verified Google Maps Reviews) */}
       <WhyChooseUs />
 
-      {/* 7. Studio Journal & Design Perspectives */}
+      {/* 8. Studio Journal & Design Perspectives */}
       <InsightsSection />
 
-      {/* 8. Studio Location, Google Map & Directions */}
+      {/* 9. Studio Location, Google Map & Directions */}
       <LocationSection />
 
-      {/* 9. Consultation Booking & Lead Generation Platform */}
+      {/* 10. Consultation Booking & Lead Generation Platform */}
       <ContactSection />
     </div>
   );
