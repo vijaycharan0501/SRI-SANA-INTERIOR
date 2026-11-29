@@ -110,7 +110,7 @@ export default function ProcessSection() {
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-[#C2A477]" />
               <span className="eyebrow">
-                {isTe ? 'శ్రీ సానా పని విధానం · పూర్తి టర్న్‌కీ సేవలు' : 'How Sri Sana Operates · Complete Turn-key Process'}
+                {isTe ? 'శ్రీ సానా పని విధానం · వాస్తవ కస్టమర్ ప్రయాణం' : 'How Sri Sana Operates · Authentic Customer Journey'}
               </span>
             </div>
             <h2
@@ -122,8 +122,8 @@ export default function ProcessSection() {
             </h2>
             <p className="text-sm sm:text-base text-[#6B6152] mt-4 leading-relaxed font-normal">
               {isTe
-                ? 'శ్రీ సానా ఇంటీరియర్స్ కేవలం ఒక డిజైన్ సర్వీస్ ప్రొవైడర్ మాత్రమే కాదు. మీ స్థలాన్ని ప్రత్యక్షంగా కొలవడం నుండి 3D డిజైన్ ప్రతిపాదన, మీ ఆమోదం మరియు ఆన్-సైట్ పూర్తి ఎగ్జిక్యూషన్ వరకు ప్రతీ దశను మేమే బాధ్యతగా నిర్వహిస్తాము.'
-                : 'SRI SANA Interiors manages your entire interior journey from the ground up: starting with an on-site property inspection and photorealistic 3D design proposal, followed by customer review and approval, and complete on-site turnkey execution. You inspect and approve your proposed home in 3D before execution begins.'}
+                ? 'శ్రీ సానా ఇంటీరియర్స్ ప్రతి విచారణకూ యాంత్రికంగా కాకుండా, పారదర్శక పద్ధతిలో పనిచేస్తుంది. మొదట మీ అవసరాలను పంచుకున్నాక ప్రాథమిక చర్చ జరుగుతుంది. మీరు మాతో కలిసి పనిచేయడానికి ఆసక్తి కనబరిచిన తర్వాతే సైట్ సందర్శన, కొలతలు, 3D డిజైన్ మరియు మీ ఆమోదంతో పూర్తి ఎగ్జిక్యూషన్ జరుగుతుంది.'
+                : 'At SRI SANA Interiors, every successful home begins with genuine mutual alignment. First, customers contact us to share their interior requirements, followed by an initial discussion to understand expectations and preferences. When the customer is interested in proceeding, our team arranges the property site visit, takes precise measurements, and develops a 3D design proposal for review and approval before execution begins.'}
             </p>
           </div>
 
@@ -133,16 +133,16 @@ export default function ProcessSection() {
               onClick={handleScrollToBooking}
               className="btn-primary text-xs"
             >
-              {isTe ? 'సైట్ విజిట్ బుక్ చేయండి' : 'Book a Site Visit'}
+              {isTe ? 'విచారణ ప్రారంభించండి' : 'Start Project Inquiry'}
             </a>
           </div>
         </div>
 
         {/* ════════════════════════════════════════════════════════════
-            SECTION 2: SEVEN-STAGE STEP-BY-STEP TIMELINE
+            SECTION 2: NINE-STAGE STEP-BY-STEP TIMELINE
         ════════════════════════════════════════════════════════════ */}
         <div className="relative mb-24">
-          {/* Subtle Vertical Connecting Line (Centered on desktop, left on mobile) */}
+          {/* Vertical Connecting Spine (Centered on desktop, left on mobile) */}
           <div className="hidden lg:block absolute left-1/2 top-10 bottom-10 w-0.5 bg-[#DED4C5] -translate-x-1/2 pointer-events-none" />
           <div className="block lg:hidden absolute left-5 top-10 bottom-10 w-0.5 bg-[#DED4C5] pointer-events-none" />
 
@@ -153,10 +153,10 @@ export default function ProcessSection() {
               return (
                 <motion.div
                   key={stage.step}
-                  initial={{ opacity: 0, y: 28 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ duration: 0.5, delay: 0.08 }}
+                  viewport={{ once: true, margin: '-50px' }}
+                  transition={{ duration: 0.45, delay: 0.05 }}
                   className={`relative flex flex-col lg:flex-row items-center gap-6 lg:gap-12 ${
                     isEven ? 'lg:flex-row-reverse' : ''
                   }`}
@@ -204,7 +204,7 @@ export default function ProcessSection() {
                           Stage {stage.step} · {stage.duration}
                         </span>
                         <span className="text-[0.65rem] text-[#786957] font-medium bg-[#F5F1E9] px-2.5 py-0.5 border border-[#E8E2D7]">
-                          Step {idx + 1} of 7
+                          Step {idx + 1} of 9
                         </span>
                       </div>
 
@@ -265,44 +265,44 @@ export default function ProcessSection() {
             </h3>
             <p className="text-xs sm:text-sm text-[#5C5549] leading-relaxed">
               {isTe
-                ? 'ఇంటీరియర్ పనులు ప్రారంభించే ముందు మీరు మీ ఇంటి 3D డిజైన్‌ను ప్రత్యక్షంగా పరిశీలించవచ్చు. మీకు కావలసిన మార్పులను సూచిస్తే, మా బృందం సవరించిన ప్రతిపాదనను తయారు చేసి మళ్ళీ అందిస్తుంది. మీ పూర్తి ఆమోదం లభించిన తర్వాతే మేము ఎగ్జిక్యూషన్ ప్రారంభిస్తాము.'
-                : 'At SRI SANA Interiors, interior execution never begins blindly. You review the proposed 3D design of your home first. If adjustments are requested, our team prepares a revised design proposal and presents it again. Execution proceeds only after you are completely satisfied with the proposed plan.'}
+                ? 'కస్టమర్లకు ప్రతిపాదిత 3D డిజైన్‌ను సమీక్షించే పూర్తి స్వేచ్ఛ ఉంటుంది. ఏవైనా మార్పులు కోరితే, డిజైన్‌ను సవరించి మళ్ళీ అందిస్తారు. కస్టమర్ పూర్తి ఆమోదం తెలిపిన తర్వాతే ఆన్-సైట్ ఇంటీరియర్ ఎగ్జిక్యూషన్ ప్రారంభమవుతుంది.'
+                : 'Customers can review the proposed 3D design and request changes before interior execution starts. If adjustments are requested, the design is revised and presented again. On-site execution proceeds only after customer approval.'}
             </p>
           </div>
 
           {/* 3-Step Visual Progression Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative">
 
-            {/* Step A: Actual Site */}
+            {/* Step A: Site Visit & Measurements */}
             <div className="bg-[#FAF7F2] border border-[#E8E2D7] p-5 rounded-xs flex flex-col justify-between group hover:border-[#C2A477] transition-all">
               <div>
                 <div className="aspect-[16/10] overflow-hidden bg-[#DED4C5] mb-4 relative rounded-2xs">
                   <picture>
-                    <source srcSet="/images/projects/commercial/sri-sana-studio-atelier-showcase.webp" type="image/webp" />
+                    <source srcSet="/images/projects/wooden-interiors/custom-wooden-partition-screen.webp" type="image/webp" />
                     <img
-                      src="/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg"
-                      alt="Actual Site Measurement"
+                      src="/images/projects/wooden-interiors/custom-wooden-partition-screen.jpg"
+                      alt="Site Visit & Measurements"
                       className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500"
                       loading="lazy"
                     />
                   </picture>
                   <div className="absolute top-3 left-3 bg-[#06102B] text-white text-[0.6rem] tracking-wider uppercase px-2.5 py-1 font-semibold">
-                    Step 1 · Site Inspection
+                    1. Property Survey
                   </div>
                 </div>
                 <h4 className="font-serif text-lg font-medium text-[#292724] mb-2">
-                  1. Actual Site & Dimensions
+                  1. Site Visit & Measurements
                 </h4>
                 <p className="text-xs text-[#5C5549] leading-relaxed mb-4">
-                  Laser measurements, architectural structure analysis, room proportions, and in-depth discussion of your family’s lifestyle needs.
+                  Once mutual interest is established, our team visits the property, studies spatial flow, and records precise measurements for 3D modeling.
                 </p>
               </div>
               <div className="pt-3 border-t border-[#E8E2D7] text-[0.68rem] text-[#786957] font-medium flex items-center gap-1.5">
-                <span className="text-[#00D2FF]">✓</span> Laser Precision Survey
+                <span className="text-[#00D2FF]">✓</span> Arranged After Initial Discussion
               </div>
             </div>
 
-            {/* Step B: 3D Design Proposal */}
+            {/* Step B: 3D Design Proposal & Approval */}
             <div className="bg-[#06102B] text-white border-2 border-[#00D2FF]/60 p-5 rounded-xs flex flex-col justify-between shadow-md relative group">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00D2FF] text-[#06102B] text-[0.6rem] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full shadow-xs">
                 Customer Approval Gate
@@ -310,23 +310,23 @@ export default function ProcessSection() {
               <div>
                 <div className="aspect-[16/10] overflow-hidden bg-black/40 mb-4 relative rounded-2xs mt-1">
                   <picture>
-                    <source srcSet="/images/projects/living-rooms/geometric-navy-accent-wall-living.webp" type="image/webp" />
+                    <source srcSet="/images/projects/bedrooms/master-bedroom-arched-fluted-cove.webp" type="image/webp" />
                     <img
-                      src="/images/projects/living-rooms/geometric-navy-accent-wall-living.jpg"
+                      src="/images/projects/bedrooms/master-bedroom-arched-fluted-cove.jpg"
                       alt="3D Design Proposal"
                       className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500"
                       loading="lazy"
                     />
                   </picture>
                   <div className="absolute top-3 left-3 bg-[#00D2FF] text-[#06102B] text-[0.6rem] tracking-wider uppercase px-2.5 py-1 font-bold">
-                    Step 2 · 3D Proposal
+                    2. 3D Model & Review
                   </div>
                 </div>
                 <h4 className="font-serif text-lg font-medium text-white mb-2">
-                  2. 3D Design & Review
+                  2. 3D Design & Approval
                 </h4>
                 <p className="text-xs text-white/80 leading-relaxed mb-4">
-                  The team creates a realistic 3D model of your home. You review every room, laminate, and lighting detail. If changes are requested, we revise and present the proposal again.
+                  Designers prepare a 3D model based on measurements. You review the proposed design. If changes are requested, the design is revised and presented again before execution.
                 </p>
               </div>
               <div className="pt-3 border-t border-white/10 text-[0.68rem] text-[#00D2FF] font-semibold flex items-center gap-1.5">
@@ -334,7 +334,7 @@ export default function ProcessSection() {
               </div>
             </div>
 
-            {/* Step C: Completed Interior */}
+            {/* Step C: Complete Interior Execution */}
             <div className="bg-[#FAF7F2] border border-[#E8E2D7] p-5 rounded-xs flex flex-col justify-between group hover:border-[#C2A477] transition-all">
               <div>
                 <div className="aspect-[16/10] overflow-hidden bg-[#DED4C5] mb-4 relative rounded-2xs">
@@ -348,18 +348,18 @@ export default function ProcessSection() {
                     />
                   </picture>
                   <div className="absolute top-3 left-3 bg-[#06102B] text-white text-[0.6rem] tracking-wider uppercase px-2.5 py-1 font-semibold">
-                    Step 3 · Handover
+                    3. Turnkey Handover
                   </div>
                 </div>
                 <h4 className="font-serif text-lg font-medium text-[#292724] mb-2">
-                  3. Completed Interior Handover
+                  3. Execution & Project Handover
                 </h4>
                 <p className="text-xs text-[#5C5549] leading-relaxed mb-4">
-                  After your formal approval, complete carpentry, granite, false ceiling, and lighting work is executed on-site to match the approved 3D design precisely.
+                  Materials are curated, and the approved interior work (modular carpentry, granite, lighting, finishes) is completed on-site to match the approved 3D design.
                 </p>
               </div>
               <div className="pt-3 border-t border-[#E8E2D7] text-[0.68rem] text-[#786957] font-medium flex items-center gap-1.5">
-                <span className="text-[#00D2FF]">✓</span> 100% Faithful Execution
+                <span className="text-[#00D2FF]">✓</span> 100% Faithful Execution & Completion
               </div>
             </div>
 
@@ -368,14 +368,14 @@ export default function ProcessSection() {
           {/* Business Transparency Note */}
           <div className="mt-8 pt-6 border-t border-[#E8E2D7] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#786957]">
             <p className="italic">
-              * Design revisions and proposals are carefully coordinated directly with our principal designers based on agreed project scope.
+              * Design proposals and project planning are structured directly with our design leads based on your property dimensions and agreed project scope.
             </p>
             <a
               href="#book-consultation"
               onClick={handleScrollToBooking}
               className="text-[#06102B] hover:text-[#C2A477] font-semibold uppercase tracking-wider shrink-0 transition-colors"
             >
-              Discuss 3D Design Process →
+              Discuss Your Project With Us →
             </a>
           </div>
         </div>
@@ -460,7 +460,7 @@ export default function ProcessSection() {
 
           <div className="relative z-10 max-w-2xl">
             <span className="text-[0.68rem] tracking-[0.2em] uppercase text-[#00D2FF] font-semibold block mb-2">
-              {isTe ? 'మీ ఇంటీరియర్ ప్రయాణాన్ని ప్రారంభించండి' : 'Personalised Consultation & Site Visit'}
+              {isTe ? 'మీ ఇంటీరియర్ ప్రయాణాన్ని ప్రారంభించండి' : 'Initial Discussion & Inquiry'}
             </span>
 
             <h3
@@ -472,8 +472,8 @@ export default function ProcessSection() {
 
             <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-8 font-normal">
               {isTe
-                ? 'సైట్ విజిట్‌తో ప్రారంభించండి మరియు మా బృందానికి మీ అవసరాలను వివరించండి. ఎగ్జిక్యూషన్ ముందుకు తీసుకెళ్లే ముందు మీ ప్రతిపాదిత ఇంటీరియర్ డిజైన్‌ను 3Dలో పూర్తిగా అన్వేషించండి.'
-                : 'Start with a site visit and let our team understand your requirements. Explore your proposed interior design in 3D before moving forward with execution.'}
+                ? 'మా బృందాన్ని సంప్రదించి మీ ఇంటీరియర్ అవసరాలను తెలియజేయండి. ప్రాథమిక చర్చ తర్వాత, మీరు ముందుకు సాగడానికి ఆసక్తి చూపినప్పుడు సైట్ విజిట్ మరియు 3D డిజైన్ ప్లానింగ్ ఏర్పాటు చేయబడుతుంది.'
+                : 'Connect with our team to share your interior design requirements. After an initial discussion to understand your expectations, and when you are interested in moving forward, our team arranges a detailed site visit and develops your 3D design proposal.'}
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -482,11 +482,11 @@ export default function ProcessSection() {
                 onClick={handleScrollToBooking}
                 className="btn-primary text-xs sm:text-sm px-7 py-3.5 shadow-lg"
               >
-                {isTe ? 'సైట్ విజిట్ బుక్ చేయండి' : 'Book a Site Visit'}
+                {isTe ? 'ప్రాజెక్ట్ చర్చ ప్రారంభించండి' : 'Discuss Your Project'}
               </a>
 
               <a
-                href={getWhatsAppUrl('Hello Sri Sana, I want to book a site visit to discuss my home interior requirements.')}
+                href={getWhatsAppUrl('Hello Sri Sana, I would like to inquire about interior design services for my property.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 border border-[#00D2FF]/60 text-[#00D2FF] hover:bg-[#00D2FF] hover:text-[#06102B] transition-all text-xs uppercase tracking-wider font-semibold rounded-xs"

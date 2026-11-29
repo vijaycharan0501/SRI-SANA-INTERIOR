@@ -98,8 +98,8 @@ export default function Process() {
           </h1>
           <p className="text-white/80 text-xs sm:text-sm md:text-base max-w-2xl mt-3 sm:mt-4 leading-relaxed font-normal">
             {isTe
-              ? 'శ్రీ సానా ఇంటీరియర్స్‌లో సైట్ కొలతలు, 3D డిజైన్ ప్రతిపాదన, కస్టమర్ ఆమోదం మరియు ఆన్-సైట్ పూర్తి ఎగ్జిక్యూషన్‌తో కూడిన 7 దశల ప్రయాణం.'
-              : 'Discover how SRI SANA Interiors operates: from initial site inspection and photorealistic 3D visualization to customer review, material curation, and complete on-site turnkey execution.'}
+              ? 'శ్రీ సానా ఇంటీరియర్స్‌లో విచారణ, ప్రాథమిక చర్చ, కస్టమర్ ఆసక్తి, సైట్ సందర్శన, 3D డిజైన్, ఆమోదం మరియు పూర్తి ఎగ్జిక్యూషన్‌తో కూడిన 9 దశల స్పష్టమైన ప్రయాణం.'
+              : 'Discover how SRI SANA Interiors operates: starting with customer inquiry and an initial discussion, followed by arranging the site visit, 3D modeling, customer approval, and complete on-site turnkey execution.'}
           </p>
         </div>
       </section>
@@ -336,12 +336,12 @@ export default function Process() {
         </div>
       </section>
 
-      {/* ── ALL 7 STEPS SUMMARY GRID ── */}
+      {/* ── ALL 9 STEPS SUMMARY GRID ── */}
       <section className="section-padding bg-[#FAF7F2] border-t border-[#E8E0D6]">
         <div className="container-luxury">
           <SectionHeading
             eyebrow={isTe ? 'సంక్షిప్త సారాంశం' : 'Complete Methodology'}
-            title={isTe ? 'ఏడు దశల సమగ్ర వివరణ' : 'Seven Stages at a Glance'}
+            title={isTe ? 'తొమ్మిది దశల సమగ్ర వివరణ' : 'Nine Stages at a Glance'}
             subtitle="Click any stage to examine its detailed scope, deliverables, and timeline."
             align="center"
             className="mb-14"
@@ -442,7 +442,7 @@ export default function Process() {
       <section className="bg-[#06102B] text-white py-16 sm:py-20 border-t border-[#C2A477]/30">
         <div className="container-luxury max-w-3xl text-center">
           <span className="text-xs uppercase tracking-widest text-[#00D2FF] mb-2 block font-semibold">
-            {isTe ? 'మీ ఇంటీరియర్ ప్రయాణాన్ని ప్రారంభించండి' : 'Personalised Consultation & Site Visit'}
+            {isTe ? 'మీ ఇంటీరియర్ ప్రయాణాన్ని ప్రారంభించండి' : 'Initial Discussion & Inquiry'}
           </span>
           <h2
             className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold mb-4 text-white"
@@ -452,18 +452,18 @@ export default function Process() {
           </h2>
           <p className="text-xs sm:text-sm md:text-base text-white/80 max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
             {isTe
-              ? 'సైట్ విజిట్‌తో ప్రారంభించండి మరియు మా బృందానికి మీ అవసరాలను వివరించండి. ఎగ్జిక్యూషన్ ముందుకు తీసుకెళ్లే ముందు మీ ప్రతిపాదిత ఇంటీరియర్ డిజైన్‌ను 3Dలో పూర్తిగా అన్వేషించండి.'
-              : 'Start with a site visit and let our team understand your requirements. Explore your proposed interior design in 3D before moving forward with execution.'}
+              ? 'మా బృందాన్ని సంప్రదించి మీ ఇంటీరియర్ అవసరాలను తెలియజేయండి. ప్రాథమిక చర్చ తర్వాత, మీరు ముందుకు సాగడానికి ఆసక్తి చూపినప్పుడు సైట్ విజిట్ మరియు 3D డిజైన్ ప్లానింగ్ ఏర్పాటు చేయబడుతుంది.'
+              : 'Connect with our team to share your interior design requirements. After an initial discussion to understand your expectations, and when you are interested in moving forward, our team arranges a detailed site visit and develops your 3D design proposal.'}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/contact#book-consultation"
               className="btn-primary text-xs sm:text-sm px-8 py-3.5"
             >
-              {isTe ? 'సైట్ విజిట్ బుక్ చేయండి' : 'Book a Site Visit'}
+              {isTe ? 'ప్రాజెక్ట్ చర్చ ప్రారంభించండి' : 'Discuss Your Project'}
             </Link>
             <a
-              href={getWhatsAppUrl('Hello Sri Sana, I want to book a site visit to discuss my home interior requirements.')}
+              href={getWhatsAppUrl('Hello Sri Sana, I would like to inquire about interior design services for my property.')}
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3.5 border border-[#00D2FF]/60 text-[#00D2FF] hover:bg-[#00D2FF] hover:text-[#06102B] transition-colors text-xs uppercase tracking-wider font-semibold rounded-xs"
