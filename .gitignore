@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Production build outputs
+dist/
+**/dist/
+dist-ssr/
+**/dist-ssr/
+
+# Environment and sensitive credentials
+.env
+**/.env
+.env*.local
+
+# Runtime logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor and OS system files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Temporary scratch and experiment directory
+scratch/
+
+# Backend uploads directory
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Master uncompressed video files (>100MB exceeds GitHub push limits)
+# Note: Full HD web-optimized versions (luxury-villa-banner-web.mp4 & interior-walkthrough.mp4) are tracked
+sri-sana-interior/public/video/document interior.mp4
+sri-sana-interior/public/videos/luxury-villa-banner-4k.mp4

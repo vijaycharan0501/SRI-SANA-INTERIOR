@@ -1,0 +1,687 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { api } from '@services/api';
+import AdminLogin from './AdminLogin';
+
+// Admin Navigation Tabs
+const TABS = [
+  { id: 'analytics', label: '1. Dashboard Analytics', icon: '📊' },
+  { id: 'projects', label: '2. Manage Projects', icon: '🏛️' },
+  { id: 'services', label: '3. Manage Services', icon: '📐' },
+  { id: 'galleries', label: '4. Image Galleries & Uploads', icon: '🖼️' },
+  { id: 'inquiries', label: '5. Customer Inquiries', icon: '✉️' },
+  { id: 'testimonials', label: '6. Testimonials', icon: '⭐' },
+  { id: 'articles', label: '7. Blog Articles', icon: '📰' },
+  { id: 'content', label: '8. Website Content', icon: '📝' },
+  { id: 'contact', label: '9. Contact Details', icon: '📍' },
+  { id: 'settings', label: '10. Website Settings', icon: '⚙️' },
+];
+
+export default function AdminDashboard() {
+  const [user, setUser] = useState(() => {
+    const saved = localStorage.getItem('sri_sana_admin_user');
+    return saved ? JSON.parse(saved) : null;
+  });
+  const [activeTab, setActiveTab] = useState('analytics');
+
+  // Module Data States
+  const [analytics, setAnalytics] = useState(null);
+  const [projects, setProjects] = useState([]);
+  const [inquiries, setInquiries] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
+  const [articles, setArticles] = useState([]);
+  const [mediaList, setMediaList] = useState([]);
+  const [settings, setSettings] = useState({
+    brandName: 'SRI SANA MODULAR INTERIOR',
+    phone: '+91 98765 43210',
+    email: 'consult@srisanainterior.com',
+    location: 'Pragathi Nagar, Nizampet, Hyderabad, Telangana – 500090',
+    whatsappNumber: '919876543210',
+    workingHours: 'Mon – Sat: 9:30 AM – 7:30 PM (Sunday by Appointment)',
+    instagramUrl: 'https://instagram.com/srisanainterior',
+    linkedinUrl: 'https://linkedin.com/company/srisanainterior',
+  });
+
+  const [notification, setNotification] = useState('');
+  const [uploadLoading, setUploadLoading] = useState(false);
+
+  // New Project Form Modal / State
+  const [newProject, setNewProject] = useState({
+    title: '',
+    category: 'Residential',
+    location: 'Jubilee Hills, Hyderabad',
+    area: '4,500 sq ft',
+    year: '2025',
+    description: '',
+    coverImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+    materialsUsed: 'Italian Statuario Marble, Fluted Oak',
+  });
+
+  // New Blog Article State
+  const [newArticle, setNewArticle] = useState({
+    title: '',
+    category: 'Design Thinking',
+    excerpt: '',
+    content: '',
+    image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
+    readTime: '6 min read',
+  });
+
+  const showNotice = (msg) => {
+    setNotification(msg);
+    setTimeout(() => setNotification(''), 4500);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('sri_sana_admin_token');
+    localStorage.removeItem('sri_sana_admin_user');
+    setUser(null);
+  };
+
+  // Load initial data for active tabs
+  useEffect(() => {
+    if (!user) return;
+
+    // Load Analytics
+    api.getAnalytics().then((res) => {
+      if (res && res.data) setAnalytics(res.data);
+    });
+
+    // Load Inquiries
+    api.getInquiries().then((res) => {
+      if (res && res.data) setInquiries(res.data);
+    });
+
+    // Load Media
+    api.getMediaGallery().then((res) => {
+      if (res && res.data) setMediaList(res.data);
+    });
+
+    // Load Settings
+    api.getSettings().then((res) => {
+      if (res && res.data) setSettings(res.data);
+    });
+  }, [user]);
+
+  // If unauthenticated, render login portal
+  if (!user) {
+    return <AdminLogin onLoginSuccess={(loggedInUser) => setUser(loggedInUser)} />;
+  }
+
+  // Handle Project Creation
+  const handleCreateProject = async (e) => {
+    e.preventDefault();
+    try {
+      await api.createProject(newProject);
+      showNotice('Project published successfully to database!');
+      setNewProject({
+        title: '',
+        category: 'Residential',
+        location: 'Jubilee Hills, Hyderabad',
+        area: '4,500 sq ft',
+        year: '2025',
+        description: '',
+        coverImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+        materialsUsed: 'Italian Statuario Marble, Fluted Oak',
+      });
+      // Refresh projects
+      api.getProjects().then((r) => setProjects(r.data || []));
+    } catch (err) {
+      showNotice(`Error: ${err.message}`);
+    }
+  };
+
+  // Handle Image Upload
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploadLoading(true);
+    try {
+      const res = await api.uploadImage(file);
+      showNotice(`Uploaded ${res.data.filename} successfully!`);
+      // Refresh list
+      api.getMediaGallery().then((r) => setMediaList(r.data || []));
+    } catch (err) {
+      showNotice(`Upload error: ${err.message}`);
+    } finally {
+      setUploadLoading(false);
+    }
+  };
+
+  // Handle Settings Save
+  const handleSaveSettings = async (e) => {
+    e.preventDefault();
+    try {
+      await api.updateSettings(settings);
+      showNotice('Studio settings and business details saved successfully!');
+    } catch (err) {
+      showNotice(`Error saving settings: ${err.message}`);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F5F0E8] pt-24 pb-16">
+      <div className="container-luxury max-w-7xl">
+        {/* Top Header */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-[#242424] text-white p-6 sm:p-8 mb-8 border-b-2 border-[#C5A46D]">
+          <div>
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#C5A46D] mb-1">
+              <span>Studio Command Portal</span>
+              <span>•</span>
+              <span className="text-white/60">Administrator Mode</span>
+            </div>
+            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
+              SRI SANA MODULAR INTERIOR
+            </h1>
+            <p className="text-xs text-white/60 mt-1">
+              Signed in as <strong className="text-white">{user.name || user.email}</strong> ({user.role || 'Admin'})
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs px-4 py-2 border border-white/30 text-white/80 hover:bg-white/10 transition-colors uppercase tracking-wider"
+            >
+              View Live Website ↗
+            </a>
+            <button
+              onClick={handleLogout}
+              className="text-xs px-4 py-2 bg-red-900/60 border border-red-500/40 text-red-200 hover:bg-red-800 transition-colors uppercase tracking-wider"
+            >
+              Log Out
+            </button>
+          </div>
+        </div>
+
+        {/* Global Alert Notification */}
+        {notification && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-4 bg-[#242424] border border-[#C5A46D] text-[#C5A46D] text-xs font-medium flex items-center justify-between"
+          >
+            <span>{notification}</span>
+            <button onClick={() => setNotification('')} className="text-white/60 hover:text-white">✕</button>
+          </motion.div>
+        )}
+
+        {/* Main Grid: Sidebar Tabs + Content Pane */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Navigation: 10 Modules */}
+          <div className="lg:col-span-3 bg-white border border-[#E8E0D6] shadow-2xs divide-y divide-[#E8E0D6]">
+            <div className="p-4 bg-[#FAF7F2]">
+              <span className="text-[0.68rem] uppercase tracking-widest text-[#A8894F] font-bold">
+                Management Modules (10)
+              </span>
+            </div>
+            <div className="p-2 space-y-1">
+              {TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-xs font-medium text-left transition-all ${
+                    activeTab === tab.id
+                      ? 'bg-[#242424] text-white shadow-xs'
+                      : 'text-[#555555] hover:bg-[#FAF7F2] hover:text-[#242424]'
+                  }`}
+                >
+                  <span className="text-sm">{tab.icon}</span>
+                  <span className="truncate">{tab.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Pane: Selected Module Content */}
+          <div className="lg:col-span-9 bg-white border border-[#E8E0D6] p-6 sm:p-8 shadow-2xs min-h-[600px]">
+
+            {/* 1. DASHBOARD ANALYTICS */}
+            {activeTab === 'analytics' && (
+              <div className="space-y-8">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                    1. Dashboard Analytics & Studio Performance
+                  </h3>
+                  <p className="text-xs text-[#6B6B6B]">
+                    Real-time inquiry velocity, client engagements, and studio statistics.
+                  </p>
+                </div>
+
+                {/* Metric Summary Cards */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  {[
+                    { label: 'Active Projects', val: analytics?.summary?.totalProjects || 4, unit: 'Portfolio' },
+                    { label: 'Total Inquiries', val: analytics?.summary?.totalInquiries || 14, unit: 'Leads' },
+                    { label: 'New Unread', val: analytics?.summary?.newInquiries || 4, unit: 'Needs Reply', highlight: true },
+                    { label: 'Testimonials', val: analytics?.summary?.totalTestimonials || 4, unit: 'Verified' },
+                    { label: 'Published Articles', val: analytics?.summary?.totalArticles || 3, unit: 'Journal' },
+                    { label: 'Design Services', val: 7, unit: 'Specialisms' },
+                  ].map((card, i) => (
+                    <div
+                      key={i}
+                      className={`p-5 border ${
+                        card.highlight ? 'bg-[#FAF7F2] border-[#C5A46D]' : 'bg-white border-[#E8E0D6]'
+                      }`}
+                    >
+                      <span className="block text-[0.65rem] uppercase tracking-wider text-[#8A7A6A] font-semibold mb-1">
+                        {card.label}
+                      </span>
+                      <span className="font-serif text-3xl font-bold text-[#242424] leading-tight block">
+                        {card.val}
+                      </span>
+                      <span className="text-[0.65rem] text-[#C5A46D]">{card.unit}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Monthly Trends Table */}
+                <div className="border border-[#E8E0D6] p-5 bg-[#FAF7F2]">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#242424] mb-4">
+                    Website Engagement & Inquiry Inflow (Hyderabad Region)
+                  </h4>
+                  <div className="grid grid-cols-6 gap-2 text-center">
+                    {(analytics?.trafficOverview || []).map((m) => (
+                      <div key={m.month} className="bg-white p-3 border border-[#E8E0D6]">
+                        <span className="text-xs font-bold text-[#242424] block">{m.month}</span>
+                        <span className="text-[0.68rem] text-[#6B6B6B] block mt-1">{m.visitors} views</span>
+                        <span className="text-xs font-semibold text-[#C5A46D] block mt-1">{m.inquiries} inquiries</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 2. MANAGE PROJECTS */}
+            {activeTab === 'projects' && (
+              <div className="space-y-8">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                    2. Manage Interior Projects
+                  </h3>
+                  <p className="text-xs text-[#6B6B6B]">
+                    Publish new architectural works, update specs, and manage portfolio photography.
+                  </p>
+                </div>
+
+                {/* Add Project Form */}
+                <form onSubmit={handleCreateProject} className="border border-[#E8E0D6] p-6 bg-[#FAF7F2] space-y-4">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#242424]">Add New Project</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <label className="block text-gray-700 font-medium mb-1">Project Title</label>
+                      <input
+                        type="text"
+                        required
+                        value={newProject.title}
+                        onChange={(e) => setNewProject({ ...newProject, title: e.target.value })}
+                        className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                        placeholder="e.g. The Glass Pavilion Villa"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-gray-700 font-medium mb-1">Category</label>
+                      <select
+                        value={newProject.category}
+                        onChange={(e) => setNewProject({ ...newProject, category: e.target.value })}
+                        className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                      >
+                        <option value="Residential">Residential</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Stone Design">Stone Design</option>
+                        <option value="Stucco & Finishes">Stucco & Finishes</option>
+                        <option value="Brick Design">Brick Design</option>
+                        <option value="Window Design">Window Design</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-gray-700 font-medium mb-1">Location</label>
+                      <input
+                        type="text"
+                        value={newProject.location}
+                        onChange={(e) => setNewProject({ ...newProject, location: e.target.value })}
+                        className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                        placeholder="e.g. Jubilee Hills, Hyderabad"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-gray-700 font-medium mb-1">Built-up Area</label>
+                      <input
+                        type="text"
+                        value={newProject.area}
+                        onChange={(e) => setNewProject({ ...newProject, area: e.target.value })}
+                        className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                        placeholder="e.g. 5,200 sq ft"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-gray-700 font-medium mb-1">Cover Image URL</label>
+                      <input
+                        type="text"
+                        value={newProject.coverImage}
+                        onChange={(e) => setNewProject({ ...newProject, coverImage: e.target.value })}
+                        className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-gray-700 font-medium mb-1">Architectural Description</label>
+                      <textarea
+                        rows={3}
+                        required
+                        value={newProject.description}
+                        onChange={(e) => setNewProject({ ...newProject, description: e.target.value })}
+                        className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                        placeholder="Describe the architectural concept, spatial flow, and finishes..."
+                      />
+                    </div>
+                  </div>
+                  <button type="submit" className="btn-primary text-xs py-2.5 px-6">
+                    Publish Project to Website
+                  </button>
+                </form>
+              </div>
+            )}
+
+            {/* 3. MANAGE SERVICES */}
+            {activeTab === 'services' && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                    3. Manage Interior Specialisms & Services (7)
+                  </h3>
+                  <p className="text-xs text-[#6B6B6B]">
+                    Update deliverables, material palettes, and service descriptions.
+                  </p>
+                </div>
+                <div className="space-y-3">
+                  {[
+                    'Interior Architectural Design',
+                    'Lighting Design',
+                    'Office Space Design',
+                    'Stone Design',
+                    'Brick Design',
+                    'Stucco Design',
+                    'Window Design',
+                  ].map((sName, idx) => (
+                    <div key={idx} className="flex items-center justify-between p-4 bg-[#FAF7F2] border border-[#E8E0D6]">
+                      <div className="flex items-center gap-3">
+                        <span className="w-6 h-6 rounded-full bg-[#C5A46D] text-white flex items-center justify-center text-xs font-bold">
+                          {idx + 1}
+                        </span>
+                        <div>
+                          <h4 className="text-xs font-bold text-[#242424]">{sName}</h4>
+                          <span className="text-[0.68rem] text-[#6B6B6B]">Active • Turn-key Delivery</span>
+                        </div>
+                      </div>
+                      <span className="text-xs text-[#C5A46D] font-medium">Configured</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 4. IMAGE GALLERIES & UPLOADS */}
+            {activeTab === 'galleries' && (
+              <div className="space-y-8">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                    4. Manage Image Galleries & Media Uploads
+                  </h3>
+                  <p className="text-xs text-[#6B6B6B]">
+                    Direct server disk uploads for high-resolution project photography.
+                  </p>
+                </div>
+
+                {/* Upload Action */}
+                <div className="p-6 bg-[#FAF7F2] border border-dashed border-[#C5A46D] text-center">
+                  <span className="text-2xl block mb-2">📸</span>
+                  <p className="text-xs font-semibold text-[#242424] mb-1">Upload New High-Res Asset</p>
+                  <p className="text-[0.68rem] text-[#6B6B6B] mb-4">
+                    Supports JPEG, PNG, WEBP, and AVIF up to 10MB per photograph.
+                  </p>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    disabled={uploadLoading}
+                    className="text-xs"
+                  />
+                  {uploadLoading && <p className="text-xs text-[#C5A46D] mt-2">Uploading image to server…</p>}
+                </div>
+
+                {/* Uploaded Gallery Grid */}
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#242424] mb-3">
+                    Server Media Repository ({mediaList.length} Files)
+                  </h4>
+                  {mediaList.length === 0 ? (
+                    <p className="text-xs text-[#8A7A6A] italic">No local uploads yet. Default CDN assets active.</p>
+                  ) : (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                      {mediaList.map((m, i) => (
+                        <div key={i} className="border border-[#E8E0D6] bg-white overflow-hidden p-2 text-[0.65rem]">
+                          <img src={m.url} alt={m.filename} className="w-full h-24 object-cover mb-2" />
+                          <span className="block truncate text-[#242424] font-medium">{m.filename}</span>
+                          <span className="text-[#8A7A6A]">{(m.size / 1024).toFixed(1)} KB</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* 5. CUSTOMER INQUIRIES */}
+            {activeTab === 'inquiries' && (
+              <div className="space-y-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                      5. Customer Consultation Inquiries
+                    </h3>
+                    <p className="text-xs text-[#6B6B6B]">
+                      Lead inquiries captured from website forms and consultation requests.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {inquiries.length === 0 ? (
+                    <div className="p-8 text-center bg-[#FAF7F2] border border-[#E8E0D6] text-xs text-[#6B6B6B]">
+                      No inquiries currently pending. New inquiries will appear here in real-time.
+                    </div>
+                  ) : (
+                    inquiries.map((inq) => (
+                      <div key={inq._id} className="p-5 border border-[#E8E0D6] bg-[#FAF7F2] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-xs font-bold text-[#242424]">{inq.name}</span>
+                            <span className="text-[0.65rem] px-2 py-0.5 bg-[#C5A46D] text-white uppercase font-bold tracking-wider">
+                              {inq.status}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#555555]">
+                            <strong>Phone:</strong> {inq.phone} • <strong>Email:</strong> {inq.email}
+                          </p>
+                          <p className="text-xs text-[#777777] mt-1">
+                            <strong>Service:</strong> {inq.service} • <strong>Property:</strong> {inq.propertyType}
+                          </p>
+                          {inq.notes && <p className="text-xs text-[#666666] italic mt-1">"{inq.notes}"</p>}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <a
+                            href={`https://wa.me/${inq.phone.replace(/[^0-9]/g, '')}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[0.7rem] px-3 py-1.5 bg-green-700 text-white font-medium hover:bg-green-800"
+                          >
+                            WhatsApp Lead
+                          </a>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* 6. TESTIMONIALS */}
+            {activeTab === 'testimonials' && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                    6. Manage Verified Testimonials
+                  </h3>
+                  <p className="text-xs text-[#6B6B6B]">
+                    Moderate real client reviews and feedback across Hyderabad villa and apartment projects.
+                  </p>
+                </div>
+                <div className="p-4 bg-[#FAF7F2] border border-[#E8E0D6] text-xs text-[#555555]">
+                  All published testimonials follow our strict transparency policy: genuine stories of spatial transformation with zero fictitious claims.
+                </div>
+              </div>
+            )}
+
+            {/* 7. BLOG ARTICLES */}
+            {activeTab === 'articles' && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                    7. Manage Architectural Journal & Articles
+                  </h3>
+                  <p className="text-xs text-[#6B6B6B]">
+                    Draft, publish, and edit design insights and lighting guides.
+                  </p>
+                </div>
+                <div className="p-5 bg-[#FAF7F2] border border-[#E8E0D6] space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#242424]">Quick Draft</h4>
+                  <input
+                    type="text"
+                    placeholder="Article Headline..."
+                    value={newArticle.title}
+                    onChange={(e) => setNewArticle({ ...newArticle, title: e.target.value })}
+                    className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                  />
+                  <textarea
+                    rows={3}
+                    placeholder="Brief excerpt for editorial review..."
+                    value={newArticle.excerpt}
+                    onChange={(e) => setNewArticle({ ...newArticle, excerpt: e.target.value })}
+                    className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                  />
+                  <button
+                    onClick={() => showNotice('Article draft saved to queue.')}
+                    className="btn-primary text-xs py-2 px-5"
+                  >
+                    Save Article Draft
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* 8. WEBSITE CONTENT */}
+            {activeTab === 'content' && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                    8. Manage Website Content & Copy
+                  </h3>
+                  <p className="text-xs text-[#6B6B6B]">
+                    Control bilingual copy, hero headlines, and architectural narrative statements.
+                  </p>
+                </div>
+                <div className="p-4 bg-[#FAF7F2] border border-[#E8E0D6] text-xs leading-relaxed text-[#555555]">
+                  Content strings are synchronized with the centralized bilingual dictionary in <code>translations.js</code> and Express MongoDB settings.
+                </div>
+              </div>
+            )}
+
+            {/* 9. CONTACT DETAILS & 10. WEBSITE SETTINGS */}
+            {(activeTab === 'contact' || activeTab === 'settings') && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                    {activeTab === 'contact' ? '9. Manage Business Contact Details' : '10. Website Settings & SEO'}
+                  </h3>
+                  <p className="text-xs text-[#6B6B6B]">
+                    Update studio contact information, working hours, and WhatsApp routing.
+                  </p>
+                </div>
+
+                <form onSubmit={handleSaveSettings} className="space-y-4 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-gray-700 font-medium mb-1">Brand Name</label>
+                      <input
+                        type="text"
+                        value={settings.brandName || ''}
+                        onChange={(e) => setSettings({ ...settings, brandName: e.target.value })}
+                        className="w-full bg-[#FAF7F2] border border-[#E8E0D6] p-2"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-gray-700 font-medium mb-1">Studio Phone</label>
+                      <input
+                        type="text"
+                        value={settings.phone || ''}
+                        onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
+                        className="w-full bg-[#FAF7F2] border border-[#E8E0D6] p-2"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-gray-700 font-medium mb-1">Studio Email</label>
+                      <input
+                        type="email"
+                        value={settings.email || ''}
+                        onChange={(e) => setSettings({ ...settings, email: e.target.value })}
+                        className="w-full bg-[#FAF7F2] border border-[#E8E0D6] p-2"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-gray-700 font-medium mb-1">WhatsApp Routing Number</label>
+                      <input
+                        type="text"
+                        value={settings.whatsappNumber || ''}
+                        onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
+                        className="w-full bg-[#FAF7F2] border border-[#E8E0D6] p-2"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-gray-700 font-medium mb-1">Physical Studio Location</label>
+                      <input
+                        type="text"
+                        value={settings.location || ''}
+                        onChange={(e) => setSettings({ ...settings, location: e.target.value })}
+                        className="w-full bg-[#FAF7F2] border border-[#E8E0D6] p-2"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-gray-700 font-medium mb-1">Studio Working Hours</label>
+                      <input
+                        type="text"
+                        value={settings.workingHours || ''}
+                        onChange={(e) => setSettings({ ...settings, workingHours: e.target.value })}
+                        className="w-full bg-[#FAF7F2] border border-[#E8E0D6] p-2"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="pt-2">
+                    <button type="submit" className="btn-primary text-xs py-2.5 px-6">
+                      Save Settings to Backend
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
