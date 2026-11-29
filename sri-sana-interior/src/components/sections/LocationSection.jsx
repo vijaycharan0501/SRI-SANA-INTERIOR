@@ -24,8 +24,8 @@ export default function LocationSection() {
           >
             {/* Section Label */}
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#C2A477]" />
-              <span className="eyebrow text-[#C2A477]">
+              <span className="w-8 h-px bg-[#C7A45D]" />
+              <span className="eyebrow text-[#A98260]">
                 {isTelugu ? 'స్టూడియో స్థానం' : 'VISIT OUR STUDIO'}
               </span>
             </div>
@@ -33,14 +33,14 @@ export default function LocationSection() {
             {/* Heading */}
             <h2
               id="location-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-medium text-[#292724] leading-tight mb-4"
+              className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-medium text-[#252B35] leading-tight mb-4"
               style={{ fontFamily: isTelugu ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
               {isTelugu ? 'శ్రీ సానా ఇంటీరియర్స్‌ను కలవండి' : 'Find SRI SANA Interiors'}
             </h2>
 
             {/* Description */}
-            <p className="text-sm sm:text-base text-[#786957] leading-relaxed mb-8 font-normal">
+            <p className="text-sm sm:text-base text-[#5C5549] leading-relaxed mb-8 font-normal">
               {isTelugu
                 ? 'మీ ఇంటీరియర్ డిజైన్ అవసరాలను చర్చించడానికి, విభిన్న అవకాశాలను పరిశీలించడానికి మరియు మీ స్థలాన్ని మా బృందంతో కలిసి ప్లాన్ చేయడానికి మా స్టూడియోను సందర్శించండి.'
                 : 'Visit our studio to discuss your interior design requirements, explore possibilities and plan your space with our team.'
@@ -48,22 +48,22 @@ export default function LocationSection() {
             </p>
 
             {/* Address Card with Location Pin */}
-            <div className="bg-[#FBF9F5] border border-[#E8E2D7] p-6 sm:p-7 mb-8 shadow-xs relative">
+            <div className="bg-[#FAF7F2] border border-[#E8E2D7] p-6 sm:p-7 mb-8 shadow-xs relative rounded-xs">
               <div className="flex items-start gap-4">
                 {/* Location Pin Icon */}
-                <div className="w-10 h-10 rounded-full bg-[#06102B] text-[#00D2FF] flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                <div className="w-10 h-10 rounded-full bg-[#252B35] text-[#C7A45D] flex items-center justify-center shrink-0 shadow-sm mt-0.5 border border-[#C7A45D]/40">
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
                   </svg>
                 </div>
 
                 <div className="flex-1">
-                  <span className="text-[0.65rem] uppercase tracking-[0.18em] text-[#C2A477] font-semibold block mb-1">
+                  <span className="text-[0.65rem] uppercase tracking-[0.18em] text-[#A98260] font-semibold block mb-1">
                     Studio Address
                   </span>
                   
                   {/* Complete Business Address */}
-                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#06102B] mb-2 leading-snug">
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#252B35] mb-2 leading-snug">
                     SRI SANA MODULAR INTERIOR DESIGNERS
                   </h3>
                   
@@ -71,7 +71,7 @@ export default function LocationSection() {
                     <p>Plot Nos. 3611 & 3612,</p>
                     <p>GSR Pride, 1st Floor,</p>
                     <p>Pragathi Nagar,</p>
-                    <p className="font-medium text-[#292724]">Near Bajaj Electronics,</p>
+                    <p className="font-medium text-[#252B35]">Near Bajaj Electronics,</p>
                     <p>Bachupally, Hyderabad,</p>
                     <p>Telangana – 500090, India.</p>
                   </address>
@@ -82,11 +82,11 @@ export default function LocationSection() {
               <div className="mt-6 pt-5 border-t border-[#E8E2D7] grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="text-[0.62rem] uppercase tracking-wider text-[#786957] block mb-0.5 font-medium">Opening Hours</span>
-                  <p className="font-normal text-[#292724]">{BRAND.workingHours}</p>
+                  <p className="font-normal text-[#252B35]">{BRAND.workingHours}</p>
                 </div>
                 <div>
                   <span className="text-[0.62rem] uppercase tracking-wider text-[#786957] block mb-0.5 font-medium">Verified Rating</span>
-                  <p className="font-semibold text-[#06102B]">
+                  <p className="font-semibold text-[#252B35]">
                     ★ 4.8 / 5.0 <span className="font-normal text-[#786957]">(102 reviews)</span>
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export default function LocationSection() {
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#06102B] text-white hover:bg-[#C2A477] transition-all duration-300 text-xs uppercase tracking-[0.16em] font-semibold shadow-lg hover:shadow-xl inline-flex items-center justify-center gap-3 group text-center"
+                className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#252B35] text-white hover:bg-[#C7A45D] hover:text-[#252B35] transition-all duration-300 text-xs uppercase tracking-[0.16em] font-bold shadow-lg hover:shadow-xl inline-flex items-center justify-center gap-3 group text-center rounded-xs"
               >
                 <span>GET DIRECTIONS</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>

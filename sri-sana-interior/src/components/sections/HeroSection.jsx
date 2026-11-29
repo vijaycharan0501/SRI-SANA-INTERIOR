@@ -154,19 +154,19 @@ export default function HeroSection() {
         >
           {/* Eyebrow with Brand Monogram Accent */}
           <motion.div variants={itemVariants} className="inline-flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
-            <div className="h-6 sm:h-7 w-auto aspect-[1024/659] rounded overflow-hidden border border-[#38BDF8]/60 shadow-[0_0_12px_rgba(56,189,248,0.4)] bg-[#03091E] shrink-0">
+            <div className="h-6 sm:h-7 w-auto aspect-[1024/659] rounded overflow-hidden border border-[#C7A45D]/70 shadow-[0_0_12px_rgba(199,164,93,0.35)] bg-[#252B35] shrink-0">
               <img
                 src={BRAND.logo || '/images/logo/sri-sana-logo.jpg'}
                 alt="SRI SANA Interiors"
                 className="w-full h-full object-contain"
               />
             </div>
-            <span className="w-5 sm:w-6 h-px bg-gradient-to-r from-[#00D2FF] to-[#C5A46D]" />
+            <span className="w-5 sm:w-6 h-px bg-gradient-to-r from-[#C7A45D] to-white/60" />
             <p
-              className="text-[0.62rem] sm:text-[0.72rem] font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#38BDF8] flex items-center gap-1.5 sm:gap-2"
+              className="text-[0.62rem] sm:text-[0.72rem] font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#EDE3D3] flex items-center gap-1.5 sm:gap-2"
               style={{ textShadow: '0 2px 8px rgba(0,0,0,0.9)' }}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00D2FF] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A45D] animate-pulse" />
               <span>
                 {isTelugu
                   ? 'SRI SANA INTERIORS · డిజైనింగ్ డ్రీమ్స్ · హైదరాబాద్'
@@ -178,28 +178,28 @@ export default function HeroSection() {
           {/* Main Heading with Staggered Visual Flow */}
           <motion.h1
             variants={itemVariants}
-            className="font-serif text-[2.15rem] xs:text-4xl sm:text-5xl lg:text-[4.1rem] xl:text-[4.6rem] font-semibold text-white leading-[1.12] sm:leading-[1.08] tracking-tight mb-4 sm:mb-5"
+            className="font-serif text-[2.35rem] xs:text-4xl sm:text-5xl lg:text-[4.2rem] xl:text-[4.75rem] font-semibold text-white leading-[1.1] sm:leading-[1.06] tracking-tight mb-4 sm:mb-5"
             style={{
               fontFamily: isTelugu ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif",
               textShadow: '0 3px 16px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.85)',
             }}
           >
             {isTelugu
-              ? 'శ్రీ సానా మోడ్యులర్ ఇంటీరియర్స్ — కలలను సాకారం చేస్తున్నాం.'
-              : 'SRI SANA Modular Interiors — Designing Dreams.'}
+              ? 'మీ జీవనశైలి చుట్టూ రూపొందించిన విశిష్ట ప్రదేశాలు.'
+              : 'Spaces Designed Around Your Life.'}
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
             variants={itemVariants}
-            className={`text-white/95 text-sm sm:text-lg lg:text-[1.15rem] leading-relaxed max-w-2xl mb-7 sm:mb-8 font-normal ${
+            className={`text-white/95 text-sm sm:text-lg lg:text-[1.18rem] leading-relaxed max-w-2xl mb-7 sm:mb-8 font-normal ${
               isTelugu ? 'font-telugu' : ''
             }`}
             style={{ textShadow: '0 2px 10px rgba(0,0,0,0.9)' }}
           >
             {isTelugu
-              ? 'హైదరాబాద్‌లోని విల్లాలు మరియు అపార్ట్‌మెంట్ల కోసం సమగ్ర ఇంటీరియర్ ఆర్కిటెక్చర్, మోడ్యులర్ కిచెన్‌లు, వార్డ్‌రోబ్‌లు మరియు వెలుతురు డిజైన్.'
-              : 'Turn-key interior architecture, custom modular kitchens, bespoke woodwork, and architectural lighting crafted for premium Hyderabad residences.'}
+              ? 'ఆలోచనాత్మక ఇంటీరియర్ డిజైన్, ఎంపిక చేసిన నాణ్యమైన మెటీరియల్స్ మరియు అత్యంత శ్రద్ధతో పూర్తి చేసిన ప్రదేశాలు — శ్రీ సానా ఇంటీరియర్స్.'
+              : 'Thoughtfully designed interiors, considered materials and carefully executed spaces by SRI SANA Interiors.'}
           </motion.p>
 
           {/* Trust Credentials Strip */}
@@ -207,30 +207,30 @@ export default function HeroSection() {
             variants={itemVariants}
             className="flex flex-wrap items-center gap-2.5 sm:gap-4 mb-7 text-xs text-white/90"
           >
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/50 border border-white/20 rounded-full backdrop-blur-xs">
-              <span className="text-[#FFB800]">★</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#252B35]/80 border border-white/20 rounded-full backdrop-blur-xs">
+              <span className="text-[#C7A45D]">★</span>
               <span className="font-semibold text-white">4.8</span>
               <span className="text-white/70">(102 Google Reviews)</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/50 border border-white/20 rounded-full backdrop-blur-xs">
-              <span className="text-[#00D2FF]">✓</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#252B35]/80 border border-white/20 rounded-full backdrop-blur-xs">
+              <span className="text-[#C7A45D]">✓</span>
               <span>100% Turn-key Execution</span>
             </div>
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-black/50 border border-white/20 rounded-full backdrop-blur-xs">
-              <span className="text-[#C5A46D]">📍</span>
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-[#252B35]/80 border border-white/20 rounded-full backdrop-blur-xs">
+              <span className="text-[#C7A45D]">📍</span>
               <span>Pragathi Nagar, Hyderabad</span>
             </div>
           </motion.div>
 
-          {/* Interactive CTA Buttons with Magnetic Glow & Micro-interactions */}
+          {/* Interactive CTA Buttons with Modern Heritage Luxury styling */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
             <a
               href="#book-consultation"
               onClick={handleConsultationClick}
-              className="relative group inline-flex items-center justify-center gap-3 bg-[#D5B45B] hover:bg-[#C2A477] text-[#26313D] text-[0.72rem] sm:text-[0.75rem] font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 overflow-hidden transition-all duration-300 shadow-[0_8px_25px_rgba(213,180,91,0.4)] hover:shadow-[0_12px_30px_rgba(213,180,91,0.6)] hover:-translate-y-0.5 text-center cursor-pointer"
+              className="relative group inline-flex items-center justify-center gap-3 bg-[#C7A45D] hover:bg-[#A98260] text-[#252B35] hover:text-white text-[0.72rem] sm:text-[0.75rem] font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 overflow-hidden transition-all duration-300 shadow-[0_8px_25px_rgba(199,164,93,0.35)] hover:shadow-[0_12px_30px_rgba(199,164,93,0.55)] hover:-translate-y-0.5 text-center cursor-pointer"
             >
               <span className="relative z-10">
-                {isTelugu ? 'ప్రాజెక్ట్ ప్రారంభించండి' : 'Start Your Interior Project'}
+                {isTelugu ? 'ప్రాజెక్ట్ చర్చించండి' : 'Discuss Your Project'}
               </span>
               <svg
                 className="w-4 h-4 relative z-10 transform group-hover:translate-x-1.5 transition-transform duration-300"
@@ -241,7 +241,7 @@ export default function HeroSection() {
               >
                 <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
             </a>
 
             <a
@@ -253,10 +253,10 @@ export default function HeroSection() {
                   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
               }}
-              className="relative group inline-flex items-center justify-center gap-2.5 bg-[#26313D]/70 hover:bg-[#193B80]/90 border border-white/60 hover:border-[#42AFC7] text-white text-[0.72rem] sm:text-[0.75rem] font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 backdrop-blur-md transition-all duration-300 shadow-[0_8px_25px_rgba(0,0,0,0.4)] hover:shadow-[0_8px_25px_rgba(66,175,199,0.3)] hover:-translate-y-0.5 text-center cursor-pointer"
+              className="relative group inline-flex items-center justify-center gap-2.5 bg-[#252B35]/75 hover:bg-[#252B35] border border-white/60 hover:border-[#C7A45D] text-white text-[0.72rem] sm:text-[0.75rem] font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 backdrop-blur-md transition-all duration-300 shadow-[0_8px_25px_rgba(0,0,0,0.4)] hover:shadow-[0_8px_25px_rgba(199,164,93,0.25)] hover:-translate-y-0.5 text-center cursor-pointer"
             >
-              <span>{isTelugu ? 'మా ప్రాజెక్టులను అన్వేషించండి' : 'Explore Our Projects'}</span>
-              <span className="text-xs text-[#42AFC7] group-hover:translate-x-1 transition-transform duration-300">→</span>
+              <span>{isTelugu ? 'మా పనులను అన్వేషించండి' : 'Explore Our Work'}</span>
+              <span className="text-xs text-[#C7A45D] group-hover:translate-x-1 transition-transform duration-300">→</span>
             </a>
           </motion.div>
         </motion.div>

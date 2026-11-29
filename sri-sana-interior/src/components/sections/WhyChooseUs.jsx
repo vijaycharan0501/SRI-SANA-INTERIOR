@@ -42,7 +42,7 @@ export default function WhyChooseUs() {
               className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#252B35] leading-tight mb-4"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
-              {isTe ? 'మా క్లయింట్ల వాస్తవ అనుభవాలు' : 'What Our Clients Say'}
+              {isTe ? 'మా క్లయింట్ల వాస్తవ అనుభవాలు' : 'Client Perspectives'}
             </h2>
 
             <p className="text-sm sm:text-base text-[#5C5549] leading-relaxed font-normal max-w-2xl">

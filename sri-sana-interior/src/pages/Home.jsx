@@ -22,16 +22,16 @@ export default function Home() {
       {/* 3. Featured Interior Design Projects (Digital Showroom) */}
       <ProjectsSection />
 
-      {/* 4. See Your Space Before It Becomes Reality (3D to Execution) */}
-      <ThreeDToRealitySection />
-
-      {/* 5. Services Overview (All Seven Architectural Disciplines) */}
+      {/* 4. Services Overview (All Seven Architectural Disciplines) */}
       <ServicesSection />
 
-      {/* 6. Why Choose SRI SANA Interiors (6 Core Differentiators) */}
+      {/* 5. Our Design-to-Execution Process (3D to Reality & Approval Gate) */}
+      <ThreeDToRealitySection />
+
+      {/* 6. Material and Craftsmanship Highlights */}
       <WhyChooseUsSection />
 
-      {/* 7. Genuine Customer Feedback (Verified Google Maps Reviews) */}
+      {/* 7. Client Perspectives (Verified Google Maps Reviews) */}
       <WhyChooseUs />
 
       {/* 8. Studio Journal & Design Perspectives */}

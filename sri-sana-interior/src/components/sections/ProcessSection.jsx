@@ -203,7 +203,7 @@ export default function ProcessSection() {
                           Step {stage.step} · {stage.duration}
                         </span>
                         <span className="text-[0.65rem] text-[#786957] font-semibold bg-[#FAF7F2] px-2.5 py-0.5 border border-[#E8E2D7]">
-                          Phase {idx + 1} of 10
+                          Step {idx + 1} of 9
                         </span>
                       </div>
 

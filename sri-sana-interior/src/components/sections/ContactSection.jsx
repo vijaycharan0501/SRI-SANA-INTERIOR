@@ -28,7 +28,7 @@ export default function ContactSection() {
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-[#C7A45D]" />
               <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#C7A45D]">
-                {isTe ? 'ప్రాజెక్ట్ ప్రారంభించండి' : 'START YOUR INTERIOR PROJECT'}
+                {isTe ? 'కన్సల్టేషన్ బుకింగ్' : 'BOOKING CONSULTATION'}
               </span>
             </div>
 

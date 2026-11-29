@@ -69,7 +69,7 @@ export default function WhyChooseUsSection() {
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-[#C7A45D]" />
               <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#A98260]">
-                {isTe ? 'శ్రీ సానా విశిష్టత' : 'The Sri Sana Distinction'}
+                {isTe ? 'మెటీరియల్ & నిర్మాణ ప్రమాణాలు' : 'Material & Craftsmanship Standards'}
               </span>
             </div>
             <h2
@@ -77,7 +77,7 @@ export default function WhyChooseUsSection() {
               className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#252B35] leading-tight"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
-              {isTe ? 'శ్రీ సానా ఇంటీరియర్స్‌ను ఎందుకు ఎంచుకోవాలి?' : 'Why Homeowners Choose SRI SANA Interiors'}
+              {isTe ? 'నాణ్యమైన మెటీరియల్స్ & నిపుణులైన పనితనం' : 'Material & Craftsmanship Highlights'}
             </h2>
           </div>
 

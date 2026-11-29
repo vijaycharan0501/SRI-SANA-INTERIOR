@@ -91,10 +91,10 @@ export default function Navbar() {
             ? 'top-4 inset-x-0 flex justify-center px-4 pointer-events-none'
             : `top-0 inset-x-0 ${
                 scrolled
-                  ? 'bg-[#F5F1E9]/92 backdrop-blur-md border-b border-[#E8E2D7]/80 shadow-[0_4px_25px_rgba(0,0,0,0.06)]'
+                  ? 'bg-[#EDE3D3]/95 backdrop-blur-md border-b border-[#D8CFBF] shadow-[0_4px_25px_rgba(0,0,0,0.06)]'
                   : pathname === '/'
-                  ? 'bg-gradient-to-b from-black/80 via-black/40 to-transparent'
-                  : 'bg-[#F5F1E9] border-b border-[#E8E2D7]'
+                  ? 'bg-gradient-to-b from-black/85 via-black/45 to-transparent'
+                  : 'bg-[#EDE3D3] border-b border-[#D8CFBF]'
               }`
         }`}
       >
@@ -116,8 +116,8 @@ export default function Navbar() {
             <div
               className={`relative h-9 sm:h-11 w-auto aspect-[1024/659] rounded-md overflow-hidden transition-all duration-300 ${
                 isLight || isServicesPage
-                  ? 'border border-[#38BDF8]/40 shadow-[0_0_15px_rgba(56,189,248,0.25)] group-hover:shadow-[0_0_20px_rgba(0,210,255,0.45)] bg-[#06102B]'
-                  : 'border border-[#0A1C4D]/35 shadow-[0_2px_8px_rgba(6,16,43,0.18)] group-hover:shadow-[0_4px_16px_rgba(6,16,43,0.25)] bg-[#06102B]'
+                  ? 'border border-[#C7A45D]/60 shadow-[0_0_15px_rgba(199,164,93,0.3)] group-hover:shadow-[0_0_20px_rgba(199,164,93,0.5)] bg-[#252B35]'
+                  : 'border border-[#A98260]/40 shadow-[0_2px_8px_rgba(37,43,53,0.18)] group-hover:shadow-[0_4px_16px_rgba(37,43,53,0.25)] bg-[#252B35]'
               }`}
             >
               <img
@@ -132,7 +132,7 @@ export default function Navbar() {
             <div className="flex flex-col leading-none">
               <span
                 className={`brand-title text-[1rem] sm:text-[1.16rem] font-bold tracking-tight transition-colors duration-300 ${
-                  isLight || isServicesPage ? 'text-white' : 'text-[#06102B]'
+                  isLight || isServicesPage ? 'text-white' : 'text-[#252B35]'
                 }`}
                 style={{
                   fontFamily: "'Playfair Display', serif",
@@ -143,7 +143,7 @@ export default function Navbar() {
               </span>
               <span
                 className={`text-[0.5rem] sm:text-[0.6rem] font-semibold tracking-[0.16em] uppercase transition-colors duration-300 mt-0.5 ${
-                  isLight || isServicesPage ? 'text-[#38BDF8]' : 'text-[#0284C7]'
+                  isLight || isServicesPage ? 'text-[#C7A45D]' : 'text-[#A98260]'
                 }`}
                 style={{
                   textShadow: isLight ? '0 2px 6px rgba(0,0,0,0.9)' : 'none',
@@ -164,10 +164,10 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       `relative py-1 text-[0.72rem] font-semibold tracking-[0.08em] uppercase group transition-colors duration-300 ${
                         isActive
-                          ? 'text-[#C2A477]'
+                          ? 'text-[#C7A45D]'
                           : isLight || isServicesPage
-                          ? 'text-white/90 hover:text-[#C2A477]'
-                          : 'text-[#292724] hover:text-[#C2A477]'
+                          ? 'text-white/90 hover:text-[#C7A45D]'
+                          : 'text-[#252B35] hover:text-[#C7A45D]'
                       }`
                     }
                     style={{
@@ -180,11 +180,11 @@ export default function Navbar() {
                         {isActive ? (
                           <motion.span
                             layoutId="activeNavIndicator"
-                            className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#C2A477]"
+                            className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#C7A45D]"
                             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                           />
                         ) : (
-                          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#C2A477]/70 transition-all duration-300 group-hover:w-full" />
+                          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#C7A45D]/70 transition-all duration-300 group-hover:w-full" />
                         )}
                       </>
                     )}
@@ -199,7 +199,7 @@ export default function Navbar() {
             {/* Language Selector Pill */}
             <div
               className={`flex items-center p-0.5 border text-[0.65rem] uppercase tracking-wider transition-colors duration-300 rounded-full ${
-                isLight || isServicesPage ? 'border-white/20 bg-black/40 backdrop-blur-xs' : 'border-[#E8E2D7] bg-[#EDE7DD]'
+                isLight || isServicesPage ? 'border-white/20 bg-black/40 backdrop-blur-xs' : 'border-[#D8CFBF] bg-[#FAF7F2]'
               }`}
               role="group"
               aria-label="Language Selector"
@@ -209,10 +209,10 @@ export default function Navbar() {
                 aria-pressed={language === 'en'}
                 className={`px-2.5 py-1 transition-all duration-200 cursor-pointer rounded-full ${
                   language === 'en'
-                    ? 'bg-[#C2A477] text-black font-semibold shadow-xs'
+                    ? 'bg-[#C7A45D] text-[#252B35] font-semibold shadow-xs'
                     : isLight || isServicesPage
                     ? 'text-white/70 hover:text-white'
-                    : 'text-[#6B6B6B] hover:text-[#242424]'
+                    : 'text-[#5C5549] hover:text-[#252B35]'
                 }`}
               >
                 English
@@ -222,30 +222,30 @@ export default function Navbar() {
                 aria-pressed={language === 'te'}
                 className={`px-2.5 py-1 transition-all duration-200 cursor-pointer rounded-full ${
                   language === 'te'
-                    ? 'bg-[#C2A477] text-black font-semibold shadow-xs'
+                    ? 'bg-[#C7A45D] text-[#252B35] font-semibold shadow-xs'
                     : isLight || isServicesPage
                     ? 'text-white/70 hover:text-white'
-                    : 'text-[#6B6B6B] hover:text-[#242424]'
+                    : 'text-[#5C5549] hover:text-[#252B35]'
                 }`}
               >
                 తెలుగు
               </button>
             </div>
 
-            {/* Consultation CTA with Electric-Blue Shimmer & Arrow Slide */}
+            {/* Consultation CTA with Modern Heritage Luxury palette */}
             <a
               href="#book-consultation"
               onClick={handleConsultationClick}
-              className={`group inline-flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.1em] uppercase px-5 py-2.5 transition-all duration-300 rounded-sm hover:-translate-y-0.5 cursor-pointer ${
+              className={`group inline-flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.1em] uppercase px-5 py-2.5 transition-all duration-300 rounded-xs hover:-translate-y-0.5 cursor-pointer ${
                 isServicesPage
-                  ? 'bg-gradient-to-r from-[#1D4ED8] to-[#0284C7] text-white rounded-full hover:from-[#1E40AF] hover:to-[#0369A1] shadow-[0_4px_16px_rgba(29,78,216,0.35)]'
+                  ? 'bg-[#C7A45D] text-[#252B35] hover:bg-[#A98260] hover:text-white rounded-full shadow-md'
                   : isLight
-                  ? 'bg-gradient-to-r from-[#1D4ED8] to-[#0284C7] text-white hover:from-[#1E40AF] hover:to-[#0369A1] shadow-[0_4px_16px_rgba(29,78,216,0.35)] hover:shadow-[0_6px_20px_rgba(0,210,255,0.45)] border border-[#38BDF8]/40'
-                  : 'bg-[#06102B] text-white hover:bg-[#1D4ED8] border border-[#38BDF8]/30 shadow-xs hover:shadow-[0_4px_18px_rgba(29,78,216,0.35)]'
+                  ? 'bg-[#C7A45D] text-[#252B35] hover:bg-[#A98260] hover:text-white shadow-[0_4px_16px_rgba(199,164,93,0.35)] hover:shadow-[0_6px_20px_rgba(199,164,93,0.5)] border border-[#C7A45D]/60'
+                  : 'bg-[#252B35] text-white hover:bg-[#C7A45D] hover:text-[#252B35] border border-[#C7A45D]/40 shadow-xs'
               }`}
             >
               <span>{t('nav.bookConsultation')}</span>
-              <span className="text-xs text-[#00D2FF] group-hover:translate-x-1 transition-transform duration-300">→</span>
+              <span className="text-xs text-[#C7A45D] group-hover:text-current group-hover:translate-x-1 transition-transform duration-300">→</span>
             </a>
           </div>
 

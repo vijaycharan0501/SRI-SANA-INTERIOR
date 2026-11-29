@@ -105,7 +105,7 @@ export default function Process() {
         </div>
       </section>
 
-      {/* ── INTERACTIVE TIMELINE SELECTOR (10 STAGES) ── */}
+      {/* ── INTERACTIVE TIMELINE SELECTOR (9 STAGES) ── */}
       <section className="bg-white border-b border-[#E8E0D6] sticky top-[64px] sm:top-16 z-30 shadow-xs">
         <div className="container-luxury py-3 sm:py-4 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-2 sm:gap-3 min-w-max">

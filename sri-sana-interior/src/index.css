@@ -5,23 +5,29 @@
 
 /* ===== CSS CUSTOM PROPERTIES — Design Tokens ===== */
 :root {
-  /* Brand Luxury Palette */
-  --color-ivory:      #F5F1E9;
-  --color-gold:       #C2A477;
-  --color-gold-light: #D4B882;
-  --color-gold-dark:  #A8894F;
-  --color-charcoal:   #292724;
-  --color-beige:      #DED4C5;
-  --color-taupe:      #786957;
+  /* Modern Heritage Luxury Design Tokens */
+  --color-warm-cream: #EDE3D3;
+  --color-walnut:     #A98260;
+  --color-forest:     #263C36;
+  --color-charcoal:   #252B35;
+  --color-brass:      #C7A45D;
   --color-white:      #FFFFFF;
 
+  /* Brand Luxury Palette Mapping */
+  --color-ivory:      var(--color-warm-cream);
+  --color-gold:       var(--color-brass);
+  --color-gold-light: #DFCA95;
+  --color-gold-dark:  var(--color-walnut);
+  --color-beige:      var(--color-warm-cream);
+  --color-taupe:      var(--color-walnut);
+
   /* Semantic */
-  --color-bg:         var(--color-ivory);
+  --color-bg:         var(--color-warm-cream);
   --color-text:       var(--color-charcoal);
-  --color-accent:     var(--color-gold);
+  --color-accent:     var(--color-brass);
   --color-surface:    var(--color-white);
-  --color-muted:      #786957;
-  --color-border:     #E8E2D7;
+  --color-muted:      #5C5549;
+  --color-border:     #D8CFBF;
 
   /* Typography */
   --font-heading:  'Playfair Display', Georgia, serif;
