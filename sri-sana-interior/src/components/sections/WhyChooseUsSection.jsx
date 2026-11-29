@@ -67,14 +67,14 @@ export default function WhyChooseUsSection() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#D5B45B]" />
-              <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#193B80]">
+              <span className="w-8 h-px bg-[#C7A45D]" />
+              <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#A98260]">
                 {isTe ? 'శ్రీ సానా విశిష్టత' : 'The Sri Sana Distinction'}
               </span>
             </div>
             <h2
               id="why-us-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#26313D] leading-tight"
+              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#252B35] leading-tight"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
               {isTe ? 'శ్రీ సానా ఇంటీరియర్స్‌ను ఎందుకు ఎంచుకోవాలి?' : 'Why Homeowners Choose SRI SANA Interiors'}
@@ -99,36 +99,36 @@ export default function WhyChooseUsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="bg-white border border-[#E8E2D7] p-8 flex flex-col justify-between hover:border-[#193B80] hover:shadow-[0_12px_32px_rgba(25,59,128,0.08)] transition-all duration-300 group rounded-xs relative"
+              className="bg-white border border-[#E8E2D7] p-8 flex flex-col justify-between hover:border-[#C7A45D] hover:shadow-[0_12px_32px_rgba(37,43,53,0.08)] transition-all duration-300 group rounded-xs relative"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <span
-                    className="font-serif text-3xl font-light text-[#D5B45B] group-hover:text-[#193B80] transition-colors"
+                    className="font-serif text-3xl font-light text-[#C7A45D] group-hover:text-[#A98260] transition-colors"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
                     {item.num}
                   </span>
-                  <span className="text-[0.62rem] uppercase tracking-wider font-bold text-[#193B80] bg-[#42AFC7]/15 px-2.5 py-1 rounded-xs border border-[#42AFC7]/40">
+                  <span className="text-[0.62rem] uppercase tracking-wider font-bold text-[#252B35] bg-[#C7A45D]/15 px-2.5 py-1 rounded-xs border border-[#C7A45D]/40">
                     {item.highlight}
                   </span>
                 </div>
 
                 <h3
-                  className="font-serif text-xl font-medium text-[#292724] mb-3 group-hover:text-[#06102B] transition-colors"
+                  className="font-serif text-xl font-medium text-[#252B35] mb-3 group-hover:text-[#A98260] transition-colors"
                   style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
                 >
                   {item.title}
                 </h3>
 
-                <p className="text-sm text-[#786957] leading-relaxed font-normal">
+                <p className="text-sm text-[#5C5549] leading-relaxed font-normal">
                   {item.desc}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#F0EAE1] flex items-center gap-2 text-[0.68rem] uppercase tracking-wider font-semibold text-[#06102B] opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="mt-6 pt-4 border-t border-[#F0EAE1] flex items-center gap-2 text-[0.68rem] uppercase tracking-wider font-semibold text-[#252B35] opacity-0 group-hover:opacity-100 transition-opacity">
                 <span>Verified Quality Standard</span>
-                <span>✓</span>
+                <span className="text-[#C7A45D]">✓</span>
               </div>
             </motion.div>
           ))}

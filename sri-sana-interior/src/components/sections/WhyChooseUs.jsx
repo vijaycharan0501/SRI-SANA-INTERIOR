@@ -31,21 +31,21 @@ export default function WhyChooseUs() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#C2A477]" />
-              <span className="eyebrow text-[#C2A477]">
+              <span className="w-8 h-px bg-[#C7A45D]" />
+              <span className="eyebrow text-[#A98260]">
                 CLIENT PERSPECTIVES · HYDERABAD
               </span>
             </div>
             
             <h2
               id="client-perspectives-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#292724] leading-tight mb-4"
+              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#252B35] leading-tight mb-4"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
               {isTe ? 'మా క్లయింట్ల వాస్తవ అనుభవాలు' : 'What Our Clients Say'}
             </h2>
 
-            <p className="text-sm sm:text-base text-[#786957] leading-relaxed font-normal max-w-2xl">
+            <p className="text-sm sm:text-base text-[#5C5549] leading-relaxed font-normal max-w-2xl">
               {isTe
                 ? 'ప్రతి స్థలానికీ ఒక కథ ఉంటుంది. శ్రీ సానా ఇంటీరియర్స్‌ను నమ్మి తమ కలల గృహాలను సాకారం చేసుకున్న గృహ యజమానుల వాస్తవ అనుభవాలను తెలుసుకోండి.'
                 : 'Every space tells a story. Discover the experiences of homeowners who trusted SRI SANA Interiors to shape their dream spaces.'
@@ -54,7 +54,7 @@ export default function WhyChooseUs() {
           </div>
 
           {/* ── VERIFIED GOOGLE RATING BADGE ── */}
-          <div className="bg-[#F5F1E9] border border-[#E8E2D7] p-5 sm:p-6 shrink-0 flex items-center gap-5 shadow-xs">
+          <div className="bg-[#FAF7F2] border border-[#E8E2D7] p-5 sm:p-6 shrink-0 flex items-center gap-5 shadow-xs rounded-xs">
             {/* Google G Symbol */}
             <div className="w-12 h-12 rounded-full bg-white border border-[#E8E2D7] flex items-center justify-center shadow-xs shrink-0">
               <svg className="w-6 h-6" viewBox="0 0 24 24">
@@ -67,19 +67,19 @@ export default function WhyChooseUs() {
 
             <div>
               <div className="flex items-center gap-1.5 mb-1">
-                <span className="font-serif text-2xl font-bold text-[#292724] leading-none">4.8</span>
-                <div className="flex text-[#D5AE68] text-sm">
+                <span className="font-serif text-2xl font-bold text-[#252B35] leading-none">4.8</span>
+                <div className="flex text-[#C7A45D] text-sm">
                   {'★★★★★'}
                 </div>
               </div>
-              <p className="text-[0.72rem] uppercase tracking-wider text-[#786957] font-medium">
+              <p className="text-[0.72rem] uppercase tracking-wider text-[#5C5549] font-medium">
                 Verified on Google Maps
               </p>
               <a
                 href={BRAND.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-[#06102B] hover:text-[#C2A477] font-semibold underline underline-offset-2 flex items-center gap-1 mt-0.5"
+                className="text-xs text-[#252B35] hover:text-[#A98260] font-semibold underline underline-offset-2 flex items-center gap-1 mt-0.5"
               >
                 <span>Read 102 Reviews</span>
                 <span className="text-[0.65rem]">↗</span>
@@ -96,10 +96,10 @@ export default function WhyChooseUs() {
               <button
                 key={tab}
                 onClick={() => handleTabChange(tab)}
-                className={`text-xs uppercase tracking-widest px-4 py-2 transition-all duration-200 border ${
+                className={`text-xs uppercase tracking-widest px-4 py-2 transition-all duration-200 border rounded-xs ${
                   activeTab === tab
-                    ? 'bg-[#06102B] text-[#00D2FF] border-[#06102B] font-semibold'
-                    : 'bg-transparent text-[#786957] border-[#E8E2D7] hover:border-[#C2A477] hover:text-[#292724]'
+                    ? 'bg-[#252B35] text-[#C7A45D] border-[#252B35] font-semibold'
+                    : 'bg-transparent text-[#786957] border-[#E8E2D7] hover:border-[#C7A45D] hover:text-[#252B35]'
                 }`}
               >
                 {tab === 'All' ? 'All Verified Reviews' : tab}
@@ -111,7 +111,7 @@ export default function WhyChooseUs() {
             href={BRAND.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold uppercase tracking-wider text-[#C2A477] hover:text-[#06102B] transition-colors hidden md:inline-flex items-center gap-1.5"
+            className="text-xs font-semibold uppercase tracking-wider text-[#A98260] hover:text-[#252B35] transition-colors hidden md:inline-flex items-center gap-1.5"
           >
             <span>View Google Profile</span>
             <span>↗</span>
@@ -128,16 +128,16 @@ export default function WhyChooseUs() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="bg-[#FBF9F5] border border-[#E8E2D7] p-7 sm:p-8 flex flex-col justify-between hover:border-[#C2A477]/80 hover:shadow-lg transition-all duration-300 relative group"
+                className="bg-[#FAF7F2] border border-[#E8E2D7] p-7 sm:p-8 flex flex-col justify-between hover:border-[#C7A45D] hover:shadow-lg transition-all duration-300 relative group rounded-xs"
               >
                 <div>
                   {/* Top Bar: Stars + Google Badge */}
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-1">
-                      <div className="flex text-[#D5AE68] text-sm tracking-widest">
+                      <div className="flex text-[#C7A45D] text-sm tracking-widest">
                         {'★'.repeat(rev.rating)}
                       </div>
-                      <span className="text-xs font-semibold text-[#292724] ml-1">5.0</span>
+                      <span className="text-xs font-semibold text-[#252B35] ml-1">5.0</span>
                     </div>
 
                     <span className="text-[0.65rem] tracking-wider uppercase text-[#786957] font-medium bg-white px-2.5 py-1 border border-[#E8E2D7]">
@@ -147,13 +147,13 @@ export default function WhyChooseUs() {
 
                   {/* Highlight pill */}
                   <div className="mb-4">
-                    <span className="text-[0.68rem] tracking-[0.14em] uppercase font-semibold text-[#06102B] bg-[#00D2FF]/15 px-2.5 py-1 inline-block">
+                    <span className="text-[0.68rem] tracking-[0.14em] uppercase font-semibold text-[#252B35] bg-[#C7A45D]/15 border border-[#C7A45D]/30 px-2.5 py-1 inline-block">
                       {rev.highlight}
                     </span>
                   </div>
 
                   {/* Customer Quote text (Word-for-word from Google Maps) */}
-                  <blockquote className="text-sm text-[#4A443D] leading-relaxed mb-6 font-normal">
+                  <blockquote className="text-sm text-[#5C5549] leading-relaxed mb-6 font-normal">
                     "{rev.text}"
                   </blockquote>
                 </div>
@@ -161,14 +161,14 @@ export default function WhyChooseUs() {
                 {/* Reviewer Attribution Signature */}
                 <div className="pt-5 border-t border-[#E8E2D7] flex items-center justify-between mt-auto">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#06102B] text-[#F5F1E9] flex items-center justify-center font-serif text-sm font-semibold uppercase">
+                    <div className="w-9 h-9 rounded-full bg-[#252B35] text-white flex items-center justify-center font-serif text-sm font-semibold uppercase">
                       {rev.author.charAt(0)}
                     </div>
                     <div>
-                      <h4 className="font-serif text-sm font-semibold text-[#292724]">
+                      <h4 className="font-serif text-sm font-semibold text-[#252B35]">
                         {rev.author}
                       </h4>
-                      <p className="text-[0.68rem] uppercase tracking-wider text-[#786957]">
+                      <p className="text-[0.68rem] uppercase tracking-wider text-[#A98260] font-medium">
                         {rev.projectType}
                       </p>
                     </div>
@@ -179,7 +179,7 @@ export default function WhyChooseUs() {
                     href={BRAND.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-[#786957] group-hover:text-[#C2A477] transition-colors"
+                    className="text-xs text-[#786957] group-hover:text-[#A98260] transition-colors"
                     title="View review on Google Maps"
                     aria-label="View on Google Maps"
                   >
@@ -202,7 +202,7 @@ export default function WhyChooseUs() {
                 key={i}
                 onClick={() => setCurrentPage(i)}
                 className={`h-2 transition-all duration-300 rounded-full ${
-                  currentPage === i ? 'w-8 bg-[#C2A477]' : 'w-2 bg-[#E8E2D7] hover:bg-[#C2A477]/50'
+                  currentPage === i ? 'w-8 bg-[#C7A45D]' : 'w-2 bg-[#E8E2D7] hover:bg-[#C7A45D]/50'
                 }`}
                 aria-label={`Go to review page ${i + 1}`}
               />

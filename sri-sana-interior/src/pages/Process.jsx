@@ -87,10 +87,10 @@ export default function Process() {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(/images/projects/living-rooms/luxury-living-room-tv-unit-arch.jpg)` }}
         />
-        <div className="absolute inset-0 bg-[#26313D]/85 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-[#252B35]/85 backdrop-blur-[2px]" />
         <div className="relative z-10 container-luxury pb-10 sm:pb-16">
-          <p className="eyebrow mb-1 text-[#D5B45B]">{isTe ? 'పారదర్శక పని విధానం' : 'Our Complete Turn-Key Working Process'}</p>
-          <span className="w-12 h-0.5 bg-[#D5B45B] block mb-3" />
+          <p className="eyebrow mb-1 text-[#C7A45D]">{isTe ? 'పారదర్శక పని విధానం' : 'Our Complete Turn-Key Working Process'}</p>
+          <span className="w-12 h-0.5 bg-[#C7A45D] block mb-3" />
           <h1
             className="font-serif text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-semibold text-white mt-2 leading-[1.15]"
             style={{ fontFamily: "'Playfair Display', serif" }}
@@ -105,7 +105,7 @@ export default function Process() {
         </div>
       </section>
 
-      {/* ── INTERACTIVE TIMELINE SELECTOR (7 STAGES) ── */}
+      {/* ── INTERACTIVE TIMELINE SELECTOR (10 STAGES) ── */}
       <section className="bg-white border-b border-[#E8E0D6] sticky top-[64px] sm:top-16 z-30 shadow-xs">
         <div className="container-luxury py-3 sm:py-4 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-2 sm:gap-3 min-w-max">
@@ -115,12 +115,12 @@ export default function Process() {
                 onClick={() => setActiveStep(idx)}
                 className={`flex items-center gap-2.5 px-3.5 sm:px-4 py-2 text-[0.68rem] sm:text-xs uppercase tracking-wider transition-all duration-200 border rounded-xs cursor-pointer ${
                   activeStep === idx
-                    ? 'bg-[#06102B] text-[#00D2FF] border-[#06102B] font-semibold shadow-xs'
-                    : 'bg-[#FAF7F2] text-[#6B6B6B] border-[#E8E0D6] hover:border-[#C5A46D] hover:text-[#06102B]'
+                    ? 'bg-[#252B35] text-[#C7A45D] border-[#252B35] font-semibold shadow-xs'
+                    : 'bg-[#FAF7F2] text-[#6B6B6B] border-[#E8E0D6] hover:border-[#C7A45D] hover:text-[#252B35]'
                 }`}
               >
                 <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[0.62rem] font-bold ${
-                  activeStep === idx ? 'bg-[#00D2FF] text-[#06102B]' : 'bg-[#E8E0D6] text-[#242424]'
+                  activeStep === idx ? 'bg-[#C7A45D] text-[#252B35]' : 'bg-[#E8E0D6] text-[#242424]'
                 }`}>
                   {step.step}
                 </span>
@@ -132,7 +132,7 @@ export default function Process() {
       </section>
 
       {/* ── ACTIVE STAGE DEEP DIVE ── */}
-      <section className="section-padding bg-[#F5F0E8]">
+      <section className="section-padding bg-[#EDE3D3] border-b border-[#D8CFBF]">
         <div className="container-luxury">
           <AnimatePresence mode="wait">
             <motion.div
@@ -141,22 +141,22 @@ export default function Process() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.35 }}
-              className="bg-white border border-[#E8E0D6] p-6 sm:p-10 lg:p-12 shadow-sm rounded-xs"
+              className="bg-white border border-[#D8CFBF] p-6 sm:p-10 lg:p-12 shadow-sm rounded-xs"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
                 {/* Left: Phase Title, Narrative & Stage Visual */}
                 <div className="lg:col-span-7 space-y-6">
                   <div className="flex items-center gap-3">
-                    <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C5A46D]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C7A45D]" style={{ fontFamily: "'Playfair Display', serif" }}>
                       Stage {current.step}
                     </span>
-                    <span className="text-xs uppercase tracking-widest text-[#786957] bg-[#FAF7F2] px-3 py-1 border border-[#E8E0D6] font-medium">
+                    <span className="text-xs uppercase tracking-widest text-[#A98260] bg-[#FAF7F2] px-3 py-1 border border-[#E8E0D6] font-semibold">
                       {current.duration}
                     </span>
                   </div>
 
-                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#242424]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#252B35]" style={{ fontFamily: "'Playfair Display', serif" }}>
                     {isTe && current.titleTe ? current.titleTe : current.title}
                   </h2>
 
@@ -179,7 +179,7 @@ export default function Process() {
                           loading="lazy"
                         />
                       </picture>
-                      <div className="absolute top-3 left-3 bg-[#06102B]/90 text-white text-[0.62rem] tracking-wider uppercase px-3 py-1 border border-[#C2A477]/40">
+                      <div className="absolute top-3 left-3 bg-[#252B35]/90 text-white text-[0.62rem] tracking-wider uppercase px-3 py-1 border border-[#C7A45D]/40 font-semibold">
                         {current.phase} · Site Reference Photo
                       </div>
                       <div className="absolute bottom-3 right-3 bg-black/70 text-white p-2 rounded-full text-xs">
@@ -190,13 +190,13 @@ export default function Process() {
 
                   {/* Deliverables Checklist */}
                   <div className="pt-4 border-t border-[#E8E0D6]">
-                    <h4 className="text-xs uppercase tracking-widest text-[#242424] font-semibold mb-3">
+                    <h4 className="text-xs uppercase tracking-widest text-[#252B35] font-semibold mb-3">
                       Key Deliverables & Action Items:
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {current.deliverables.map((del, dIdx) => (
                         <div key={dIdx} className="flex items-start gap-2.5 text-xs text-[#444444] p-3 bg-[#FAF7F2] border border-[#E8E0D6] rounded-2xs">
-                          <span className="text-[#00D2FF] font-bold">✓</span>
+                          <span className="text-[#C7A45D] font-bold">✓</span>
                           <span>{del}</span>
                         </div>
                       ))}
@@ -207,33 +207,33 @@ export default function Process() {
                 {/* Right: Quality Guarantee & Navigation */}
                 <div className="lg:col-span-5 bg-[#FAF7F2] p-6 sm:p-8 border border-[#E8E0D6] space-y-6 rounded-xs">
                   <div className="border-b border-[#E8E0D6] pb-4">
-                    <span className="text-[0.65rem] tracking-[0.18em] uppercase text-[#C5A46D] font-bold block mb-1">
+                    <span className="text-[0.65rem] tracking-[0.18em] uppercase text-[#C7A45D] font-bold block mb-1">
                       Our Quality Commitment
                     </span>
-                    <h3 className="font-serif text-lg font-semibold text-[#242424]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <h3 className="font-serif text-lg font-semibold text-[#252B35]" style={{ fontFamily: "'Playfair Display', serif" }}>
                       Transparent Execution Standard
                     </h3>
                   </div>
 
-                  <p className="text-xs text-[#6B6152] leading-relaxed">
+                  <p className="text-xs text-[#5C5549] leading-relaxed">
                     At SRI SANA Interiors, no work proceeds without your explicit review and sign-off. The proposed 3D design serves as our shared blueprint for on-site carpentry, stone cutting, and electrical execution.
                   </p>
 
-                  <div className="space-y-3 text-xs text-[#242424]">
+                  <div className="space-y-3 text-xs text-[#252B35]">
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[#C5A46D] font-bold">◈</span>
+                      <span className="text-[#C7A45D] font-bold">◈</span>
                       <span>Review & approve 3D design before work starts</span>
                     </div>
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[#C5A46D] font-bold">◈</span>
+                      <span className="text-[#C7A45D] font-bold">◈</span>
                       <span>Direct founder coordination throughout the project</span>
                     </div>
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[#C5A46D] font-bold">◈</span>
+                      <span className="text-[#C7A45D] font-bold">◈</span>
                       <span>Milestone-based progress with transparent specifications</span>
                     </div>
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[#C5A46D] font-bold">◈</span>
+                      <span className="text-[#C7A45D] font-bold">◈</span>
                       <span>Committed timeline handover in Pragathi Nagar & Hyderabad</span>
                     </div>
                   </div>
@@ -242,14 +242,14 @@ export default function Process() {
                     <button
                       disabled={activeStep === 0}
                       onClick={() => setActiveStep((prev) => Math.max(0, prev - 1))}
-                      className="text-xs uppercase tracking-wider text-[#6B6B6B] disabled:opacity-30 hover:text-[#06102B] cursor-pointer"
+                      className="text-xs uppercase tracking-wider text-[#6B6B6B] disabled:opacity-30 hover:text-[#252B35] cursor-pointer"
                     >
                       ← Previous Stage
                     </button>
                     <button
                       disabled={activeStep === PROCESS_STEPS_DETAILED.length - 1}
                       onClick={() => setActiveStep((prev) => Math.min(PROCESS_STEPS_DETAILED.length - 1, prev + 1))}
-                      className="text-xs uppercase tracking-wider text-[#06102B] disabled:opacity-30 font-semibold hover:text-[#C5A46D] cursor-pointer"
+                      className="text-xs uppercase tracking-wider text-[#252B35] disabled:opacity-30 font-semibold hover:text-[#C7A45D] cursor-pointer"
                     >
                       Next Stage →
                     </button>

@@ -19,14 +19,14 @@ export default function ServicesSection() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#C2A477]" />
-              <span className="eyebrow">
+              <span className="w-8 h-px bg-[#C7A45D]" />
+              <span className="eyebrow text-[#A98260]">
                 {isTe ? 'మా డిజైన్ సేవలు' : 'Comprehensive Design Disciplines'}
               </span>
             </div>
             <h2
               id="services-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#292724] leading-tight"
+              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#252B35] leading-tight"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
               {isTe ? 'ఏడు సిగ్నేచర్ డిజైన్ నైపుణ్యాలు' : 'Seven Architectural Disciplines'}
@@ -55,25 +55,25 @@ export default function ServicesSection() {
                   onMouseEnter={() => setActiveTab(index)}
                   onClick={() => setActiveTab(index)}
                   className={`py-4 sm:py-4.5 px-3 transition-all duration-300 cursor-pointer group flex items-start justify-between gap-4 ${
-                    isActive ? 'bg-[#F5F1E9] border-l-2 border-[#193B80]' : 'hover:bg-[#F5F1E9]/50'
+                    isActive ? 'bg-white border-l-2 border-[#A98260] shadow-xs' : 'hover:bg-white/50'
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
                     <span className={`font-serif text-xs font-semibold tracking-wider pt-0.5 transition-colors ${
-                      isActive ? 'text-[#193B80]' : 'text-[#786957]'
+                      isActive ? 'text-[#A98260]' : 'text-[#786957]'
                     }`}>
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <div>
                       <h3
                         className={`font-serif text-base sm:text-lg font-medium transition-colors ${
-                          isActive ? 'text-[#26313D]' : 'text-[#292724]/80 group-hover:text-[#292724]'
+                          isActive ? 'text-[#252B35]' : 'text-[#252B35]/80 group-hover:text-[#252B35]'
                         }`}
                         style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
                       >
                         {isTe ? service.titleTelugu : service.title}
                       </h3>
-                      <p className="text-xs text-[#786957] line-clamp-1 mt-0.5 font-normal">
+                      <p className="text-xs text-[#5C5549] line-clamp-1 mt-0.5 font-normal">
                         {isTe ? service.shortDescTelugu : service.shortDesc}
                       </p>
                     </div>
@@ -82,7 +82,7 @@ export default function ServicesSection() {
                   <Link
                     to={service.path}
                     className={`shrink-0 p-1.5 text-xs transition-transform duration-300 ${
-                      isActive ? 'text-[#193B80] translate-x-1' : 'text-[#786957] opacity-0 group-hover:opacity-100'
+                      isActive ? 'text-[#A98260] translate-x-1' : 'text-[#786957] opacity-0 group-hover:opacity-100'
                     }`}
                     aria-label={`View ${service.title}`}
                   >
@@ -95,7 +95,7 @@ export default function ServicesSection() {
 
           {/* Right Column: Heroic Architectural Photography for Selected Service */}
           <div className="lg:col-span-7 relative">
-            <div className="relative overflow-hidden bg-[#DED4C5] h-[480px] lg:h-[580px] rounded-xs shadow-sm">
+            <div className="relative overflow-hidden bg-[#DED4C5] h-[480px] lg:h-[580px] rounded-xs shadow-md border border-[#E8E2D7]">
               <motion.img
                 key={activeService.id}
                 src={activeService.image}
@@ -107,9 +107,9 @@ export default function ServicesSection() {
               />
 
               {/* Floating Architectural Material Tag */}
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#292724]/90 via-[#292724]/40 to-transparent p-8 text-white">
+              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#252B35]/95 via-[#252B35]/50 to-transparent p-8 text-white">
                 <div className="max-w-xl">
-                  <p className="text-[0.68rem] tracking-[0.2em] uppercase text-[#C2A477] font-semibold mb-2">
+                  <p className="text-[0.68rem] tracking-[0.2em] uppercase text-[#C7A45D] font-semibold mb-2">
                     {activeService.tagline || 'Specialized Craftsmanship & Spatial Mastery'}
                   </p>
                   <p className="text-xs sm:text-sm text-white/90 leading-relaxed font-light mb-4">
@@ -117,10 +117,10 @@ export default function ServicesSection() {
                   </p>
                   
                   {activeService.materials && (
-                    <div className="flex flex-wrap items-center gap-2 text-[0.65rem] tracking-wider uppercase text-white/70">
-                      <span className="text-[#C2A477]">Materials:</span>
+                    <div className="flex flex-wrap items-center gap-2 text-[0.65rem] tracking-wider uppercase text-white/80">
+                      <span className="text-[#C7A45D]">Materials:</span>
                       {activeService.materials.slice(0, 3).map((mat, i) => (
-                        <span key={i} className="bg-white/10 px-2 py-0.5 backdrop-blur-sm">
+                        <span key={i} className="bg-white/10 px-2 py-0.5 backdrop-blur-sm border border-white/10">
                           {mat}
                         </span>
                       ))}
@@ -135,7 +135,7 @@ export default function ServicesSection() {
 
         {/* ── SECONDARY EDITORIAL TRIO: ARCHITECTURAL GALLERY GRID ── */}
         <div className="border-t border-[#E8E2D7] pt-14">
-          <p className="text-[0.68rem] tracking-[0.24em] uppercase text-[#786957] font-semibold mb-8">
+          <p className="text-[0.68rem] tracking-[0.24em] uppercase text-[#A98260] font-semibold mb-8">
             Specialized Interior Sectors
           </p>
 
@@ -146,29 +146,29 @@ export default function ServicesSection() {
                 to={svc.path}
                 className="group block"
               >
-                <div className="overflow-hidden bg-[#DED4C5] mb-5 aspect-[4/3] relative">
+                <div className="overflow-hidden bg-[#DED4C5] mb-5 aspect-[4/3] relative rounded-2xs border border-[#E8E2D7]">
                   <img
                     src={svc.image}
                     alt={svc.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute top-4 left-4 bg-[#292724]/80 text-[#F5F1E9] text-[0.65rem] tracking-[0.16em] uppercase px-3 py-1 font-medium">
+                  <div className="absolute top-4 left-4 bg-[#252B35]/90 text-white text-[0.65rem] tracking-[0.16em] uppercase px-3 py-1 font-medium border border-[#C7A45D]/40">
                     Sector {String(idx + 1).padStart(2, '0')}
                   </div>
                 </div>
 
                 <div className="flex items-baseline justify-between gap-4 mb-2">
                   <h4
-                    className="font-serif text-lg font-medium text-[#292724] group-hover:text-[#C2A477] transition-colors"
+                    className="font-serif text-lg font-medium text-[#252B35] group-hover:text-[#A98260] transition-colors"
                     style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
                   >
                     {isTe ? svc.titleTelugu : svc.title}
                   </h4>
-                  <span className="text-xs text-[#786957] group-hover:text-[#C2A477] transition-colors">↗</span>
+                  <span className="text-xs text-[#786957] group-hover:text-[#A98260] transition-colors">↗</span>
                 </div>
 
-                <p className="text-xs text-[#786957] leading-relaxed line-clamp-2">
+                <p className="text-xs text-[#5C5549] leading-relaxed line-clamp-2">
                   {isTe ? svc.shortDescTelugu : svc.shortDesc}
                 </p>
               </Link>

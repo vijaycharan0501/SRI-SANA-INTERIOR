@@ -14,19 +14,19 @@ export default function AboutSection() {
   const isTe = language === 'te';
 
   return (
-    <section className="bg-[#F5F1E9] section-padding relative border-b border-[#E8E2D7]" aria-labelledby="about-heading">
+    <section className="bg-[#EDE3D3] section-padding relative border-b border-[#D8CFBF]" aria-labelledby="about-heading">
       <div className="container-luxury">
         {/* Subtle Section Tag with Official Monogram Emblem */}
         <div className="flex items-center gap-3 mb-10">
-          <div className="h-7 w-auto aspect-[1024/659] rounded overflow-hidden border border-[#1D4ED8]/40 shadow-xs bg-[#06102B] shrink-0">
+          <div className="h-7 w-auto aspect-[1024/659] rounded overflow-hidden border border-[#C7A45D]/40 shadow-xs bg-[#252B35] shrink-0">
             <img
               src="/images/logo/sri-sana-logo.jpg"
               alt="SRI SANA Interiors"
               className="w-full h-full object-contain"
             />
           </div>
-          <span className="w-8 h-px bg-[#C2A477]" />
-          <span className="eyebrow text-[#C2A477]">
+          <span className="w-8 h-px bg-[#C7A45D]" />
+          <span className="eyebrow text-[#A98260]">
             {isTe ? 'శ్రీ సానా మోడ్యులర్ ఇంటీరియర్స్' : 'SRI SANA MODULAR INTERIOR · HYDERABAD'}
           </span>
         </div>
@@ -38,7 +38,7 @@ export default function AboutSection() {
             <div className="relative">
               {/* Primary Architectural Image */}
               <motion.div
-                className="overflow-hidden bg-[#DED4C5] relative"
+                className="overflow-hidden bg-[#DED4C5] relative shadow-lg"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -50,14 +50,14 @@ export default function AboutSection() {
                   className="w-full h-[520px] object-cover transition-transform duration-700 hover:scale-103"
                   loading="lazy"
                 />
-                <div className="absolute top-4 left-4 bg-[#26313D]/90 text-white text-[0.6rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#D5B45B]/40">
+                <div className="absolute top-4 left-4 bg-[#252B35]/90 text-white text-[0.6rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#C7A45D]/50 font-medium">
                   Studio Atelier & Experience Centre
                 </div>
               </motion.div>
 
               {/* Offset Detail Image (Architectural Fragment) */}
               <motion.div
-                className="hidden sm:block absolute -bottom-10 -right-8 w-56 lg:w-64 overflow-hidden border-8 border-[#F5F1E9] shadow-2xl bg-[#DED4C5] relative"
+                className="hidden sm:block absolute -bottom-10 -right-8 w-56 lg:w-64 overflow-hidden border-8 border-[#EDE3D3] shadow-2xl bg-[#DED4C5] relative"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -69,19 +69,19 @@ export default function AboutSection() {
                   className="w-full h-44 object-cover"
                   loading="lazy"
                 />
-                <div className="absolute bottom-2 left-2 bg-[#26313D]/90 text-white text-[0.55rem] tracking-wider uppercase px-2 py-0.5 border border-[#D5B45B]/40">
+                <div className="absolute bottom-2 left-2 bg-[#252B35]/90 text-white text-[0.55rem] tracking-wider uppercase px-2 py-0.5 border border-[#C7A45D]/50 font-medium">
                   Completed Interior Project
                 </div>
               </motion.div>
 
               {/* Subtle Architectural Corner Accent */}
-              <div className="absolute -top-4 -left-4 w-16 h-16 border-t border-l border-[#C2A477]/60 pointer-events-none" />
+              <div className="absolute -top-4 -left-4 w-16 h-16 border-t border-l border-[#C7A45D]/80 pointer-events-none" />
             </div>
 
             {/* Studio Provenance Tag */}
-            <div className="mt-6 flex items-center gap-3 text-[0.68rem] tracking-[0.2em] uppercase text-[#786957]">
+            <div className="mt-6 flex items-center gap-3 text-[0.68rem] tracking-[0.2em] uppercase text-[#A98260] font-medium">
               <span>Bespoke Living Spaces</span>
-              <span className="w-1 h-1 rounded-full bg-[#C2A477]" />
+              <span className="w-1 h-1 rounded-full bg-[#C7A45D]" />
               <span>Pragathi Nagar, Hyderabad</span>
             </div>
           </div>
@@ -90,7 +90,7 @@ export default function AboutSection() {
           <div className="lg:col-span-6 flex flex-col justify-center">
             <motion.h2
               id="about-heading"
-              className="font-serif text-3xl sm:text-4xl xl:text-[2.85rem] font-medium text-[#292724] leading-[1.18] tracking-tight mb-7"
+              className="font-serif text-3xl sm:text-4xl xl:text-[2.85rem] font-medium text-[#252B35] leading-[1.18] tracking-tight mb-7"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
               initial="hidden" whileInView="show" viewport={{ once: true }}
               variants={fadeUp} transition={{ duration: 0.6 }}
@@ -102,7 +102,7 @@ export default function AboutSection() {
             </motion.h2>
 
             <motion.p
-              className={`text-[#786957] text-[0.98rem] leading-[1.8] mb-6 font-normal ${isTe ? 'font-telugu' : ''}`}
+              className={`text-[#5C5549] text-[0.98rem] leading-[1.8] mb-6 font-normal ${isTe ? 'font-telugu' : ''}`}
               initial="hidden" whileInView="show" viewport={{ once: true }}
               variants={fadeUp} transition={{ duration: 0.6, delay: 0.1 }}
             >
@@ -113,7 +113,7 @@ export default function AboutSection() {
             </motion.p>
 
             <motion.p
-              className={`text-[#786957] text-[0.98rem] leading-[1.8] mb-10 font-normal ${isTe ? 'font-telugu' : ''}`}
+              className={`text-[#5C5549] text-[0.98rem] leading-[1.8] mb-10 font-normal ${isTe ? 'font-telugu' : ''}`}
               initial="hidden" whileInView="show" viewport={{ once: true }}
               variants={fadeUp} transition={{ duration: 0.6, delay: 0.15 }}
             >
@@ -125,19 +125,19 @@ export default function AboutSection() {
 
             {/* Minimal Architectural Metrics */}
             <motion.div
-              className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-[#E8E2D7] mb-10"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-[#D8CFBF] mb-10"
               initial="hidden" whileInView="show" viewport={{ once: true }}
               variants={fadeUp} transition={{ duration: 0.6, delay: 0.2 }}
             >
               {STATS.map((s, idx) => (
                 <div key={s.label} className="flex flex-col">
                   <span
-                    className="font-serif text-3xl font-normal text-[#292724] mb-1.5"
+                    className="font-serif text-3xl font-normal text-[#252B35] mb-1.5"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
                     {s.value}
                   </span>
-                  <span className="text-[0.68rem] text-[#786957] tracking-[0.12em] uppercase font-medium">
+                  <span className="text-[0.68rem] text-[#A98260] tracking-[0.12em] uppercase font-semibold">
                     {s.label}
                   </span>
                 </div>
@@ -157,7 +157,7 @@ export default function AboutSection() {
 
               <Link
                 to="/projects"
-                className="text-[0.78rem] tracking-[0.14em] uppercase font-medium text-[#292724] hover:text-[#C2A477] transition-colors inline-flex items-center gap-2 group"
+                className="text-[0.78rem] tracking-[0.14em] uppercase font-medium text-[#252B35] hover:text-[#A98260] transition-colors inline-flex items-center gap-2 group"
               >
                 <span>{isTe ? 'ప్రాజెక్టులు చూడండి' : 'View Portfolio'}</span>
                 <span className="transform group-hover:translate-x-1 transition-transform">↗</span>

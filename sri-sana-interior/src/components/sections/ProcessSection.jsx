@@ -96,7 +96,7 @@ export default function ProcessSection() {
   return (
     <section
       id="working-process"
-      className="bg-[#F5F1E9] section-padding border-b border-[#E8E2D7] relative overflow-hidden scroll-mt-20"
+      className="bg-[#EDE3D3] section-padding border-b border-[#D8CFBF] relative overflow-hidden scroll-mt-20"
       aria-labelledby="process-heading"
     >
       <div className="container-luxury">
@@ -107,14 +107,14 @@ export default function ProcessSection() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#D5B45B]" />
-              <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#193B80]">
+              <span className="w-8 h-px bg-[#C7A45D]" />
+              <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#A98260]">
                 {isTe ? 'శ్రీ సానా పని విధానం · పూర్తి టర్న్‌కీ సేవలు' : 'Our Working Process · Turn-Key Methodology'}
               </span>
             </div>
             <h2
               id="process-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#26313D] leading-tight"
+              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#252B35] leading-tight"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
               {isTe ? 'మీ దృష్టి నుండి మీ కలల ప్రదేశం వరకు' : 'From Your Vision to Your Dream Space'}
@@ -142,8 +142,8 @@ export default function ProcessSection() {
         ════════════════════════════════════════════════════════════ */}
         <div className="relative mb-24">
           {/* Vertical Connecting Spine */}
-          <div className="hidden lg:block absolute left-1/2 top-10 bottom-10 w-0.5 bg-[#DED4C5] -translate-x-1/2 pointer-events-none" />
-          <div className="block lg:hidden absolute left-5 top-10 bottom-10 w-0.5 bg-[#DED4C5] pointer-events-none" />
+          <div className="hidden lg:block absolute left-1/2 top-10 bottom-10 w-0.5 bg-[#C7A45D]/40 -translate-x-1/2 pointer-events-none" />
+          <div className="block lg:hidden absolute left-5 top-10 bottom-10 w-0.5 bg-[#C7A45D]/40 pointer-events-none" />
 
           <div className="space-y-12 sm:space-y-16">
             {steps.map((stage, idx) => {
@@ -163,7 +163,7 @@ export default function ProcessSection() {
                   {/* Stage Visual Card */}
                   <div className="w-full lg:w-1/2 pl-12 lg:pl-0">
                     <div
-                      className="group relative aspect-[16/10] overflow-hidden rounded-xs bg-[#DED4C5] border border-[#E8E2D7] shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300"
+                      className="group relative aspect-[16/10] overflow-hidden rounded-xs bg-[#DED4C5] border border-[#D8CFBF] shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300"
                       onClick={(e) => openLightbox(idx, e)}
                     >
                       <picture>
@@ -177,13 +177,13 @@ export default function ProcessSection() {
                       </picture>
 
                       {/* Stage Badge Overlay */}
-                      <div className="absolute top-4 left-4 bg-[#26313D]/95 text-white text-[0.62rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#D5B45B]/40 backdrop-blur-xs font-semibold">
+                      <div className="absolute top-4 left-4 bg-[#252B35]/95 text-white text-[0.62rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#C7A45D]/40 backdrop-blur-xs font-semibold">
                         {stage.phase} · {stage.imageType || 'Verified Phase'}
                       </div>
 
                       {/* Zoom Indicator */}
-                      <div className="absolute bottom-3 right-3 bg-black/75 hover:bg-[#26313D] text-white p-2 rounded-full backdrop-blur-xs transition-colors">
-                        <svg className="w-3.5 h-3.5 text-[#D5B45B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="absolute bottom-3 right-3 bg-black/75 hover:bg-[#252B35] text-white p-2 rounded-full backdrop-blur-xs transition-colors">
+                        <svg className="w-3.5 h-3.5 text-[#C7A45D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
                         </svg>
                       </div>
@@ -191,15 +191,15 @@ export default function ProcessSection() {
                   </div>
 
                   {/* Numbered Center Node on Spine */}
-                  <div className="absolute left-5 lg:left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-[#26313D] border-2 border-[#D5B45B] text-white text-xs font-bold shadow-md z-10 shrink-0">
-                    <span className="text-[#D5B45B]">{stage.step}</span>
+                  <div className="absolute left-5 lg:left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-[#252B35] border-2 border-[#C7A45D] text-white text-xs font-bold shadow-md z-10 shrink-0">
+                    <span className="text-[#C7A45D]">{stage.step}</span>
                   </div>
 
                   {/* Stage Narrative Content */}
                   <div className="w-full lg:w-1/2 pl-12 lg:pl-0">
-                    <div className="bg-white p-6 sm:p-8 rounded-xs border border-[#E8E2D7] shadow-xs relative">
+                    <div className="bg-white p-6 sm:p-8 rounded-xs border border-[#D8CFBF] shadow-xs relative">
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-[0.65rem] tracking-[0.18em] uppercase text-[#193B80] font-bold">
+                        <span className="text-[0.65rem] tracking-[0.18em] uppercase text-[#A98260] font-bold">
                           Step {stage.step} · {stage.duration}
                         </span>
                         <span className="text-[0.65rem] text-[#786957] font-semibold bg-[#FAF7F2] px-2.5 py-0.5 border border-[#E8E2D7]">
@@ -208,7 +208,7 @@ export default function ProcessSection() {
                       </div>
 
                       <h3
-                        className="font-serif text-xl sm:text-2xl font-medium text-[#26313D] mb-3 leading-snug"
+                        className="font-serif text-xl sm:text-2xl font-medium text-[#252B35] mb-3 leading-snug"
                         style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
                       >
                         {isTe && stage.titleTe ? stage.titleTe : stage.title}
@@ -230,7 +230,7 @@ export default function ProcessSection() {
                                 key={dIdx}
                                 className="flex items-start gap-2 text-[0.7rem] text-[#444444] bg-[#FAF7F2] p-2 border border-[#E8E2D7]/70 rounded-2xs"
                               >
-                                <span className="text-[#42AFC7] font-bold text-xs leading-none">✓</span>
+                                <span className="text-[#C7A45D] font-bold text-xs leading-none">✓</span>
                                 <span className="leading-tight">{item}</span>
                               </div>
                             ))}
@@ -251,13 +251,13 @@ export default function ProcessSection() {
         <div className="mb-24">
           <div className="max-w-2xl mb-12">
             <div className="flex items-center gap-3 mb-3">
-              <span className="w-8 h-px bg-[#D5B45B]" />
-              <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#193B80]">
+              <span className="w-8 h-px bg-[#C7A45D]" />
+              <span className="text-[0.68rem] tracking-[0.2em] uppercase font-semibold text-[#A98260]">
                 {isTe ? 'మా పూర్తి ఇంటీరియర్ సేవలు' : 'End-to-End Scope · Confirmed Services'}
               </span>
             </div>
             <h3
-              className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-[#26313D]"
+              className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-[#252B35]"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
               {isTe ? 'శ్రీ సానా నిర్వహించే పూర్తి ఇంటీరియర్ పనులు' : 'Complete Interior Work We Handle'}
@@ -275,7 +275,7 @@ export default function ProcessSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="bg-white border border-[#E8E2D7] rounded-xs overflow-hidden flex flex-col hover:border-[#D5B45B] hover:shadow-md transition-all group"
+                className="bg-white border border-[#D8CFBF] rounded-xs overflow-hidden flex flex-col hover:border-[#C7A45D] hover:shadow-md transition-all group"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#DED4C5]">
                   <picture>
@@ -287,7 +287,7 @@ export default function ProcessSection() {
                       loading="lazy"
                     />
                   </picture>
-                  <div className="absolute top-3 left-3 bg-[#26313D]/90 text-white text-[0.58rem] tracking-wider uppercase px-2 py-0.5 border border-[#D5B45B]/30 font-semibold">
+                  <div className="absolute top-3 left-3 bg-[#252B35]/90 text-white text-[0.58rem] tracking-wider uppercase px-2 py-0.5 border border-[#C7A45D]/40 font-semibold">
                     {srv.tag}
                   </div>
                 </div>
@@ -295,16 +295,16 @@ export default function ProcessSection() {
                 <div className="p-5 flex flex-col flex-1 justify-between">
                   <div>
                     <h4
-                      className="font-serif text-base font-semibold text-[#26313D] group-hover:text-[#193B80] transition-colors mb-2"
+                      className="font-serif text-base font-semibold text-[#252B35] group-hover:text-[#A98260] transition-colors mb-2"
                       style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
                     >
                       {isTe && srv.titleTe ? srv.titleTe : srv.title}
                     </h4>
-                    <p className="text-xs text-[#6B6152] leading-relaxed mb-4">
+                    <p className="text-xs text-[#5C5549] leading-relaxed mb-4">
                       {srv.desc}
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-[#E8E2D7]/60 flex items-center justify-between text-[0.68rem] text-[#193B80] font-bold">
+                  <div className="pt-3 border-t border-[#E8E2D7]/60 flex items-center justify-between text-[0.68rem] text-[#A98260] font-bold">
                     <span>Turn-key Execution</span>
                     <span>✓</span>
                   </div>
@@ -317,12 +317,12 @@ export default function ProcessSection() {
         {/* ════════════════════════════════════════════════════════════
             CUSTOMER CALL TO ACTION (PART 10)
         ════════════════════════════════════════════════════════════ */}
-        <div className="bg-[#26313D] text-white rounded-xs p-8 sm:p-12 lg:p-16 border border-[#D5B45B]/35 relative overflow-hidden shadow-xl">
-          <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-[#193B80]/30 blur-3xl pointer-events-none" />
-          <div className="absolute -left-20 -top-20 w-80 h-80 rounded-full bg-[#42AFC7]/15 blur-3xl pointer-events-none" />
+        <div className="bg-[#252B35] text-white rounded-xs p-8 sm:p-12 lg:p-16 border border-[#C7A45D]/40 relative overflow-hidden shadow-2xl">
+          <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-[#A98260]/20 blur-3xl pointer-events-none" />
+          <div className="absolute -left-20 -top-20 w-80 h-80 rounded-full bg-[#C7A45D]/15 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-2xl">
-            <span className="text-[0.68rem] tracking-[0.2em] uppercase text-[#42AFC7] font-bold block mb-2">
+            <span className="text-[0.68rem] tracking-[0.2em] uppercase text-[#C7A45D] font-bold block mb-2">
               {isTe ? 'మీ ఇంటీరియర్ ప్రయాణాన్ని ప్రారంభించండి' : 'Personalised Consultation & Inquiry'}
             </span>
 
@@ -333,7 +333,7 @@ export default function ProcessSection() {
               {isTe ? 'మీ స్థలాన్ని మార్చడానికి సిద్ధంగా ఉన్నారా?' : 'Ready to Transform Your Space?'}
             </h3>
 
-            <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-8 font-normal">
+            <p className="text-sm sm:text-base text-[#EDE3D3]/85 leading-relaxed mb-8 font-normal">
               {isTe
                 ? 'మా బృందాన్ని సంప్రదించి మీ ఇంటీరియర్ అవసరాలను తెలియజేయండి. ప్రాథమిక చర్చ తర్వాత, మీరు ముందుకు సాగడానికి ఆసక్తి చూపినప్పుడు సైట్ విజిట్ మరియు 3D డిజైన్ ప్లానింగ్ ఏర్పాటు చేయబడుతుంది.'
                 : 'Connect with our team to share your interior design requirements. After an initial discussion to understand your expectations, and when you are interested in moving forward, our team arranges a detailed site visit and develops your 3D design proposal.'}
@@ -343,14 +343,14 @@ export default function ProcessSection() {
               <a
                 href="#book-consultation"
                 onClick={handleScrollToBooking}
-                className="btn-primary text-xs sm:text-sm px-7 py-3.5 shadow-lg bg-[#D5B45B] text-[#26313D] hover:bg-white font-bold"
+                className="btn-primary text-xs sm:text-sm px-7 py-3.5 shadow-lg bg-[#C7A45D] text-[#252B35] hover:bg-white font-bold"
               >
                 {isTe ? 'ప్రాజెక్ట్ ప్రారంభించండి' : 'Start Your Interior Project'}
               </a>
 
               <a
                 href="#featured-projects"
-                className="px-6 py-3.5 border border-white/40 text-white hover:bg-white hover:text-[#26313D] transition-all text-xs uppercase tracking-wider font-semibold rounded-xs"
+                className="px-6 py-3.5 border border-white/40 text-white hover:bg-white hover:text-[#252B35] transition-all text-xs uppercase tracking-wider font-semibold rounded-xs"
               >
                 {isTe ? 'ప్రాజెక్టులను చూడండి' : 'Explore Our Projects'}
               </a>
@@ -359,7 +359,7 @@ export default function ProcessSection() {
                 href={getWhatsAppUrl('Hello Sri Sana, I would like to inquire about interior design services for my property.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 border border-[#42AFC7]/60 text-[#42AFC7] hover:bg-[#42AFC7] hover:text-[#26313D] transition-all text-xs uppercase tracking-wider font-semibold rounded-xs"
+                className="px-6 py-3.5 border border-[#C7A45D]/60 text-[#C7A45D] hover:bg-[#C7A45D] hover:text-[#252B35] transition-all text-xs uppercase tracking-wider font-semibold rounded-xs"
               >
                 Chat on WhatsApp 💬
               </a>

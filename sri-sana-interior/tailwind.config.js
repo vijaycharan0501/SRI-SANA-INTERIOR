@@ -7,14 +7,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory:        '#F5F1E9',
-        gold:         '#C2A477',
+        ivory:        '#EDE3D3', // Warm Cream
+        gold:         '#C7A45D', // Muted Brass
         'gold-light': '#D4B882',
-        'gold-dark':  '#A8894F',
-        charcoal:     '#292724',
-        beige:        '#DED4C5',
-        taupe:        '#786957',
+        'gold-dark':  '#A98260', // Walnut Brown
+        charcoal:     '#252B35', // Deep Charcoal
+        beige:        '#EDE3D3', // Warm Cream
+        taupe:        '#A98260', // Walnut Brown
         'pure-white': '#FFFFFF',
+        // Modern Heritage Luxury Official System
+        'warm-cream': '#EDE3D3',
+        'walnut':     '#A98260',
+        'forest':     '#263C36',
+        'deep-charcoal': '#252B35',
+        'brass':      '#C7A45D',
         // Official SRI SANA Interiors Brand Palette
         navy:         '#06102B',
         'navy-deep':   '#03091E',
@@ -25,9 +31,8 @@ export default {
         'cyan-soft':   '#E0F2FE',
         // Enhanced Complementary Palette
         teal:          '#42AFC7',
-        forest:        '#263B35',
-        'soft-gold':   '#D5B45B',
-        graphite:      '#26313D',
+        'soft-gold':   '#C7A45D',
+        graphite:      '#252B35',
       },
       fontFamily: {
         serif:   ["'Playfair Display'", 'Georgia', 'serif'],
