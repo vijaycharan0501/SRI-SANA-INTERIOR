@@ -67,6 +67,7 @@ export default function Navbar() {
     { label: t('nav.about'),        path: '/about' },
     { label: t('nav.services'),     path: '/services' },
     { label: t('nav.projects'),     path: '/projects' },
+    { label: isTe ? 'డిజైన్ నుండి వాస్తవికత' : 'Design to Reality', path: '/design-to-reality' },
     { label: t('nav.process'),      path: '/process' },
     { label: t('nav.testimonials'), path: '/testimonials' },
     { label: t('nav.blog'),         path: '/blog' },
@@ -78,8 +79,9 @@ export default function Navbar() {
     { label: t('nav.about'),        path: '/about' },
     { label: t('nav.services'),     path: '/services' },
     { label: t('nav.projects'),     path: '/projects' },
+    { label: isTe ? 'డిజైన్ టు రియాలిటీ' : 'Design to Reality', path: '/design-to-reality' },
     { label: t('nav.process'),      path: '/process' },
-    { label: t('nav.blog'),         path: '/blog' },
+    { label: t('nav.contact'),      path: '/contact' },
   ];
 
   return (

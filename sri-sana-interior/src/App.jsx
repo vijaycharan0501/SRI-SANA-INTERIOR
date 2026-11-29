@@ -11,6 +11,7 @@ import Services       from '@pages/Services';
 import ServiceDetail  from '@pages/ServiceDetail';
 import Projects       from '@pages/Projects';
 import ProjectDetail  from '@pages/ProjectDetail';
+import DesignToReality from '@pages/DesignToReality';
 import Showcase3D     from '@pages/Showcase3D';
 import Process        from '@pages/Process';
 import Testimonials   from '@pages/Testimonials';
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="/services/:id"      element={<ServiceDetail />} />
             <Route path="/projects"          element={<Projects />} />
             <Route path="/projects/:slug"    element={<ProjectDetail />} />
+            <Route path="/design-to-reality" element={<DesignToReality />} />
             <Route path="/showcase-3d"       element={<Showcase3D />} />
             <Route path="/process"           element={<Process />} />
             <Route path="/testimonials"      element={<Testimonials />} />

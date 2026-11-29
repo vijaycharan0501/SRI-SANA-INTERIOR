@@ -66,6 +66,31 @@ const projectSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    designToReality: {
+      enabled: {
+        type: Boolean,
+        default: false,
+      },
+      originalSiteImages: [
+        {
+          type: String,
+        },
+      ],
+      threeDDesignImages: [
+        {
+          type: String,
+        },
+      ],
+      completedInteriorImages: [
+        {
+          type: String,
+        },
+      ],
+      comparisonNotes: {
+        type: String,
+        default: '',
+      },
+    },
     status: {
       type: String,
       enum: ['published', 'draft', 'archived'],

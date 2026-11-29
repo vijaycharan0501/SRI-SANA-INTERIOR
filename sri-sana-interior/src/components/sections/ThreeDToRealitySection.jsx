@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { THREE_D_JOURNEY_STAGES } from '@constants/brand';
 import { useApp } from '@context/AppContext';
 import Lightbox from '@components/ui/Lightbox';
@@ -284,6 +285,22 @@ export default function ThreeDToRealitySection() {
             </div>
           </div>
 
+        </div>
+
+        {/* ── DESIGN TO REALITY INTERACTIVE SHOWCASE LINK ── */}
+        <div className="mt-12 text-center">
+          <Link
+            to="/design-to-reality"
+            className="inline-flex items-center gap-3 px-7 py-3.5 bg-[#C7A45D] text-[#252B35] font-bold text-xs sm:text-sm uppercase tracking-widest hover:bg-[#d8b874] transition-all shadow-lg rounded-xs"
+          >
+            <svg className="w-4 h-4 text-[#252B35]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            <span>{isTe ? 'ఇంటరాక్టివ్ డిజైన్ టు రియాలిటీ గ్యాలరీని అన్వేషించండి' : 'Explore Full Design to Reality Gallery with Before & After Slider'}</span>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </Link>
         </div>
 
       </div>

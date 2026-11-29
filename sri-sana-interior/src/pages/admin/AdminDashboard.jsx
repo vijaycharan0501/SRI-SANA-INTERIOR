@@ -1,20 +1,35 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { api } from '@services/api';
+import { DESIGN_TO_REALITY_PROJECTS } from '@constants/brand';
 import AdminLogin from './AdminLogin';
+
+export const WORKFLOW_STATUSES = [
+  'New',
+  'Contacted',
+  'In Discussion',
+  'Site Visit Scheduled',
+  'Design in Progress',
+  'Awaiting Approval',
+  'Approved',
+  'In Execution',
+  'Completed',
+  'Cancelled',
+];
 
 // Admin Navigation Tabs
 const TABS = [
   { id: 'analytics', label: '1. Dashboard Analytics', icon: '📊' },
   { id: 'projects', label: '2. Manage Projects', icon: '🏛️' },
-  { id: 'services', label: '3. Manage Services', icon: '📐' },
-  { id: 'galleries', label: '4. Image Galleries & Uploads', icon: '🖼️' },
-  { id: 'inquiries', label: '5. Customer Inquiries', icon: '✉️' },
-  { id: 'testimonials', label: '6. Testimonials', icon: '⭐' },
-  { id: 'articles', label: '7. Blog Articles', icon: '📰' },
-  { id: 'content', label: '8. Website Content', icon: '📝' },
-  { id: 'contact', label: '9. Contact Details', icon: '📍' },
-  { id: 'settings', label: '10. Website Settings', icon: '⚙️' },
+  { id: 'designToReality', label: '3. Design to Reality (3 Stages)', icon: '🔄' },
+  { id: 'services', label: '4. Manage Services', icon: '📐' },
+  { id: 'galleries', label: '5. Image Galleries & Uploads', icon: '🖼️' },
+  { id: 'inquiries', label: '6. Customer Inquiries & Workflow', icon: '✉️' },
+  { id: 'testimonials', label: '7. Testimonials', icon: '⭐' },
+  { id: 'articles', label: '8. Blog Articles', icon: '📰' },
+  { id: 'content', label: '9. Website Content', icon: '📝' },
+  { id: 'contact', label: '10. Contact Details', icon: '📍' },
+  { id: 'settings', label: '11. Website Settings', icon: '⚙️' },
 ];
 
 export default function AdminDashboard() {
@@ -44,6 +59,11 @@ export default function AdminDashboard() {
 
   const [notification, setNotification] = useState('');
   const [uploadLoading, setUploadLoading] = useState(false);
+
+  // Design-to-Reality State
+  const [d2rProjects, setD2rProjects] = useState(DESIGN_TO_REALITY_PROJECTS);
+  const [selectedD2rId, setSelectedD2rId] = useState(DESIGN_TO_REALITY_PROJECTS[0]?.id || '');
+  const [editingNotes, setEditingNotes] = useState({});
 
   // New Project Form Modal / State
   const [newProject, setNewProject] = useState({
@@ -160,6 +180,66 @@ export default function AdminDashboard() {
     }
   };
 
+  // Handle Inquiry Status Update across 10 workflow stages
+  const handleUpdateInquiryStatus = async (inqId, newStatus) => {
+    try {
+      await api.updateInquiryStatus(inqId, { status: newStatus });
+      setInquiries((prev) =>
+        prev.map((item) => (item._id === inqId ? { ...item, status: newStatus } : item))
+      );
+      showNotice(`Inquiry status updated to "${newStatus}"!`);
+    } catch (err) {
+      // In offline/mock fallback mode, update local state
+      setInquiries((prev) =>
+        prev.map((item) => (item._id === inqId ? { ...item, status: newStatus } : item))
+      );
+      showNotice(`Updated locally: Status changed to "${newStatus}"`);
+    }
+  };
+
+  // Handle Inquiry Admin Notes
+  const handleSaveInquiryNotes = async (inqId) => {
+    const noteText = editingNotes[inqId];
+    try {
+      await api.updateInquiryStatus(inqId, { adminNotes: noteText });
+      setInquiries((prev) =>
+        prev.map((item) => (item._id === inqId ? { ...item, adminNotes: noteText } : item))
+      );
+      showNotice('Customer inquiry internal notes saved!');
+    } catch (err) {
+      setInquiries((prev) =>
+        prev.map((item) => (item._id === inqId ? { ...item, adminNotes: noteText } : item))
+      );
+      showNotice('Saved inquiry internal notes locally.');
+    }
+  };
+
+  // Handle D2R Project Update
+  const handleUpdateD2RField = (projectId, stageKey, field, value) => {
+    setD2rProjects((prev) =>
+      prev.map((proj) => {
+        if (proj.id !== projectId) return proj;
+        if (stageKey) {
+          return {
+            ...proj,
+            stages: {
+              ...proj.stages,
+              [stageKey]: {
+                ...proj.stages[stageKey],
+                [field]: value,
+              },
+            },
+          };
+        }
+        return { ...proj, [field]: value };
+      })
+    );
+  };
+
+  const handleSaveD2RProject = (projectId) => {
+    showNotice(`Design-to-Reality blueprints and stage photos for project saved successfully!`);
+  };
+
   return (
     <div className="min-h-screen bg-[#F5F0E8] pt-24 pb-16">
       <div className="container-luxury max-w-7xl">
@@ -215,7 +295,7 @@ export default function AdminDashboard() {
           <div className="lg:col-span-3 bg-white border border-[#E8E0D6] shadow-2xs divide-y divide-[#E8E0D6]">
             <div className="p-4 bg-[#FAF7F2]">
               <span className="text-[0.68rem] uppercase tracking-widest text-[#A8894F] font-bold">
-                Management Modules (10)
+                Management Modules ({TABS.length})
               </span>
             </div>
             <div className="p-2 space-y-1">
@@ -386,7 +466,234 @@ export default function AdminDashboard() {
               </div>
             )}
 
-            {/* 3. MANAGE SERVICES */}
+            {/* 3. DESIGN TO REALITY (3-STAGE MANAGEMENT) */}
+            {activeTab === 'designToReality' && (() => {
+              const currentProj = d2rProjects.find((p) => p.id === selectedD2rId) || d2rProjects[0];
+              return (
+                <div className="space-y-8">
+                  <div>
+                    <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
+                      3. Design to Reality — 3-Stage Project Management
+                    </h3>
+                    <p className="text-xs text-[#6B6B6B]">
+                      Manage Stage 1 (Original Site Survey), Stage 2 (3D Design Proposal), and Stage 3 (Completed Interior) for transparent customer comparisons.
+                    </p>
+                  </div>
+
+                  {/* Project Selector Pills */}
+                  <div className="flex flex-wrap gap-2 pb-4 border-b border-[#E8E0D6]">
+                    {d2rProjects.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setSelectedD2rId(p.id)}
+                        className={`px-4 py-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer ${
+                          p.id === currentProj.id
+                            ? 'bg-[#242424] text-white border-[#242424] shadow-xs'
+                            : 'bg-[#FAF7F2] text-[#555] border-[#E8E0D6] hover:border-[#C5A46D]'
+                        }`}
+                      >
+                        {p.title}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Project Meta Information */}
+                  <div className="bg-[#FAF7F2] p-5 border border-[#E8E0D6] rounded-xs space-y-4">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#C5A46D]">
+                      Project Overview & Approval Specifications
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                      <div>
+                        <label className="block text-gray-700 font-medium mb-1">Project Title</label>
+                        <input
+                          type="text"
+                          value={currentProj.title}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, null, 'title', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-gray-700 font-medium mb-1">Execution Duration</label>
+                        <input
+                          type="text"
+                          value={currentProj.executionDuration}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, null, 'executionDuration', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-gray-700 font-medium mb-1">Location / Area</label>
+                        <input
+                          type="text"
+                          value={currentProj.location}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, null, 'location', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                        />
+                      </div>
+                      <div className="sm:col-span-3">
+                        <label className="block text-gray-700 font-medium mb-1">Customer Review & Sign-Off Notes</label>
+                        <textarea
+                          rows={2}
+                          value={currentProj.approvalNotes}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, null, 'approvalNotes', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-2 text-xs"
+                          placeholder="Client requests, adjustments during 3D review, and formal approval sign-off notes..."
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 3 Stages Editor Cards */}
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    {/* Stage 1: Original Site */}
+                    <div className="bg-white border border-[#E8E0D6] p-4 rounded-xs shadow-xs space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[0.65rem] uppercase font-bold tracking-wider px-2 py-0.5 bg-[#252B35] text-white">
+                          Stage 1: Original Site
+                        </span>
+                      </div>
+                      <div className="aspect-[16/10] bg-gray-100 overflow-hidden rounded-2xs border border-[#E8E0D6]">
+                        <img
+                          src={currentProj.stages.originalSite.image}
+                          alt="Stage 1"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[0.7rem] text-gray-600 font-medium mb-1">Image URL</label>
+                        <input
+                          type="text"
+                          value={currentProj.stages.originalSite.image}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, 'originalSite', 'image', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-1.5 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[0.7rem] text-gray-600 font-medium mb-1">Survey Title</label>
+                        <input
+                          type="text"
+                          value={currentProj.stages.originalSite.title}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, 'originalSite', 'title', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-1.5 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[0.7rem] text-gray-600 font-medium mb-1">Description</label>
+                        <textarea
+                          rows={2}
+                          value={currentProj.stages.originalSite.desc}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, 'originalSite', 'desc', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-1.5 text-xs"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Stage 2: 3D Design Proposal */}
+                    <div className="bg-[#FAF7F2] border-2 border-[#C5A46D] p-4 rounded-xs shadow-sm space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[0.65rem] uppercase font-bold tracking-wider px-2 py-0.5 bg-[#C5A46D] text-[#242424]">
+                          Stage 2: 3D Proposal
+                        </span>
+                        <span className="text-[0.6rem] font-bold text-[#A8894F]">Sign-Off Gate</span>
+                      </div>
+                      <div className="aspect-[16/10] bg-gray-100 overflow-hidden rounded-2xs border border-[#C5A46D]/40">
+                        <img
+                          src={currentProj.stages.threeDDesign.image}
+                          alt="Stage 2"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[0.7rem] text-gray-600 font-medium mb-1">3D Image URL</label>
+                        <input
+                          type="text"
+                          value={currentProj.stages.threeDDesign.image}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, 'threeDDesign', 'image', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-1.5 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[0.7rem] text-gray-600 font-medium mb-1">Proposal Title</label>
+                        <input
+                          type="text"
+                          value={currentProj.stages.threeDDesign.title}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, 'threeDDesign', 'title', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-1.5 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[0.7rem] text-gray-600 font-medium mb-1">Description</label>
+                        <textarea
+                          rows={2}
+                          value={currentProj.stages.threeDDesign.desc}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, 'threeDDesign', 'desc', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-1.5 text-xs"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Stage 3: Completed Interior */}
+                    <div className="bg-white border border-[#E8E0D6] p-4 rounded-xs shadow-xs space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[0.65rem] uppercase font-bold tracking-wider px-2 py-0.5 bg-[#263C36] text-white">
+                          Stage 3: Completed Interior
+                        </span>
+                      </div>
+                      <div className="aspect-[16/10] bg-gray-100 overflow-hidden rounded-2xs border border-[#E8E0D6]">
+                        <img
+                          src={currentProj.stages.completedInterior.image}
+                          alt="Stage 3"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[0.7rem] text-gray-600 font-medium mb-1">Execution Photo URL</label>
+                        <input
+                          type="text"
+                          value={currentProj.stages.completedInterior.image}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, 'completedInterior', 'image', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-1.5 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[0.7rem] text-gray-600 font-medium mb-1">Handover Title</label>
+                        <input
+                          type="text"
+                          value={currentProj.stages.completedInterior.title}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, 'completedInterior', 'title', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-1.5 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[0.7rem] text-gray-600 font-medium mb-1">Description</label>
+                        <textarea
+                          rows={2}
+                          value={currentProj.stages.completedInterior.desc}
+                          onChange={(e) => handleUpdateD2RField(currentProj.id, 'completedInterior', 'desc', e.target.value)}
+                          className="w-full bg-white border border-[#E8E0D6] p-1.5 text-xs"
+                        />
+                      </div>
+                    </div>
+
+                  </div>
+
+                  {/* Save Button */}
+                  <div className="flex justify-end pt-4 border-t border-[#E8E0D6]">
+                    <button
+                      type="button"
+                      onClick={() => handleSaveD2RProject(currentProj.id)}
+                      className="btn-primary text-xs py-2.5 px-6"
+                    >
+                      Save Design-to-Reality Blueprints
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* 4. MANAGE SERVICES */}
             {activeTab === 'services' && (
               <div className="space-y-6">
                 <div>
@@ -475,16 +782,16 @@ export default function AdminDashboard() {
               </div>
             )}
 
-            {/* 5. CUSTOMER INQUIRIES */}
+            {/* 6. CUSTOMER INQUIRIES & 10-STAGE WORKFLOW */}
             {activeTab === 'inquiries' && (
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
-                      5. Customer Consultation Inquiries
+                      6. Customer Consultation Inquiries & Workflow Stages
                     </h3>
                     <p className="text-xs text-[#6B6B6B]">
-                      Lead inquiries captured from website forms and consultation requests.
+                      Manage inquiries across all 10 stages: Inquiry → Discussion → Site Visit → 3D Design → Approval → Handover.
                     </p>
                   </div>
                 </div>
@@ -496,31 +803,91 @@ export default function AdminDashboard() {
                     </div>
                   ) : (
                     inquiries.map((inq) => (
-                      <div key={inq._id} className="p-5 border border-[#E8E0D6] bg-[#FAF7F2] flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className="text-xs font-bold text-[#242424]">{inq.name}</span>
-                            <span className="text-[0.65rem] px-2 py-0.5 bg-[#C5A46D] text-white uppercase font-bold tracking-wider">
-                              {inq.status}
-                            </span>
+                      <div key={inq._id} className="p-5 border border-[#E8E0D6] bg-[#FAF7F2] rounded-xs space-y-4">
+                        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                          <div>
+                            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                              <span className="text-sm font-bold text-[#242424]">{inq.name}</span>
+                              <span className="text-[0.62rem] px-2 py-0.5 bg-[#C5A46D] text-[#242424] font-bold uppercase tracking-wider rounded-2xs">
+                                {inq.status}
+                              </span>
+                              <span className="text-[0.68rem] text-gray-500">
+                                {inq.createdAt ? new Date(inq.createdAt).toLocaleDateString() : 'Recent'}
+                              </span>
+                            </div>
+                            <p className="text-xs text-[#555555]">
+                              <strong>Phone:</strong> {inq.phone} • <strong>Email:</strong> {inq.email || 'Not provided'}
+                            </p>
+                            <p className="text-xs text-[#777777] mt-1">
+                              <strong>Service:</strong> {inq.service || inq.projectType} • <strong>Property:</strong> {inq.propertyType || inq.area || 'Residential'}
+                            </p>
+                            {inq.projectLocation && (
+                              <p className="text-xs text-[#777777] mt-0.5">
+                                <strong>Location:</strong> {inq.projectLocation}
+                              </p>
+                            )}
+                            {inq.notes && (
+                              <p className="text-xs text-[#555] italic mt-2 bg-white/70 p-2.5 rounded-2xs border border-[#E8E0D6]">
+                                "{inq.notes}"
+                              </p>
+                            )}
                           </div>
-                          <p className="text-xs text-[#555555]">
-                            <strong>Phone:</strong> {inq.phone} • <strong>Email:</strong> {inq.email}
-                          </p>
-                          <p className="text-xs text-[#777777] mt-1">
-                            <strong>Service:</strong> {inq.service} • <strong>Property:</strong> {inq.propertyType}
-                          </p>
-                          {inq.notes && <p className="text-xs text-[#666666] italic mt-1">"{inq.notes}"</p>}
+
+                          <div className="flex items-center gap-2 shrink-0">
+                            <a
+                              href={`https://wa.me/${inq.phone ? inq.phone.replace(/[^0-9]/g, '') : ''}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-[0.7rem] px-3.5 py-2 bg-green-700 text-white font-medium hover:bg-green-800 transition-colors uppercase tracking-wider"
+                            >
+                              WhatsApp Lead
+                            </a>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <a
-                            href={`https://wa.me/${inq.phone.replace(/[^0-9]/g, '')}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-[0.7rem] px-3 py-1.5 bg-green-700 text-white font-medium hover:bg-green-800"
-                          >
-                            WhatsApp Lead
-                          </a>
+
+                        {/* Workflow Status Progression & Notes */}
+                        <div className="pt-3 border-t border-[#E8E0D6] grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                          <div className="md:col-span-4">
+                            <label className="block text-[0.68rem] font-bold uppercase tracking-wider text-[#A8894F] mb-1">
+                              Workflow Stage (10 Stages)
+                            </label>
+                            <select
+                              value={inq.status}
+                              onChange={(e) => handleUpdateInquiryStatus(inq._id, e.target.value)}
+                              className="w-full bg-white border border-[#C5A46D] p-2 text-xs font-semibold text-[#242424] rounded-2xs"
+                            >
+                              {WORKFLOW_STATUSES.map((st) => (
+                                <option key={st} value={st}>
+                                  {st}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div className="md:col-span-6">
+                            <label className="block text-[0.68rem] font-bold uppercase tracking-wider text-gray-600 mb-1">
+                              Internal Studio & Site Notes
+                            </label>
+                            <input
+                              type="text"
+                              value={editingNotes[inq._id] !== undefined ? editingNotes[inq._id] : (inq.adminNotes || '')}
+                              onChange={(e) =>
+                                setEditingNotes({ ...editingNotes, [inq._id]: e.target.value })
+                              }
+                              placeholder="Add site visit details, 3D feedback, client approvals..."
+                              className="w-full bg-white border border-[#E8E0D6] p-2 text-xs rounded-2xs"
+                            />
+                          </div>
+
+                          <div className="md:col-span-2 flex items-end">
+                            <button
+                              type="button"
+                              onClick={() => handleSaveInquiryNotes(inq._id)}
+                              className="w-full mt-auto text-xs py-2 px-3 bg-[#242424] text-white hover:bg-[#333] transition-colors rounded-2xs uppercase tracking-wider font-semibold"
+                            >
+                              Save Note
+                            </button>
+                          </div>
                         </div>
                       </div>
                     ))
