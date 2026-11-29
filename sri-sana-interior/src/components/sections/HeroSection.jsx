@@ -178,38 +178,65 @@ export default function HeroSection() {
           {/* Main Heading with Staggered Visual Flow */}
           <motion.h1
             variants={itemVariants}
-            className="font-serif text-[2.15rem] xs:text-4xl sm:text-5xl lg:text-[4.2rem] xl:text-[4.75rem] font-semibold text-white leading-[1.12] sm:leading-[1.08] tracking-tight mb-4 sm:mb-5"
+            className="font-serif text-[2.15rem] xs:text-4xl sm:text-5xl lg:text-[4.1rem] xl:text-[4.6rem] font-semibold text-white leading-[1.12] sm:leading-[1.08] tracking-tight mb-4 sm:mb-5"
             style={{
               fontFamily: isTelugu ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif",
               textShadow: '0 3px 16px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.85)',
             }}
           >
             {isTelugu
-              ? 'లగ్జరీ మరియు కలకాలం నిలిచే డిజైన్ కలిసే చోటు.'
-              : 'Where Luxury Meets Timeless Design.'}
+              ? 'శ్రీ సానా మోడ్యులర్ ఇంటీరియర్స్ — కలలను సాకారం చేస్తున్నాం.'
+              : 'SRI SANA Modular Interiors — Designing Dreams.'}
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
             variants={itemVariants}
-            className={`text-white/95 text-sm sm:text-lg lg:text-[1.15rem] leading-relaxed max-w-2xl mb-7 sm:mb-9 font-normal ${
+            className={`text-white/95 text-sm sm:text-lg lg:text-[1.15rem] leading-relaxed max-w-2xl mb-7 sm:mb-8 font-normal ${
               isTelugu ? 'font-telugu' : ''
             }`}
             style={{ textShadow: '0 2px 10px rgba(0,0,0,0.9)' }}
           >
             {isTelugu
-              ? 'స్థలాలను అసాధారణమైన అనుభవాలుగా మారుస్తున్నాం.'
-              : 'Transforming Spaces Into Extraordinary Experiences.'}
+              ? 'హైదరాబాద్‌లోని విల్లాలు మరియు అపార్ట్‌మెంట్ల కోసం సమగ్ర ఇంటీరియర్ ఆర్కిటెక్చర్, మోడ్యులర్ కిచెన్‌లు, వార్డ్‌రోబ్‌లు మరియు వెలుతురు డిజైన్.'
+              : 'Turn-key interior architecture, custom modular kitchens, bespoke woodwork, and architectural lighting crafted for premium Hyderabad residences.'}
           </motion.p>
+
+          {/* Trust Credentials Strip */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-wrap items-center gap-2.5 sm:gap-4 mb-7 text-xs text-white/90"
+          >
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/50 border border-white/20 rounded-full backdrop-blur-xs">
+              <span className="text-[#FFB800]">★</span>
+              <span className="font-semibold text-white">4.8</span>
+              <span className="text-white/70">(102 Google Reviews)</span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/50 border border-white/20 rounded-full backdrop-blur-xs">
+              <span className="text-[#00D2FF]">✓</span>
+              <span>100% Turn-key Execution</span>
+            </div>
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-black/50 border border-white/20 rounded-full backdrop-blur-xs">
+              <span className="text-[#C5A46D]">📍</span>
+              <span>Pragathi Nagar, Hyderabad</span>
+            </div>
+          </motion.div>
 
           {/* Interactive CTA Buttons with Magnetic Glow & Micro-interactions */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
-            <Link
-              to="/projects"
-              className="relative group inline-flex items-center justify-center gap-3 bg-[#C5A46D] text-white text-[0.72rem] sm:text-[0.75rem] font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 overflow-hidden transition-all duration-300 shadow-[0_8px_25px_rgba(197,164,109,0.35)] hover:shadow-[0_12px_30px_rgba(197,164,109,0.55)] hover:-translate-y-0.5 text-center"
+            <a
+              href="#featured-projects"
+              onClick={(e) => {
+                const el = document.getElementById('featured-projects');
+                if (el) {
+                  e.preventDefault();
+                  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+              className="relative group inline-flex items-center justify-center gap-3 bg-[#C5A46D] hover:bg-[#B3935D] text-white text-[0.72rem] sm:text-[0.75rem] font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase px-6 sm:px-8 py-3.5 sm:py-4 overflow-hidden transition-all duration-300 shadow-[0_8px_25px_rgba(197,164,109,0.35)] hover:shadow-[0_12px_30px_rgba(197,164,109,0.55)] hover:-translate-y-0.5 text-center cursor-pointer"
             >
               <span className="relative z-10">
-                {isTelugu ? 'మా ప్రాజెక్టులను అన్వేషించండి' : 'Explore Our Projects'}
+                {isTelugu ? 'మా ప్రాజెక్టులను అన్వేషించండి' : 'Explore Portfolio'}
               </span>
               <svg
                 className="w-4 h-4 relative z-10 transform group-hover:translate-x-1.5 transition-transform duration-300"
@@ -220,9 +247,8 @@ export default function HeroSection() {
               >
                 <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              {/* Subtle hover shimmer */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
-            </Link>
+            </a>
 
             <a
               href="#book-consultation"

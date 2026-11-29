@@ -15,7 +15,7 @@ export default function Testimonials() {
       <section className="relative h-[320px] sm:h-[380px] lg:h-[440px] overflow-hidden flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${PLACEHOLDER_IMAGES.about2})` }}
+          style={{ backgroundImage: `url(/images/projects/living-rooms/geometric-navy-accent-wall-living.jpg)` }}
         />
         <div className="absolute inset-0 bg-[#06102B]/85" />
         <div className="relative z-10 container-luxury pb-10 sm:pb-14">

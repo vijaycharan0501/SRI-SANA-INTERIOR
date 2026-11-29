@@ -15,12 +15,12 @@ export default function About() {
       <section className="relative h-[340px] sm:h-[420px] lg:h-[480px] overflow-hidden flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${PLACEHOLDER_IMAGES.about1})` }}
+          style={{ backgroundImage: `url(/images/projects/living-rooms/luxury-living-room-tv-unit-arch.jpg)` }}
         />
-        <div className="absolute inset-0 bg-[#1A1A1A]/70" />
+        <div className="absolute inset-0 bg-[#06102B]/80 backdrop-blur-[2px]" />
         <div className="relative z-10 container-luxury pb-10 sm:pb-16">
-          <p className="eyebrow mb-1">{isTe ? 'మా చరిత్ర మరియు దృష్టి' : 'Our Story & Philosophy'}</p>
-          <span className="gold-line" />
+          <p className="eyebrow mb-1 text-[#C2A477]">{isTe ? 'మా చరిత్ర మరియు దృష్టి' : 'Our Story & Philosophy'}</p>
+          <span className="w-12 h-0.5 bg-[#C2A477] block mb-3" />
           <h1
             className="font-serif text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-semibold text-white mt-2 max-w-3xl leading-[1.18] sm:leading-[1.12]"
             style={{ fontFamily: "'Playfair Display', serif" }}
@@ -86,14 +86,14 @@ export default function About() {
             <div className="lg:col-span-6 relative mt-6 lg:mt-0">
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <img
-                  src={PLACEHOLDER_IMAGES.about1}
-                  alt="Studio Architecture"
+                  src="/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg"
+                  alt="Sri Sana Studio Experience Centre"
                   className="w-full h-56 sm:h-80 object-cover shadow-lg rounded-sm"
                   loading="lazy"
                 />
                 <img
-                  src={PLACEHOLDER_IMAGES.about2}
-                  alt="Material Craftsmanship"
+                  src="/images/projects/living-rooms/luxury-living-room-tv-unit-arch.jpg"
+                  alt="Completed Living Room Execution"
                   className="w-full h-56 sm:h-80 object-cover mt-6 sm:mt-8 shadow-lg rounded-sm"
                   loading="lazy"
                 />

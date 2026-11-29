@@ -14,12 +14,12 @@ export default function Contact() {
       <section className="relative h-[320px] sm:h-[380px] lg:h-[440px] overflow-hidden flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${PLACEHOLDER_IMAGES.hero2})` }}
+          style={{ backgroundImage: `url(/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg)` }}
         />
-        <div className="absolute inset-0 bg-[#1A1A1A]/72" />
+        <div className="absolute inset-0 bg-[#06102B]/85 backdrop-blur-[2px]" />
         <div className="relative z-10 container-luxury pb-10 sm:pb-14">
-          <p className="eyebrow mb-1">{isTe ? 'సంప్రదింపు మరియు స్టూడియో' : 'Direct Studio Communication'}</p>
-          <span className="gold-line" />
+          <p className="eyebrow mb-1 text-[#C2A477]">{isTe ? 'సంప్రదింపు మరియు స్టూడియో' : 'Direct Studio Communication'}</p>
+          <span className="w-12 h-0.5 bg-[#C2A477] block mb-3" />
           <h1
             className="font-serif text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-semibold text-white mt-2 leading-[1.15]"
             style={{ fontFamily: "'Playfair Display', serif" }}

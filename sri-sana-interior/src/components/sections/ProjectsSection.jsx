@@ -1,40 +1,60 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FEATURED_PROJECTS } from '@constants/brand';
+import { ALL_PROJECTS } from '@constants/brand';
 import { useApp } from '@context/AppContext';
 import Lightbox from '@components/ui/Lightbox';
+
+const SHOWROOM_CATEGORIES = [
+  { id: 'All', labelEn: 'All Showcases', labelTe: 'అన్ని ప్రాజెక్టులు' },
+  { id: 'Living Rooms', labelEn: 'Living & TV Units', labelTe: 'లివింగ్ & టీవీ యూనిట్స్' },
+  { id: 'Modular Kitchens', labelEn: 'Modular Kitchens', labelTe: 'మాడ్యులర్ కిచెన్స్' },
+  { id: 'Bedrooms', labelEn: 'Bedrooms', labelTe: 'బెడ్‌రూమ్‌లు' },
+  { id: 'Wardrobes', labelEn: 'Wardrobes', labelTe: 'వార్డ్‌రోబ్స్' },
+  { id: 'Pooja Units', labelEn: 'Pooja Mandirs', labelTe: 'పూజా మందిరాలు' },
+];
 
 export default function ProjectsSection() {
   const { language } = useApp();
   const isTe = language === 'te';
 
+  const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  // Featured architectural projects
-  const mainProject = FEATURED_PROJECTS[0];
-  const secondaryProjects = FEATURED_PROJECTS.slice(1);
+  // Filter projects based on active category
+  const filteredProjects = activeCategory === 'All'
+    ? ALL_PROJECTS
+    : ALL_PROJECTS.filter((p) =>
+        p.category.toLowerCase().includes(activeCategory.toLowerCase())
+      );
 
-  // Gallery of featured project images for Lightbox modal
-  const featuredImages = FEATURED_PROJECTS.map(p => p.image);
+  // Collect primary images for Lightbox modal
+  const showroomImages = filteredProjects.map((p) => p.images[0]);
 
   const openLightboxAt = (idx, e) => {
-    if (e) e.stopPropagation();
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     setLightboxIndex(idx);
     setLightboxOpen(true);
   };
 
   return (
-    <section className="bg-[#F5F1E9] section-padding border-b border-[#E8E2D7]" aria-labelledby="projects-heading">
+    <section
+      id="featured-projects"
+      className="bg-[#F5F1E9] section-padding border-b border-[#E8E2D7] scroll-mt-20"
+      aria-labelledby="projects-heading"
+    >
       <div className="container-luxury">
         {/* Header with Architectural Eyebrow */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-[#C2A477]" />
               <span className="eyebrow">
-                {isTe ? 'వాస్తవ ప్రాజెక్టులు' : 'Curated Portfolio · Hyderabad'}
+                {isTe ? 'డిజిటల్ షోరూమ్ · హైదరాబాద్' : 'Digital Interior Showroom · Hyderabad'}
               </span>
             </div>
             <h2
@@ -42,104 +62,86 @@ export default function ProjectsSection() {
               className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#292724] leading-tight"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
-              {isTe ? 'సమకాలీన లగ్జరీ ఇంటీరియర్ ప్రాజెక్టులు' : 'Selected Interior Architecture'}
+              {isTe ? 'శ్రీ సానా వాస్తవ ఇంటీరియర్ ప్రాజెక్టులు' : 'Explore Real Completed Projects'}
             </h2>
           </div>
 
-          <Link
-            to="/projects"
-            className="btn-outline self-start md:self-auto shrink-0"
-          >
-            <span>{isTe ? 'అన్ని ప్రాజెక్టులను చూడండి' : 'View Complete Portfolio'}</span>
-            <span className="text-xs">→</span>
-          </Link>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <span className="text-[0.68rem] tracking-[0.16em] uppercase text-[#06102B] bg-white px-3.5 py-1.5 border border-[#C2A477]/40 shadow-xs font-semibold">
+              ✓ 100% Genuine Site Photographs
+            </span>
+            <Link
+              to="/projects"
+              className="btn-outline self-start sm:self-auto shrink-0"
+            >
+              <span>{isTe ? 'పూర్తి పోర్ట్‌ఫోలియో' : 'View Full Portfolio'}</span>
+              <span className="text-xs">→</span>
+            </Link>
+          </div>
         </div>
 
-        {/* ── ASYMMETRIC ARCHITECTURAL PORTFOLIO LAYOUT ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 mb-14">
-          
-          {/* Main Heroic Project Showcase (7 Cols) */}
-          <div className="lg:col-span-7">
-            <div className="group block">
-              <div className="overflow-hidden bg-[#DED4C5] relative aspect-[16/10] sm:aspect-[16/11] mb-6 cursor-pointer rounded-sm shadow-sm transition-all duration-400 ease-out group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.14)] group-hover:-translate-y-1">
-                <picture>
-                  <source srcSet={mainProject.image.replace('.jpg', '.webp')} type="image/webp" />
-                  <img
-                    src={mainProject.image}
-                    alt={mainProject.title}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-104"
-                    loading="lazy"
-                    onClick={() => openLightboxAt(0)}
-                  />
-                </picture>
-                <div className="absolute top-5 left-5 bg-[#06102B]/90 text-white text-[0.65rem] tracking-[0.2em] uppercase px-3.5 py-1.5 border border-[#C2A477]/40">
-                  Featured Completed Project
-                </div>
-                <button
-                  onClick={(e) => openLightboxAt(0, e)}
-                  className="absolute bottom-5 right-5 bg-black/70 hover:bg-[#06102B] text-white p-2.5 rounded-full backdrop-blur-xs transition-colors"
-                  title="Expand Full Photo"
-                  aria-label="Expand image"
-                >
-                  <svg className="w-4 h-4 text-[#C2A477]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-                  </svg>
-                </button>
-              </div>
-
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.16em] text-[#C2A477] font-semibold mb-1.5">
-                    <span>{mainProject.category}</span>
-                    <span className="w-1 h-1 rounded-full bg-[#786957]" />
-                    <span className="text-[#786957]">{mainProject.location}</span>
-                  </div>
-                  <h3
-                    className="font-serif text-2xl sm:text-3xl font-medium text-[#292724] group-hover:text-[#C2A477] transition-colors"
-                    style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
-                  >
-                    <Link to={`/projects/${mainProject.slug}`}>
-                      {mainProject.title}
-                    </Link>
-                  </h3>
-                </div>
-                <Link
-                  to={`/projects/${mainProject.slug}`}
-                  className="text-base text-[#292724] group-hover:text-[#C2A477] group-hover:translate-x-1 transition-all pt-2"
-                  aria-label="View project details"
-                >
-                  →
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Secondary Paired Architectural Projects (5 Cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-10">
-            {secondaryProjects.slice(0, 2).map((project, idx) => (
-              <div
-                key={project.slug}
-                className="group block"
+        {/* ── SHOWROOM CATEGORY FILTER TABS ── */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 border-b border-[#E8E2D7] no-scrollbar">
+          {SHOWROOM_CATEGORIES.map((cat) => {
+            const isActive = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`text-[0.68rem] sm:text-xs uppercase tracking-[0.16em] px-4 py-2 sm:py-2.5 transition-all duration-300 rounded-xs whitespace-nowrap cursor-pointer border ${
+                  isActive
+                    ? 'bg-[#06102B] text-[#00D2FF] border-[#06102B] font-semibold shadow-sm'
+                    : 'bg-white/80 text-[#6B6B6B] border-[#E8E2D7] hover:border-[#C2A477] hover:text-[#06102B]'
+                }`}
               >
-                <div className="overflow-hidden bg-[#DED4C5] relative aspect-[16/9] mb-4 cursor-pointer rounded-sm shadow-sm transition-all duration-400 ease-out group-hover:shadow-[0_14px_32px_rgba(0,0,0,0.12)] group-hover:-translate-y-1">
+                {isTe ? cat.labelTe : cat.labelEn}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* ── INTERACTIVE DIGITAL SHOWROOM GRID ── */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 xl:gap-10 mb-14"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, idx) => (
+              <motion.div
+                layout
+                key={project.slug}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                className="bg-white border border-[#E8E2D7] group flex flex-col hover:border-[#C2A477] hover:shadow-[0_16px_36px_rgba(6,16,43,0.08)] transition-all duration-300 rounded-xs overflow-hidden"
+              >
+                {/* Image Showcase Container */}
+                <div
+                  className="relative aspect-[16/11] overflow-hidden bg-[#DED4C5] cursor-pointer"
+                  onClick={(e) => openLightboxAt(idx, e)}
+                >
                   <picture>
-                    <source srcSet={project.image.replace('.jpg', '.webp')} type="image/webp" />
+                    <source srcSet={project.images[0].replace('.jpg', '.webp')} type="image/webp" />
                     <img
-                      src={project.image}
+                      src={project.images[0]}
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-104"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       loading="lazy"
-                      onClick={() => openLightboxAt(idx + 1)}
                     />
                   </picture>
-                  <div className="absolute top-4 left-4 bg-[#06102B]/80 text-white text-[0.62rem] tracking-[0.16em] uppercase px-3 py-1 border border-[#C2A477]/30">
-                    {project.category}
+
+                  {/* Verification Badge */}
+                  <div className="absolute top-4 left-4 bg-[#06102B]/90 text-white text-[0.62rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#C2A477]/40 backdrop-blur-xs">
+                    {project.type || 'Completed Execution'}
                   </div>
+
+                  {/* Lightbox Zoom Button */}
                   <button
-                    onClick={(e) => openLightboxAt(idx + 1, e)}
-                    className="absolute bottom-3 right-3 bg-black/70 hover:bg-[#06102B] text-white p-2 rounded-full backdrop-blur-xs transition-colors"
-                    title="Expand Full Photo"
-                    aria-label="Expand image"
+                    onClick={(e) => openLightboxAt(idx, e)}
+                    className="absolute bottom-3 right-3 bg-black/70 hover:bg-[#06102B] text-white p-2.5 rounded-full backdrop-blur-xs transition-colors"
+                    title="Enlarge High-Resolution Photograph"
+                    aria-label="Enlarge photograph"
                   >
                     <svg className="w-3.5 h-3.5 text-[#C2A477]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
@@ -147,81 +149,98 @@ export default function ProjectsSection() {
                   </button>
                 </div>
 
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="text-[0.68rem] uppercase tracking-[0.16em] text-[#786957] font-medium block mb-1">
-                      {project.location}
-                    </span>
-                    <h4
-                      className="font-serif text-xl font-medium text-[#292724] group-hover:text-[#C2A477] transition-colors"
-                      style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
-                    >
-                      <Link to={`/projects/${project.slug}`}>
-                        {project.title}
-                      </Link>
-                    </h4>
+                {/* Card Content & Specifications */}
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center justify-between text-[0.68rem] uppercase tracking-[0.16em] text-[#C2A477] font-semibold mb-2">
+                    <span>{project.category}</span>
+                    <span className="text-[#786957] font-medium">{project.area}</span>
                   </div>
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    className="text-sm text-[#292724] group-hover:text-[#C2A477] group-hover:translate-x-1 transition-all pt-1"
-                    aria-label="View project details"
+
+                  <h3
+                    className="font-serif text-xl font-medium text-[#292724] group-hover:text-[#C2A477] transition-colors mb-2.5"
+                    style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
                   >
-                    →
-                  </Link>
+                    <Link to={`/projects/${project.slug}`}>
+                      {isTe && project.titleTe ? project.titleTe : project.title}
+                    </Link>
+                  </h3>
+
+                  <div className="flex items-center gap-1.5 text-xs text-[#786957] mb-3">
+                    <span className="text-[#06102B]">📍</span>
+                    <span>{project.location}</span>
+                  </div>
+
+                  <p className="text-xs text-[#5C5549] leading-relaxed mb-5 line-clamp-2 flex-1">
+                    {project.summary}
+                  </p>
+
+                  {/* Material highlights */}
+                  {project.materialsUsed && project.materialsUsed.length > 0 && (
+                    <div className="mb-5 pt-3 border-t border-[#E8E2D7]/60 flex flex-wrap gap-1.5">
+                      {project.materialsUsed.slice(0, 2).map((mat, mIdx) => (
+                        <span
+                          key={mIdx}
+                          className="text-[0.62rem] tracking-wider uppercase text-[#786957] bg-[#F5F1E9] px-2 py-0.5 border border-[#E8E2D7]"
+                        >
+                          {mat}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Card Bottom CTA */}
+                  <div className="pt-4 border-t border-[#E8E2D7] flex items-center justify-between">
+                    <span className="text-[0.68rem] text-[#786957] font-medium">
+                      {project.images.length} Verified Photos
+                    </span>
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1.5 text-[0.72rem] tracking-[0.14em] uppercase font-semibold text-[#06102B] group-hover:text-[#C2A477] group-hover:translate-x-0.5 transition-all"
+                    >
+                      <span>Explore</span>
+                      <span>→</span>
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* ── SHOWROOM STUDIO VISIT STRIP ── */}
+        <div className="bg-[#06102B] text-white p-6 sm:p-8 rounded-xs border border-[#C2A477]/30 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-1 text-center md:text-left">
+            <span className="text-[0.65rem] tracking-[0.2em] uppercase text-[#00D2FF] font-semibold block">
+              Experience the Craftsmanship In Person
+            </span>
+            <h4
+              className="font-serif text-xl sm:text-2xl font-normal text-white"
+              style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
+            >
+              Visit Our Pragathi Nagar Experience Centre
+            </h4>
+            <p className="text-xs text-white/70 max-w-xl">
+              Inspect full-scale modular kitchen carcases, fluted acrylic wardrobe shutters, hardware pull mechanisms, and premium marble inlay finishes at our studio.
+            </p>
           </div>
 
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <a
+              href="#book-consultation"
+              className="btn-primary text-xs"
+            >
+              Book Studio Consultation
+            </a>
+            <a
+              href="https://maps.app.goo.gl/skxVRWUYu6cQjfUk6"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 border border-[#00D2FF]/60 text-[#00D2FF] hover:bg-[#00D2FF] hover:text-[#06102B] transition-colors text-xs uppercase tracking-wider font-semibold"
+            >
+              Get Directions 📍
+            </a>
+          </div>
         </div>
-
-        {/* ── TERTIARY FULL-WIDTH EDITORIAL PROJECT BANNER ── */}
-        {secondaryProjects[2] && (
-          <div className="border-t border-[#E8E2D7] pt-12">
-            <div className="group grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              <div
-                className="md:col-span-8 overflow-hidden bg-[#DED4C5] aspect-[21/9] relative cursor-pointer"
-                onClick={() => openLightboxAt(3)}
-              >
-                <picture>
-                  <source srcSet={secondaryProjects[2].image.replace('.jpg', '.webp')} type="image/webp" />
-                  <img
-                    src={secondaryProjects[2].image}
-                    alt={secondaryProjects[2].title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
-                    loading="lazy"
-                  />
-                </picture>
-                <div className="absolute top-4 left-4 bg-[#06102B]/85 text-white text-[0.62rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#C2A477]/40">
-                  {secondaryProjects[2].category}
-                </div>
-              </div>
-              <div className="md:col-span-4 flex flex-col justify-center">
-                <span className="text-[0.68rem] tracking-[0.2em] uppercase text-[#C2A477] font-semibold mb-2 block">
-                  {secondaryProjects[2].category} · {secondaryProjects[2].location}
-                </span>
-                <h4
-                  className="font-serif text-2xl font-medium text-[#292724] group-hover:text-[#C2A477] transition-colors mb-3"
-                  style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
-                >
-                  <Link to={`/projects/${secondaryProjects[2].slug}`}>
-                    {secondaryProjects[2].title}
-                  </Link>
-                </h4>
-                <p className="text-xs text-[#786957] leading-relaxed mb-5 font-normal">
-                  Authentic hand-carved Burma teakwood mandir enclosure with waterjet marble medallion floor inlay and bespoke fluted glass bi-folding doors.
-                </p>
-                <Link
-                  to={`/projects/${secondaryProjects[2].slug}`}
-                  className="inline-flex items-center gap-2 text-[0.72rem] tracking-[0.16em] uppercase font-semibold text-[#292724] group-hover:text-[#C2A477] transition-colors"
-                >
-                  <span>Explore Project</span>
-                  <span>→</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
 
       </div>
 
@@ -229,7 +248,7 @@ export default function ProjectsSection() {
       <Lightbox
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
-        images={featuredImages}
+        images={showroomImages}
         currentIndex={lightboxIndex}
         onIndexChange={setLightboxIndex}
       />

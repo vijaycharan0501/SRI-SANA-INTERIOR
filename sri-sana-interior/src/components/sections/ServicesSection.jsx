@@ -45,35 +45,35 @@ export default function ServicesSection() {
         {/* ── EDITORIAL ARCHITECTURAL SHOWCASE: SPLIT LAYOUT ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-start mb-20">
           
-          {/* Left Column: Interactive Architectural Service Index (No cheap cards, pure editorial ledger) */}
+          {/* Left Column: Interactive Architectural Service Index (All 7 Disciplines) */}
           <div className="lg:col-span-5 flex flex-col divide-y divide-[#E8E2D7] border-t border-b border-[#E8E2D7]">
-            {SERVICES.slice(0, 5).map((service, index) => {
+            {SERVICES.map((service, index) => {
               const isActive = activeTab === index;
               return (
                 <div
                   key={service.id}
                   onMouseEnter={() => setActiveTab(index)}
                   onClick={() => setActiveTab(index)}
-                  className={`py-5 px-3 transition-all duration-300 cursor-pointer group flex items-start justify-between gap-4 ${
-                    isActive ? 'bg-[#F5F1E9]' : 'hover:bg-[#F5F1E9]/50'
+                  className={`py-4 sm:py-4.5 px-3 transition-all duration-300 cursor-pointer group flex items-start justify-between gap-4 ${
+                    isActive ? 'bg-[#F5F1E9] border-l-2 border-[#1D4ED8]' : 'hover:bg-[#F5F1E9]/50'
                   }`}
                 >
-                  <div className="flex items-start gap-4">
-                    <span className={`font-serif text-xs font-semibold tracking-wider pt-1 transition-colors ${
-                      isActive ? 'text-[#C2A477]' : 'text-[#786957]'
+                  <div className="flex items-start gap-3.5">
+                    <span className={`font-serif text-xs font-semibold tracking-wider pt-0.5 transition-colors ${
+                      isActive ? 'text-[#1D4ED8]' : 'text-[#786957]'
                     }`}>
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <div>
                       <h3
-                        className={`font-serif text-lg sm:text-xl font-medium transition-colors ${
-                          isActive ? 'text-[#292724]' : 'text-[#292724]/80 group-hover:text-[#292724]'
+                        className={`font-serif text-base sm:text-lg font-medium transition-colors ${
+                          isActive ? 'text-[#06102B]' : 'text-[#292724]/80 group-hover:text-[#292724]'
                         }`}
                         style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
                       >
                         {isTe ? service.titleTelugu : service.title}
                       </h3>
-                      <p className="text-xs text-[#786957] line-clamp-1 mt-1 font-normal">
+                      <p className="text-xs text-[#786957] line-clamp-1 mt-0.5 font-normal">
                         {isTe ? service.shortDescTelugu : service.shortDesc}
                       </p>
                     </div>
@@ -81,8 +81,8 @@ export default function ServicesSection() {
 
                   <Link
                     to={service.path}
-                    className={`shrink-0 p-2 text-xs transition-transform duration-300 ${
-                      isActive ? 'text-[#C2A477] translate-x-1' : 'text-[#786957] opacity-0 group-hover:opacity-100'
+                    className={`shrink-0 p-1.5 text-xs transition-transform duration-300 ${
+                      isActive ? 'text-[#1D4ED8] translate-x-1' : 'text-[#786957] opacity-0 group-hover:opacity-100'
                     }`}
                     aria-label={`View ${service.title}`}
                   >
@@ -95,7 +95,7 @@ export default function ServicesSection() {
 
           {/* Right Column: Heroic Architectural Photography for Selected Service */}
           <div className="lg:col-span-7 relative">
-            <div className="relative overflow-hidden bg-[#DED4C5] h-[480px] lg:h-[520px]">
+            <div className="relative overflow-hidden bg-[#DED4C5] h-[480px] lg:h-[580px] rounded-xs shadow-sm">
               <motion.img
                 key={activeService.id}
                 src={activeService.image}

@@ -16,11 +16,18 @@ export default function AboutSection() {
   return (
     <section className="bg-[#F5F1E9] section-padding relative border-b border-[#E8E2D7]" aria-labelledby="about-heading">
       <div className="container-luxury">
-        {/* Subtle Section Tag */}
+        {/* Subtle Section Tag with Official Monogram Emblem */}
         <div className="flex items-center gap-3 mb-10">
+          <div className="h-7 w-auto aspect-[1024/659] rounded overflow-hidden border border-[#1D4ED8]/40 shadow-xs bg-[#06102B] shrink-0">
+            <img
+              src="/images/logo/sri-sana-logo.jpg"
+              alt="SRI SANA Interiors"
+              className="w-full h-full object-contain"
+            />
+          </div>
           <span className="w-8 h-px bg-[#C2A477]" />
-          <span className="eyebrow">
-            {isTe ? 'మా స్టూడియో గురించి' : 'Architecture & Interior Studio'}
+          <span className="eyebrow text-[#C2A477]">
+            {isTe ? 'శ్రీ సానా మోడ్యులర్ ఇంటీరియర్స్' : 'SRI SANA MODULAR INTERIOR · HYDERABAD'}
           </span>
         </div>
 
@@ -38,8 +45,8 @@ export default function AboutSection() {
                 transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
               >
                 <img
-                  src={PLACEHOLDER_IMAGES.about1}
-                  alt="Sri Sana Modular Interior Architecture Studio"
+                  src="/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg"
+                  alt="SRI SANA Modular Interior Designers Studio & Showroom"
                   className="w-full h-[520px] object-cover transition-transform duration-700 hover:scale-103"
                   loading="lazy"
                 />
@@ -54,8 +61,8 @@ export default function AboutSection() {
                 transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
               >
                 <img
-                  src={PLACEHOLDER_IMAGES.about2}
-                  alt="Interior material detail and craft"
+                  src="/images/projects/living-rooms/luxury-living-room-tv-unit-arch.jpg"
+                  alt="Completed residential interior TV unit detail"
                   className="w-full h-44 object-cover"
                   loading="lazy"
                 />
