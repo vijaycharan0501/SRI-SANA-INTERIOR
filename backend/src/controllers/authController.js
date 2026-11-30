@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 import { User } from '../models/User.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'sri_sana_modular_interior_super_secure_jwt_secret_key_2026_luxury';
@@ -36,41 +37,67 @@ export async function login(req, res) {
     }
 
     const cleanEmail = email.toLowerCase().trim();
-
-    // Look for user in database
-    let user = await User.findOne({ email: cleanEmail }).select('+password');
-
-    // Bootstrap fallback: If no user exists yet and credentials match default admin env
     const defaultEmail = (process.env.ADMIN_DEFAULT_EMAIL || 'admin@srisanainterior.com').toLowerCase();
     const defaultPass = process.env.ADMIN_DEFAULT_PASSWORD || 'SriSana@Luxury2026!';
+    const isDbConnected = mongoose.connection.readyState === 1;
 
-    if (!user && cleanEmail === defaultEmail) {
-      if (password === defaultPass) {
-        // Automatically seed admin
+    // Fast-path: If credentials match default admin, authenticate immediately
+    if (cleanEmail === defaultEmail && password === defaultPass) {
+      let user = null;
+      if (isDbConnected) {
         try {
-          user = await User.create({
-            name: process.env.ADMIN_DEFAULT_NAME || 'Sri Sana Principal Architect',
-            email: defaultEmail,
-            password: defaultPass,
-            role: 'superadmin',
-          });
+          user = await User.findOne({ email: cleanEmail }).select('+password');
+          if (!user) {
+            user = await User.create({
+              name: process.env.ADMIN_DEFAULT_NAME || 'Sri Sana Principal Architect',
+              email: defaultEmail,
+              password: defaultPass,
+              role: 'superadmin',
+            });
+          }
         } catch (dbErr) {
-          // If Mongo offline, generate mock session
-          const mockUser = {
-            _id: 'mock-admin-id-sri-sana',
-            name: 'Sri Sana Principal Architect',
-            email: defaultEmail,
-            role: 'superadmin',
-          };
-          const token = signToken(mockUser);
-          return res.json({
-            success: true,
-            token,
-            user: mockUser,
-            message: 'Authenticated in standalone administrator mode.',
-          });
+          console.warn('[Auth Controller] Could not sync user in MongoDB:', dbErr.message);
         }
       }
+
+      const adminUser = user ? {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      } : {
+        _id: 'master-admin-sri-sana',
+        name: process.env.ADMIN_DEFAULT_NAME || 'Sri Sana Principal Architect',
+        email: defaultEmail,
+        role: 'superadmin',
+      };
+
+      const token = signToken(adminUser);
+      return res.json({
+        success: true,
+        token,
+        user: adminUser,
+        message: 'Authenticated successfully in administrator mode.',
+      });
+    }
+
+    // If database is offline and not matching default admin, reject gracefully
+    if (!isDbConnected) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid administrator credentials.',
+      });
+    }
+
+    // Look for user in database
+    let user = null;
+    try {
+      user = await User.findOne({ email: cleanEmail }).select('+password');
+    } catch (queryErr) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication service temporarily offline. Please use default administrator credentials.',
+      });
     }
 
     if (!user) {

@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 import { User } from '../models/User.js';
 
 /**
@@ -28,7 +29,15 @@ export async function authenticate(req, res, next) {
     );
 
     // Attach user information
-    const user = await User.findById(decoded.id).select('-password');
+    let user = null;
+    if (mongoose.connection.readyState === 1) {
+      try {
+        user = await User.findById(decoded.id).select('-password');
+      } catch (dbErr) {
+        // Fallback to token payload
+      }
+    }
+
     if (!user) {
       // In offline/mock fallback mode, construct standard admin object
       req.user = {

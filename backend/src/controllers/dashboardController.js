@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { Project } from '../models/Project.js';
 import { Inquiry } from '../models/Inquiry.js';
 import { Testimonial } from '../models/Testimonial.js';
@@ -18,23 +19,31 @@ export async function getDashboardAnalytics(req, res) {
     let servicesCount = 7;
     let recentInquiries = [];
 
-    try {
-      [
-        projectsCount,
-        inquiriesCount,
-        newInquiriesCount,
-        testimonialsCount,
-        articlesCount,
-        recentInquiries,
-      ] = await Promise.all([
-        Project.countDocuments(),
-        Inquiry.countDocuments(),
-        Inquiry.countDocuments({ status: 'new' }),
-        Testimonial.countDocuments(),
-        Article.countDocuments(),
-        Inquiry.find().sort({ createdAt: -1 }).limit(5),
-      ]);
-    } catch (e) {
+    if (mongoose.connection.readyState === 1) {
+      try {
+        [
+          projectsCount,
+          inquiriesCount,
+          newInquiriesCount,
+          testimonialsCount,
+          articlesCount,
+          recentInquiries,
+        ] = await Promise.all([
+          Project.countDocuments(),
+          Inquiry.countDocuments(),
+          Inquiry.countDocuments({ status: 'new' }),
+          Testimonial.countDocuments(),
+          Article.countDocuments(),
+          Inquiry.find().sort({ createdAt: -1 }).limit(5),
+        ]);
+      } catch (e) {
+        projectsCount = 4;
+        inquiriesCount = 12;
+        newInquiriesCount = 3;
+        testimonialsCount = 4;
+        articlesCount = 3;
+      }
+    } else {
       // Memory fallback if MongoDB offline
       projectsCount = 4;
       inquiriesCount = 12;
