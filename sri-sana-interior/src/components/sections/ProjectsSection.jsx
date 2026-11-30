@@ -121,15 +121,12 @@ export default function ProjectsSection() {
                   className="relative aspect-[16/11] overflow-hidden bg-[#DED4C5] cursor-pointer"
                   onClick={(e) => openLightboxAt(idx, e)}
                 >
-                  <picture>
-                    <source srcSet={project.images[0].replace('.jpg', '.webp')} type="image/webp" />
-                    <img
-                      src={project.images[0]}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </picture>
+                  <img
+                    src={project.images[0]}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="lazy"
+                  />
 
                   {/* Verification Badge */}
                   <div className="absolute top-4 left-4 bg-[#252B35]/90 text-white text-[0.62rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#C7A45D]/40 backdrop-blur-xs font-medium">

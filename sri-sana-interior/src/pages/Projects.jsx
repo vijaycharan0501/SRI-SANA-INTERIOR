@@ -112,16 +112,13 @@ export default function Projects() {
                   className="bg-white border border-[#E8E0D6] overflow-hidden group flex flex-col hover:border-[#C5A46D]/60 hover:shadow-xl transition-all duration-300"
                 >
                   <div className="block relative h-72 overflow-hidden bg-[#D8C8B5] cursor-pointer">
-                    <picture>
-                      <source srcSet={project.images[0].replace('.jpg', '.webp')} type="image/webp" />
-                      <img
-                        src={project.images[0]}
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        loading="lazy"
-                        onClick={(e) => openLightbox(idx, e)}
-                      />
-                    </picture>
+                    <img
+                      src={project.images[0]}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                      onClick={(e) => openLightbox(idx, e)}
+                    />
                     {/* Project Status Badge */}
                     <div className="absolute top-4 left-4 bg-[#06102B]/90 text-white text-[0.62rem] tracking-widest uppercase px-3 py-1 border border-[#C2A477]/30">
                       {project.type}
