@@ -86,7 +86,7 @@ export default function About() {
             <div className="lg:col-span-6 relative mt-6 lg:mt-0">
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <img
-                  src="/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg"
+                  src="/images/projects/commercial/sri-sana-design-studio-consultation.jpg"
                   alt="Sri Sana Studio Experience Centre"
                   className="w-full h-56 sm:h-80 object-cover shadow-lg rounded-sm"
                   loading="lazy"

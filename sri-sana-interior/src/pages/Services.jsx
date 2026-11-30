@@ -31,7 +31,7 @@ const SERVICES_DATA = [
     title: 'Office Space Design',
     heading: 'Workspaces that Inspire.',
     desc: 'Functional and refined office interiors designed to encourage productivity, collaboration and a professional identity.',
-    image: '/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg',
+    image: '/images/projects/commercial/sri-sana-design-studio-consultation.jpg',
     path: '/services/office-design',
   },
   {

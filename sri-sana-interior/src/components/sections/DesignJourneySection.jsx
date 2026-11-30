@@ -12,7 +12,7 @@ export const DESIGN_JOURNEY_STAGES = [
     subtitleTe: 'మీ అవసరాలు మరియు ప్రాథమిక ఆలోచనలను పంచుకోండి',
     desc: 'Get in touch with SRI SANA and share your interior requirements, expectations, and initial ideas.',
     descTe: 'శ్రీ సానా బృందాన్ని సంప్రదించి మీ ఇంటీరియర్ అవసరాలు, ప్రాధాన్యతలు మరియు అంచనాలను పంచుకోండి.',
-    image: '/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg',
+    image: '/images/projects/commercial/sri-sana-design-studio-consultation.jpg',
     keyNote: 'First Contact & Requirement Outline',
     keyNoteTe: 'మొదటి సంప్రదింపు & ప్రాథమిక పరిశీలన',
     visualAlt: 'Customer inquiry and consultation workstation at SRI SANA studio',

@@ -385,7 +385,7 @@ export const ALL_PROJECTS = [
     materialsUsed: ['High-Gloss Acrylic Shutters', 'Stain-Resistant Engineered Quartz', 'Under-Cabinet Profile Lights', 'Tandem Drawers with Cutlery Organizers'],
     images: [
       '/images/projects/kitchens/luxury-modular-kitchen-island.jpg',
-      '/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg',
+      '/images/projects/commercial/sri-sana-design-studio-consultation.jpg',
       '/images/projects/commercial/built-in-display-niche-cabinet.jpg',
     ],
   },
@@ -476,7 +476,7 @@ export const ALL_PROJECTS = [
     images: [
       '/images/projects/wooden-interiors/custom-wooden-partition-screen.jpg',
       '/images/projects/commercial/built-in-display-niche-cabinet.jpg',
-      '/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg',
+      '/images/projects/commercial/sri-sana-design-studio-consultation.jpg',
     ],
   },
   {
@@ -717,7 +717,7 @@ export const PROCESS_STEPS_DETAILED = [
     ],
     desc: 'Customers contact us and share their interior design requirements.',
     descTe: 'కస్టమర్‌లు మమ్మల్ని సంప్రదించి తమ ఇంటీరియర్ డిజైన్ అవసరాలను పంచుకుంటారు.',
-    image: '/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg',
+    image: '/images/projects/commercial/sri-sana-design-studio-consultation.jpg',
     imageType: 'Studio Atelier',
   },
   {

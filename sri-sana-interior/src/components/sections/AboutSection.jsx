@@ -68,7 +68,7 @@ export default function AboutSection() {
                 transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
               >
                 <img
-                  src="/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg"
+                  src="/images/projects/commercial/sri-sana-design-studio-consultation.jpg"
                   alt="SRI SANA Studio Atelier & Experience Center in Pragathi Nagar"
                   className="w-full h-40 object-cover"
                   loading="lazy"
