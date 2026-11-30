@@ -63,14 +63,13 @@ export default function Navbar() {
 
   const isLight = !scrolled && pathname === '/';
 
-  // Master homepage navigation items (Exact 6 items requested)
+  // Master homepage navigation items (Home, Services, Our Process, Contact, Projects)
   const navItems = [
     { label: isTe ? 'హోమ్' : 'Home', path: '/', isHash: false },
     { label: isTe ? 'సేవలు' : 'Services', path: '/services', isHash: false },
     { label: isTe ? 'మా ప్రక్రియ' : 'Our Process', path: '#design-journey', isHash: true },
     { label: isTe ? 'సంప్రదించండి' : 'Contact', path: '/contact', isHash: false },
     { label: isTe ? 'ప్రాజెక్టులు' : 'Projects', path: '/projects', isHash: false },
-    { label: isTe ? 'సెట్టింగ్‌లు' : 'Settings', path: '/admin', isHash: false },
   ];
 
   const handleNavClick = (e, item) => {
@@ -160,7 +159,7 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* ── DESKTOP NAV (6 EXACT ITEMS: Home, Services, Our Process, Contact, Projects, Settings) ── */}
+          {/* ── DESKTOP NAV (Home, Services, Our Process, Contact, Projects) ── */}
           <nav aria-label="Primary navigation" className="hidden lg:block">
             <ul className="flex items-center gap-7">
               {navItems.map((item) => {
@@ -363,7 +362,7 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Nav list (6 Exact Items: Home, Services, Our Process, Contact, Projects, Settings) */}
+            {/* Nav list (Home, Services, Our Process, Contact, Projects) */}
             <motion.nav variants={listVariants} className="my-5">
               <ul className="space-y-4">
                 {navItems.map((item) => (
