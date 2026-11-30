@@ -333,15 +333,15 @@ export default function Navbar() {
             initial="closed"
             animate="open"
             exit="exit"
-            className="fixed inset-0 z-50 bg-[#03091E] flex flex-col justify-between p-6 sm:p-8 pt-6 lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-50 bg-[#161B22] flex flex-col justify-between p-6 sm:p-8 pt-6 lg:hidden overflow-y-auto"
             style={{
-              backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(0, 210, 255, 0.15) 0%, rgba(29, 78, 216, 0.12) 40%, transparent 70%)',
+              backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(199, 164, 93, 0.16) 0%, rgba(38, 60, 54, 0.28) 50%, transparent 80%)',
             }}
           >
             {/* Top Bar inside drawer: Brand + Close button */}
             <div className="flex items-center justify-between pb-5 border-b border-white/10 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-auto aspect-[1024/659] rounded overflow-hidden border border-[#38BDF8]/40 bg-[#06102B]">
+                <div className="h-8 w-auto aspect-[1024/659] rounded overflow-hidden border border-[#C7A45D]/50 bg-[#252B35]">
                   <img
                     src={BRAND.logo || '/images/logo/sri-sana-logo.jpg'}
                     alt="SRI SANA Interiors"

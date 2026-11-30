@@ -1,0 +1,8 @@
+# Robots.txt for SRI SANA Interiors — Designing Dreams
+# Website: https://sri-sana-interior.vercel.app/
+
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://sri-sana-interior.vercel.app/sitemap.xml

@@ -3,7 +3,11 @@
  * Talks to the Express backend with automatic JWT attachment and offline fallback.
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000/api';
+const API_BASE =
+  import.meta.env.VITE_API_BASE_URL ||
+  (typeof window !== 'undefined' && window.location.hostname === 'localhost'
+    ? 'http://localhost:5000/api'
+    : 'http://127.0.0.1:5000/api');
 
 function getAuthHeaders() {
   const token = localStorage.getItem('sri_sana_admin_token');
@@ -111,9 +115,9 @@ export const api = {
 
   // Inquiries
   async submitInquiry(inquiryData) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000);
       const res = await fetch(`${API_BASE}/inquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -121,10 +125,14 @@ export const api = {
         signal: controller.signal,
       });
       clearTimeout(timeoutId);
-      return await res.json();
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || 'Server rejected inquiry submission.');
+      }
+      return data;
     } catch (e) {
-      console.warn('Backend request completed with fallback notice:', e.message);
-      return { success: true, message: 'Consultation request recorded successfully.' };
+      clearTimeout(timeoutId);
+      throw e;
     }
   },
 
