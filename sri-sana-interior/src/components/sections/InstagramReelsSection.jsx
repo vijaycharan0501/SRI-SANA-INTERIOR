@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '@context/AppContext';
 
@@ -12,7 +13,7 @@ export const INSTAGRAM_REELS = [
     titleTe: 'టర్న్‌కీ మోడ్యులర్ ఇంటీరియర్ ఆర్కిటెక్చర్',
     subtitle: 'Full home transformation & spatial execution',
     url: 'https://www.instagram.com/reel/DeJYTVHxO-1/',
-    videoSrc: '/videos/projects/interior-walkthrough.mp4',
+    videoSrc: '/videos/reels/reel-01.mp4',
     thumbnail: '/images/reels/reel-01-thumbnail.jpg',
     duration: '0:45',
     category: 'Turnkey Project',
@@ -25,7 +26,7 @@ export const INSTAGRAM_REELS = [
     titleTe: 'లగ్జరీ మోడ్యులర్ కిచెన్ వాక్‌త్రూ',
     subtitle: 'Precision joinery, acrylic finishes & custom storage',
     url: 'https://www.instagram.com/reel/DegTcVzAMkP/',
-    videoSrc: '/videos/Interior walkthrough.mp4',
+    videoSrc: '/videos/reels/reel-02.mp4',
     thumbnail: '/images/reels/reel-02-thumbnail.jpg',
     duration: '0:58',
     category: 'Modular Kitchen',
@@ -38,7 +39,7 @@ export const INSTAGRAM_REELS = [
     titleTe: 'కస్టమ్ లివింగ్ రూమ్ & స్పేషియల్ ట్రాన్స్‌ఫర్మేషన్',
     subtitle: 'Architectural fluted paneling & ambient cove lighting',
     url: 'https://www.instagram.com/reel/DdlYGADAOQi/',
-    videoSrc: '/videos/luxury-villa-banner-web.mp4',
+    videoSrc: '/videos/reels/reel-03.mp4',
     thumbnail: '/images/reels/reel-03-thumbnail.jpg',
     duration: '0:52',
     category: 'Living Lounge',
@@ -49,6 +50,8 @@ export default function InstagramReelsSection() {
   const { language } = useApp();
   const isTe = language === 'te';
   const [activeReel, setActiveReel] = useState(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef(null);
 
   // Close modal on ESC key
   useEffect(() => {
@@ -66,6 +69,24 @@ export default function InstagramReelsSection() {
       document.body.style.overflow = '';
     };
   }, [activeReel]);
+
+  // Attempt autoPlay when modal opens
+  useEffect(() => {
+    if (activeReel && videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch((err) => {
+        console.warn('Autoplay initiated:', err);
+      });
+    }
+  }, [activeReel]);
+
+  const toggleMute = (e) => {
+    e.stopPropagation();
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
 
   return (
     <section
@@ -128,7 +149,10 @@ export default function InstagramReelsSection() {
               whileHover={{ y: -6 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
               className="group relative cursor-pointer"
-              onClick={() => setActiveReel(reel)}
+              onClick={() => {
+                setIsMuted(true);
+                setActiveReel(reel);
+              }}
             >
               {/* 9:16 Portrait Aspect Ratio Container */}
               <div className="relative aspect-[9/16] overflow-hidden rounded-xs border-2 border-[#D8CFBF] bg-[#252B35] shadow-xl transition-all duration-300 group-hover:border-[#C7A45D] group-hover:shadow-[0_18px_40px_rgba(199,164,93,0.3)] flex flex-col justify-between p-5 sm:p-6">
@@ -172,7 +196,7 @@ export default function InstagramReelsSection() {
                     </svg>
                   </div>
                   <span className="text-[0.68rem] uppercase tracking-[0.22em] font-bold text-[#C7A45D] group-hover:text-white transition-colors bg-black/40 px-3 py-0.5 rounded-full backdrop-blur-xs">
-                    Tap to Play
+                    Tap to Play Video
                   </span>
                 </div>
 
@@ -192,7 +216,7 @@ export default function InstagramReelsSection() {
                   </p>
                   <div className="flex items-center justify-between text-[0.65rem] text-[#C7A45D] font-bold pt-2.5 border-t border-white/15">
                     <span className="tracking-wider uppercase flex items-center gap-1 text-white">
-                      <span>▶ Play Video</span>
+                      <span>▶ Watch Walkthrough</span>
                     </span>
                     <a
                       href={reel.url}
@@ -238,85 +262,100 @@ export default function InstagramReelsSection() {
 
       </div>
 
-      {/* ── HIGH-PERFORMANCE VIDEO MODAL PLAYER ── */}
-      <AnimatePresence>
-        {activeReel && (
-          <div
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
-            onClick={() => setActiveReel(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ duration: 0.28, ease: 'easeOut' }}
-              className="bg-[#252B35] border-2 border-[#C7A45D] rounded-xs shadow-2xl overflow-hidden max-w-md w-full max-h-[94vh] flex flex-col"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Modal Header */}
-              <div className="px-5 py-3.5 bg-[#1d222b] border-b border-[#C7A45D]/40 flex items-center justify-between text-white shrink-0">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-[#C7A45D] text-[#252B35] flex items-center justify-center font-bold text-xs shrink-0">
-                    SS
-                  </div>
-                  <div className="overflow-hidden">
-                    <h4 className="font-serif text-sm font-medium text-[#EDE3D3] truncate">
-                      {isTe ? activeReel.titleTe : activeReel.title}
-                    </h4>
-                    <span className="text-[0.62rem] text-[#A98260] tracking-wider uppercase font-semibold">
-                      {activeReel.label} · @srisanainteriors
-                    </span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveReel(null)}
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C7A45D] hover:text-[#252B35] text-white flex items-center justify-center text-sm font-bold transition-colors cursor-pointer shrink-0 ml-2"
-                  aria-label="Close modal"
+      {/* ── HIGH-PERFORMANCE VIDEO MODAL PLAYER (PORTAL TO DOCUMENT.BODY) ── */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activeReel && (
+              <div
+                className="fixed inset-0 z-[99999] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+                onClick={() => setActiveReel(null)}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: 20 }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  className="bg-[#252B35] border-2 border-[#C7A45D] rounded-xs shadow-[0_25px_60px_rgba(0,0,0,0.8)] overflow-hidden max-w-sm sm:max-w-md w-full max-h-[92vh] flex flex-col z-[100000]"
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  ✕
-                </button>
-              </div>
+                  {/* Modal Header */}
+                  <div className="px-5 py-3.5 bg-[#1d222b] border-b border-[#C7A45D]/40 flex items-center justify-between text-white shrink-0">
+                    <div className="flex items-center gap-2.5 overflow-hidden">
+                      <div className="w-8 h-8 rounded-full bg-[#C7A45D] text-[#252B35] flex items-center justify-center font-bold text-xs shrink-0">
+                        SS
+                      </div>
+                      <div className="overflow-hidden">
+                        <h4 className="font-serif text-sm font-medium text-[#EDE3D3] truncate">
+                          {isTe ? activeReel.titleTe : activeReel.title}
+                        </h4>
+                        <span className="text-[0.62rem] text-[#A98260] tracking-wider uppercase font-semibold">
+                          {activeReel.label} · @srisanainteriors
+                        </span>
+                      </div>
+                    </div>
 
-              {/* Seamless Video Player (Plays Instantly) */}
-              <div className="relative bg-black flex items-center justify-center overflow-hidden aspect-[9/16] max-h-[68vh]">
-                <video
-                  key={activeReel.id}
-                  src={activeReel.videoSrc}
-                  controls
-                  autoPlay
-                  playsInline
-                  poster={activeReel.thumbnail}
-                  className="w-full h-full object-contain"
-                />
-              </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveReel(null)}
+                      className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C7A45D] hover:text-[#252B35] text-white flex items-center justify-center text-sm font-bold transition-colors cursor-pointer shrink-0 ml-3"
+                      aria-label="Close modal"
+                    >
+                      ✕
+                    </button>
+                  </div>
 
-              {/* Modal Footer with External Direct Link to Instagram */}
-              <div className="p-4 bg-[#1d222b] border-t border-white/10 flex items-center justify-between gap-3 text-xs shrink-0">
-                <div className="text-left overflow-hidden">
-                  <span className="text-[#EDE3D3]/70 text-[0.7rem] block truncate">
-                    {activeReel.subtitle}
-                  </span>
-                  <span className="text-[0.62rem] text-[#A98260] font-mono">
-                    ID: {activeReel.reelId}
-                  </span>
-                </div>
-                <a
-                  href={activeReel.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C7A45D] text-[#252B35] hover:bg-white text-[0.7rem] font-bold uppercase tracking-wider rounded-2xs transition-colors shrink-0 shadow-md cursor-pointer"
-                >
-                  <span>Open Instagram Reel</span>
-                  <span>↗</span>
-                </a>
-              </div>
+                  {/* Video Player Container */}
+                  <div className="relative bg-black flex items-center justify-center overflow-hidden aspect-[9/16] max-h-[66vh]">
+                    <video
+                      ref={videoRef}
+                      key={activeReel.id}
+                      src={activeReel.videoSrc}
+                      controls
+                      autoPlay
+                      muted={isMuted}
+                      playsInline
+                      poster={activeReel.thumbnail}
+                      className="w-full h-full object-contain"
+                    />
 
-            </motion.div>
-          </div>
+                    {/* Unmute/Sound Quick Toggle Floating Button */}
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      className="absolute bottom-4 right-4 z-20 px-3 py-1.5 bg-black/75 hover:bg-[#C7A45D] hover:text-[#252B35] text-white text-xs font-bold rounded-full border border-white/20 backdrop-blur-md flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <span>{isMuted ? '🔇 Tap to Unmute' : '🔊 Sound On'}</span>
+                    </button>
+                  </div>
+
+                  {/* Modal Footer with External Direct Link to Instagram */}
+                  <div className="p-4 bg-[#1d222b] border-t border-white/10 flex items-center justify-between gap-3 text-xs shrink-0">
+                    <div className="text-left overflow-hidden">
+                      <span className="text-[#EDE3D3]/80 text-[0.7rem] block truncate font-medium">
+                        {activeReel.subtitle}
+                      </span>
+                      <span className="text-[0.62rem] text-[#A98260] font-mono">
+                        Reel ID: {activeReel.reelId}
+                      </span>
+                    </div>
+                    <a
+                      href={activeReel.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#C7A45D] text-[#252B35] hover:bg-white text-[0.68rem] font-bold uppercase tracking-wider rounded-2xs transition-colors shrink-0 shadow-md cursor-pointer"
+                    >
+                      <span>Open Instagram</span>
+                      <span>↗</span>
+                    </a>
+                  </div>
+
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }
