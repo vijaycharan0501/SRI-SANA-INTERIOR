@@ -90,16 +90,16 @@ export default function BeforeAfterSlider({
       className={`relative w-full ${aspectRatio} overflow-hidden rounded-xs border-2 border-[#D8CFBF] bg-[#252B35] shadow-xl select-none cursor-ew-resize focus:outline-none focus:ring-2 focus:ring-[#C7A45D]`}
       style={{ touchAction: 'none' }}
     >
-      {/* ── BASE IMAGE (BEFORE) ── */}
+      {/* ── BASE IMAGE (AFTER - ON THE RIGHT) ── */}
       <img
-        src={beforeImage}
-        alt={beforeAlt}
+        src={afterImage}
+        alt={afterAlt}
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         loading="lazy"
         draggable={false}
       />
 
-      {/* ── OVERLAY IMAGE (AFTER - CLIPPED) ── */}
+      {/* ── OVERLAY IMAGE (BEFORE - ON THE LEFT, CLIPPED) ── */}
       <div
         className="absolute inset-0 overflow-hidden pointer-events-none"
         style={{
@@ -108,24 +108,24 @@ export default function BeforeAfterSlider({
         }}
       >
         <img
-          src={afterImage}
-          alt={afterAlt}
+          src={beforeImage}
+          alt={beforeAlt}
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
           loading="lazy"
           draggable={false}
         />
       </div>
 
-      {/* ── BEFORE & AFTER LABELS ── */}
-      {/* Before Label (Visible on right/raw side) */}
-      <div className="absolute top-3.5 right-3.5 pointer-events-none z-10">
+      {/* ── BEFORE & AFTER LABELS (BEFORE ON LEFT, AFTER ON RIGHT) ── */}
+      {/* Before Label (Top-Left) */}
+      <div className="absolute top-3.5 left-3.5 pointer-events-none z-10">
         <span className="px-3 py-1 bg-[#252B35]/85 text-[#EDE3D3] border border-white/20 text-[0.62rem] font-bold tracking-[0.18em] uppercase rounded-2xs shadow-md backdrop-blur-xs">
           {beforeLabel}
         </span>
       </div>
 
-      {/* After Label (Visible on left/finished side) */}
-      <div className="absolute top-3.5 left-3.5 pointer-events-none z-10">
+      {/* After Label (Top-Right) */}
+      <div className="absolute top-3.5 right-3.5 pointer-events-none z-10">
         <span className="px-3 py-1 bg-[#263C36]/90 text-[#EDE3D3] border border-[#C7A45D]/60 text-[0.62rem] font-bold tracking-[0.18em] uppercase rounded-2xs shadow-md backdrop-blur-xs">
           {afterLabel}
         </span>
