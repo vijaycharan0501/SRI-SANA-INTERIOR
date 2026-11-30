@@ -37,53 +37,35 @@ export default function AboutSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-20 items-center">
 
-          {/* ── LEFT: PREMIUM INTERIOR PHOTOGRAPHY SPLIT ── */}
+          {/* ── LEFT: SRI SANA MODULAR INTERIOR SHOWCASE (MAIN IMAGE) ── */}
           <div className="lg:col-span-6 relative">
             <div className="relative">
-              {/* Primary High-Resolution Living Interior Photograph */}
+              {/* Primary High-Resolution Modular Collection Showcase Poster */}
               <motion.div
-                className="overflow-hidden bg-[#DED4C5] relative shadow-xl rounded-xs border border-[#D8CFBF]"
+                className="overflow-hidden bg-[#FAF7F2] relative shadow-xl rounded-xs border-2 border-[#C7A45D]/60 group"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
               >
                 <img
-                  src="/images/projects/living-rooms/luxury-living-room-tv-unit-arch.jpg"
-                  alt="SRI SANA Completed Living Room & Media Lounge Interior"
-                  className="w-full h-[460px] sm:h-[520px] object-cover transition-transform duration-700 hover:scale-103"
+                  src="/images/about/sri-sana-modular-interior-showcase.jpg"
+                  alt="SRI SANA Modular Kitchen Collection, Wardrobe Design & TV Unit Showcase - Hyderabad"
+                  className="w-full h-auto max-h-[580px] object-contain mx-auto transition-transform duration-700 group-hover:scale-[1.01]"
                   loading="lazy"
                 />
-                <div className="absolute top-4 left-4 bg-[#252B35]/90 text-white text-[0.62rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#C7A45D]/50 font-medium">
-                  Completed Interior Execution
+                <div className="absolute top-4 left-4 bg-[#252B35]/90 text-white text-[0.62rem] tracking-[0.18em] uppercase px-3 py-1 border border-[#C7A45D]/50 font-medium backdrop-blur-xs">
+                  Official Modular Collection
                 </div>
               </motion.div>
 
-              {/* Offset Studio Experience Photograph */}
-              <motion.div
-                className="hidden sm:block absolute -bottom-8 -right-6 w-56 lg:w-64 overflow-hidden border-4 border-[#EDE3D3] shadow-2xl bg-[#DED4C5] rounded-xs"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-              >
-                <img
-                  src="/images/projects/commercial/sri-sana-design-studio-consultation.jpg"
-                  alt="SRI SANA Studio Atelier & Experience Center in Pragathi Nagar"
-                  className="w-full h-40 object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute bottom-2 left-2 bg-[#252B35]/90 text-white text-[0.55rem] tracking-wider uppercase px-2 py-0.5 border border-[#C7A45D]/50 font-medium">
-                  Studio Atelier · Pragathi Nagar
-                </div>
-              </motion.div>
-
-              {/* Architectural Gold Accent Line */}
+              {/* Architectural Gold Accent Corner */}
               <div className="absolute -top-3 -left-3 w-14 h-14 border-t-2 border-l-2 border-[#C7A45D] pointer-events-none" />
+              <div className="absolute -bottom-3 -right-3 w-14 h-14 border-b-2 border-r-2 border-[#C7A45D] pointer-events-none" />
             </div>
 
             {/* Studio Location & Credibility Caption */}
-            <div className="mt-6 flex items-center gap-3 text-[0.68rem] tracking-[0.2em] uppercase text-[#A98260] font-semibold">
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-[0.68rem] tracking-[0.2em] uppercase text-[#A98260] font-semibold">
               <span>Studio: Pragathi Nagar, Bachupally</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#C7A45D]" />
               <span>Hyderabad 500090</span>
