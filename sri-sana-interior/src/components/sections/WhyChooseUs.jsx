@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { GOOGLE_REVIEWS, BRAND } from '@constants/brand';
 import { useApp } from '@context/AppContext';
 
@@ -7,56 +7,45 @@ export default function WhyChooseUs() {
   const { language } = useApp();
   const isTe = language === 'te';
 
-  const [activeTab, setActiveTab] = useState('All');
-  const [currentPage, setCurrentPage] = useState(0);
-
-  const reviewsPerPage = 3;
-  const filteredReviews = activeTab === 'All'
-    ? GOOGLE_REVIEWS
-    : GOOGLE_REVIEWS.filter(r => r.projectType.toLowerCase().includes(activeTab.toLowerCase()));
-
-  const totalPages = Math.ceil(filteredReviews.length / reviewsPerPage);
-  const currentReviews = filteredReviews.slice(currentPage * reviewsPerPage, (currentPage + 1) * reviewsPerPage);
-
-  const handleTabChange = (tab) => {
-    setActiveTab(tab);
-    setCurrentPage(0);
-  };
+  // Display top 3 genuine, verified reviews
+  const displayedReviews = GOOGLE_REVIEWS.slice(0, 3);
 
   return (
-    <section className="bg-white section-padding border-b border-[#E8E2D7]" aria-labelledby="client-perspectives-heading">
+    <section
+      id="reviews"
+      className="bg-white section-padding border-b border-[#D8CFBF]"
+      aria-labelledby="reviews-heading"
+    >
       <div className="container-luxury">
-        
-        {/* ── SECTION HEADER ── */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-4">
+
+        {/* ── SECTION HEADER & GOOGLE RATING BADGE ── */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-16">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3 mb-3">
               <span className="w-8 h-px bg-[#C7A45D]" />
-              <span className="eyebrow text-[#A98260]">
-                CLIENT PERSPECTIVES · HYDERABAD
+              <span className="text-[0.68rem] tracking-[0.2em] uppercase font-bold text-[#A98260]">
+                {isTe ? 'నిజమైన కస్టమర్ అభిప్రాయాలు' : 'AUTHENTIC CLIENT FEEDBACK · HYDERABAD'}
               </span>
             </div>
-            
+
             <h2
-              id="client-perspectives-heading"
-              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#252B35] leading-tight mb-4"
+              id="reviews-heading"
+              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#252B35] leading-tight"
               style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
             >
-              {isTe ? 'మా క్లయింట్ల వాస్తవ అనుభవాలు' : 'Client Perspectives'}
+              {isTe ? 'కస్టమర్ సమీక్షలు' : 'Customer Reviews'}
             </h2>
 
-            <p className="text-sm sm:text-base text-[#5C5549] leading-relaxed font-normal max-w-2xl">
+            <p className="text-sm sm:text-base text-[#5C5549] mt-3 leading-relaxed font-normal">
               {isTe
-                ? 'ప్రతి స్థలానికీ ఒక కథ ఉంటుంది. శ్రీ సానా ఇంటీరియర్స్‌ను నమ్మి తమ కలల గృహాలను సాకారం చేసుకున్న గృహ యజమానుల వాస్తవ అనుభవాలను తెలుసుకోండి.'
-                : 'Every space tells a story. Discover the experiences of homeowners who trusted SRI SANA Interiors to shape their dream spaces.'
-              }
+                ? 'శ్రీ సానా మోడ్యులర్ ఇంటీరియర్స్‌ను నమ్మి తమ ఇళ్ల కోసం నాణ్యమైన పనులను పూర్తి చేసుకున్న హైదరాబాద్ క్లయింట్ల వాస్తవ అనుభవాలు.'
+                : 'Genuine experiences from homeowners and business clients in Hyderabad who partnered with SRI SANA Interiors for custom 3D design and turnkey execution.'}
             </p>
           </div>
 
           {/* ── VERIFIED GOOGLE RATING BADGE ── */}
-          <div className="bg-[#FAF7F2] border border-[#E8E2D7] p-5 sm:p-6 shrink-0 flex items-center gap-5 shadow-xs rounded-xs">
-            {/* Google G Symbol */}
-            <div className="w-12 h-12 rounded-full bg-white border border-[#E8E2D7] flex items-center justify-center shadow-xs shrink-0">
+          <div className="bg-[#FAF7F2] border border-[#D8CFBF] p-5 sm:p-6 shrink-0 flex items-center gap-5 shadow-xs rounded-xs">
+            <div className="w-12 h-12 rounded-full bg-white border border-[#D8CFBF] flex items-center justify-center shadow-xs shrink-0">
               <svg className="w-6 h-6" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"/>
                 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.36 7.35 24 12 24z"/>
@@ -66,163 +55,86 @@ export default function WhyChooseUs() {
             </div>
 
             <div>
-              <div className="flex items-center gap-1.5 mb-1">
+              <div className="flex items-center gap-2 mb-1">
                 <span className="font-serif text-2xl font-bold text-[#252B35] leading-none">4.8</span>
-                <div className="flex text-[#C7A45D] text-sm">
-                  {'★★★★★'}
-                </div>
+                <span className="text-[#C7A45D] text-sm">★★★★★</span>
               </div>
               <p className="text-[0.72rem] uppercase tracking-wider text-[#5C5549] font-medium">
                 Verified on Google Maps
               </p>
               <a
-                href={BRAND.googleMapsUrl}
+                href={BRAND.googleMapsUrl || 'https://maps.app.goo.gl/ce7r3TPCAcC73XvQ8'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-[#252B35] hover:text-[#A98260] font-semibold underline underline-offset-2 flex items-center gap-1 mt-0.5"
+                className="text-xs text-[#252B35] hover:text-[#A98260] font-bold underline underline-offset-4 flex items-center gap-1 mt-1 transition-colors"
               >
-                <span>Read 102 Reviews</span>
+                <span>View All 102 Google Reviews</span>
                 <span className="text-[0.65rem]">↗</span>
               </a>
             </div>
           </div>
-
         </div>
 
-        {/* ── FILTER TABS ── */}
-        <div className="flex items-center justify-between border-b border-[#E8E2D7] pb-4 mb-10 overflow-x-auto">
-          <div className="flex items-center gap-2 min-w-max">
-            {['All', 'Home Interior', 'Woodwork', 'Commercial'].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => handleTabChange(tab)}
-                className={`text-xs uppercase tracking-widest px-4 py-2 transition-all duration-200 border rounded-xs ${
-                  activeTab === tab
-                    ? 'bg-[#252B35] text-[#C7A45D] border-[#252B35] font-semibold'
-                    : 'bg-transparent text-[#786957] border-[#E8E2D7] hover:border-[#C7A45D] hover:text-[#252B35]'
-                }`}
-              >
-                {tab === 'All' ? 'All Verified Reviews' : tab}
-              </button>
-            ))}
-          </div>
+        {/* ── SIMPLIFIED HIGH-QUALITY REVIEW CARDS ── */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-10">
+          {displayedReviews.map((rev, idx) => (
+            <motion.div
+              key={rev.id || idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="bg-[#FAF7F2] p-6 sm:p-8 rounded-xs border border-[#D8CFBF] flex flex-col justify-between hover:border-[#A98260] transition-colors"
+            >
+              <div>
+                {/* Star Rating & Category Badge */}
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="text-[#C7A45D] text-sm tracking-wider">
+                    {'★'.repeat(rev.rating || 5)}
+                  </div>
+                  <span className="text-[0.6rem] font-bold uppercase tracking-wider px-2 py-0.5 bg-white border border-[#D8CFBF] text-[#A98260] rounded-2xs">
+                    {rev.projectType}
+                  </span>
+                </div>
 
+                {/* Highlight */}
+                {rev.highlight && (
+                  <h4 className="font-serif text-base font-semibold text-[#252B35] mb-3 leading-snug">
+                    "{rev.highlight}"
+                  </h4>
+                )}
+
+                {/* Review Quote */}
+                <p className="text-xs text-[#5C5549] leading-relaxed font-normal mb-6 italic">
+                  "{rev.text}"
+                </p>
+              </div>
+
+              {/* Author & Verification Footer */}
+              <div className="pt-4 border-t border-[#D8CFBF]/60 flex items-center justify-between text-xs">
+                <div>
+                  <p className="font-bold text-[#252B35] capitalize">{rev.author}</p>
+                  <p className="text-[0.68rem] text-[#A98260]">{rev.date || 'Verified Review'}</p>
+                </div>
+                <span className="text-[0.65rem] text-[#263C36] font-semibold bg-[#263C36]/10 px-2 py-0.5 rounded-2xs">
+                  ✓ Verified Google Review
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* ── VIEW ALL LINK ── */}
+        <div className="text-center pt-2">
           <a
-            href={BRAND.googleMapsUrl}
+            href={BRAND.googleMapsUrl || 'https://maps.app.goo.gl/ce7r3TPCAcC73XvQ8'}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold uppercase tracking-wider text-[#A98260] hover:text-[#252B35] transition-colors hidden md:inline-flex items-center gap-1.5"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#252B35] hover:text-[#A98260] transition-colors pb-1 border-b-2 border-[#C7A45D]"
           >
-            <span>View Google Profile</span>
-            <span>↗</span>
+            <span>Read All Verified Customer Feedback on Google Maps</span>
+            <span className="text-xs">↗</span>
           </a>
-        </div>
-
-        {/* ── GENUINE GOOGLE REVIEWS GRID ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          <AnimatePresence>
-            {currentReviews.map((rev, idx) => (
-              <motion.div
-                key={rev.id}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="bg-[#FAF7F2] border border-[#E8E2D7] p-7 sm:p-8 flex flex-col justify-between hover:border-[#C7A45D] hover:shadow-lg transition-all duration-300 relative group rounded-xs"
-              >
-                <div>
-                  {/* Top Bar: Stars + Google Badge */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-1">
-                      <div className="flex text-[#C7A45D] text-sm tracking-widest">
-                        {'★'.repeat(rev.rating)}
-                      </div>
-                      <span className="text-xs font-semibold text-[#252B35] ml-1">5.0</span>
-                    </div>
-
-                    <span className="text-[0.65rem] tracking-wider uppercase text-[#786957] font-medium bg-white px-2.5 py-1 border border-[#E8E2D7]">
-                      {rev.date}
-                    </span>
-                  </div>
-
-                  {/* Highlight pill */}
-                  <div className="mb-4">
-                    <span className="text-[0.68rem] tracking-[0.14em] uppercase font-semibold text-[#252B35] bg-[#C7A45D]/15 border border-[#C7A45D]/30 px-2.5 py-1 inline-block">
-                      {rev.highlight}
-                    </span>
-                  </div>
-
-                  {/* Customer Quote text (Word-for-word from Google Maps) */}
-                  <blockquote className="text-sm text-[#5C5549] leading-relaxed mb-6 font-normal">
-                    "{rev.text}"
-                  </blockquote>
-                </div>
-
-                {/* Reviewer Attribution Signature */}
-                <div className="pt-5 border-t border-[#E8E2D7] flex items-center justify-between mt-auto">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#252B35] text-white flex items-center justify-center font-serif text-sm font-semibold uppercase">
-                      {rev.author.charAt(0)}
-                    </div>
-                    <div>
-                      <h4 className="font-serif text-sm font-semibold text-[#252B35]">
-                        {rev.author}
-                      </h4>
-                      <p className="text-[0.68rem] uppercase tracking-wider text-[#A98260] font-medium">
-                        {rev.projectType}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Google Maps link tag */}
-                  <a
-                    href={BRAND.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-[#786957] group-hover:text-[#A98260] transition-colors"
-                    title="View review on Google Maps"
-                    aria-label="View on Google Maps"
-                  >
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                    </svg>
-                  </a>
-                </div>
-
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-
-        {/* ── PAGINATION & FOOTER ATTRIBUTION ── */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-[#E8E2D7]">
-          <div className="flex items-center gap-2">
-            {Array.from({ length: totalPages }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrentPage(i)}
-                className={`h-2 transition-all duration-300 rounded-full ${
-                  currentPage === i ? 'w-8 bg-[#C7A45D]' : 'w-2 bg-[#E8E2D7] hover:bg-[#C7A45D]/50'
-                }`}
-                aria-label={`Go to review page ${i + 1}`}
-              />
-            ))}
-            <span className="text-xs text-[#786957] ml-2">
-              Showing {filteredReviews.length} of 102 verified reviews
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a
-              href={BRAND.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline text-xs"
-            >
-              <span>{isTe ? 'అన్ని గూగుల్ సమీక్షలను చూడండి' : 'Read All 102 Google Reviews'}</span>
-              <span className="text-xs">↗</span>
-            </a>
-          </div>
         </div>
 
       </div>

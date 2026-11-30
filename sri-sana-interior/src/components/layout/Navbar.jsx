@@ -63,27 +63,30 @@ export default function Navbar() {
 
   const isLight = !scrolled && pathname === '/';
 
-  const navLinks = [
-    { label: t('nav.home'),         path: '/' },
-    { label: t('nav.about'),        path: '/about' },
-    { label: t('nav.services'),     path: '/services' },
-    { label: t('nav.projects'),     path: '/projects' },
-    { label: isTe ? 'డిజైన్ నుండి వాస్తవికత' : 'Design to Reality', path: '/design-to-reality' },
-    { label: t('nav.process'),      path: '/process' },
-    { label: t('nav.testimonials'), path: '/testimonials' },
-    { label: t('nav.blog'),         path: '/blog' },
-    { label: t('nav.contact'),      path: '/contact' },
+  // Master homepage navigation items (Exact 6 items requested)
+  const navItems = [
+    { label: isTe ? 'హోమ్' : 'Home', path: '/', isHash: false },
+    { label: isTe ? 'సేవలు' : 'Services', path: '/services', isHash: false },
+    { label: isTe ? 'మా ప్రక్రియ' : 'Our Process', path: '#design-journey', isHash: true },
+    { label: isTe ? 'సంప్రదించండి' : 'Contact', path: '/contact', isHash: false },
+    { label: isTe ? 'ప్రాజెక్టులు' : 'Projects', path: '/projects', isHash: false },
+    { label: isTe ? 'సెట్టింగ్‌లు' : 'Settings', path: '/admin', isHash: false },
   ];
 
-  // Desktop visible nav links (concise set to avoid horizontal cramping)
-  const desktopNavLinks = [
-    { label: t('nav.about'),        path: '/about' },
-    { label: t('nav.services'),     path: '/services' },
-    { label: t('nav.projects'),     path: '/projects' },
-    { label: isTe ? 'డిజైన్ టు రియాలిటీ' : 'Design to Reality', path: '/design-to-reality' },
-    { label: t('nav.process'),      path: '/process' },
-    { label: t('nav.contact'),      path: '/contact' },
-  ];
+  const handleNavClick = (e, item) => {
+    closeMenu();
+    if (item.isHash) {
+      e.preventDefault();
+      if (pathname === '/') {
+        const el = document.querySelector(item.path);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      }
+      navigate('/' + item.path);
+    }
+  };
 
   return (
     <>
@@ -157,43 +160,68 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* ── DESKTOP NAV ── */}
+          {/* ── DESKTOP NAV (6 EXACT ITEMS: Home, Services, Our Process, Contact, Projects, Settings) ── */}
           <nav aria-label="Primary navigation" className="hidden lg:block">
             <ul className="flex items-center gap-7">
-              {desktopNavLinks.map(link => (
-                <li key={link.path}>
-                  <NavLink
-                    to={link.path}
-                    className={({ isActive }) =>
-                      `relative py-1 text-[0.72rem] font-semibold tracking-[0.08em] uppercase group transition-colors duration-300 ${
-                        isActive
-                          ? 'text-[#C7A45D]'
-                          : isLight || isServicesPage
-                          ? 'text-white/90 hover:text-[#C7A45D]'
-                          : 'text-[#252B35] hover:text-[#C7A45D]'
-                      }`
-                    }
-                    style={{
-                      textShadow: isLight ? '0 2px 8px rgba(0,0,0,0.85)' : 'none',
-                    }}
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <span>{link.label}</span>
-                        {isActive ? (
-                          <motion.span
-                            layoutId="activeNavIndicator"
-                            className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#C7A45D]"
-                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                          />
-                        ) : (
-                          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#C7A45D]/70 transition-all duration-300 group-hover:w-full" />
-                        )}
-                      </>
-                    )}
-                  </NavLink>
-                </li>
-              ))}
+              {navItems.map((item) => {
+                if (item.isHash) {
+                  return (
+                    <li key={item.path}>
+                      <a
+                        href={item.path}
+                        onClick={(e) => handleNavClick(e, item)}
+                        className={`relative py-1 text-[0.72rem] font-semibold tracking-[0.08em] uppercase group transition-colors duration-300 cursor-pointer ${
+                          isLight || isServicesPage
+                            ? 'text-white/90 hover:text-[#C7A45D]'
+                            : 'text-[#252B35] hover:text-[#C7A45D]'
+                        }`}
+                        style={{
+                          textShadow: isLight ? '0 2px 8px rgba(0,0,0,0.85)' : 'none',
+                        }}
+                      >
+                        <span>{item.label}</span>
+                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#C7A45D]/70 transition-all duration-300 group-hover:w-full" />
+                      </a>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={item.path}>
+                    <NavLink
+                      to={item.path}
+                      onClick={(e) => handleNavClick(e, item)}
+                      className={({ isActive }) =>
+                        `relative py-1 text-[0.72rem] font-semibold tracking-[0.08em] uppercase group transition-colors duration-300 ${
+                          isActive
+                            ? 'text-[#C7A45D]'
+                            : isLight || isServicesPage
+                            ? 'text-white/90 hover:text-[#C7A45D]'
+                            : 'text-[#252B35] hover:text-[#C7A45D]'
+                        }`
+                      }
+                      style={{
+                        textShadow: isLight ? '0 2px 8px rgba(0,0,0,0.85)' : 'none',
+                      }}
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <span>{item.label}</span>
+                          {isActive ? (
+                            <motion.span
+                              layoutId="activeNavIndicator"
+                              className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#C7A45D]"
+                              transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                            />
+                          ) : (
+                            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#C7A45D]/70 transition-all duration-300 group-hover:w-full" />
+                          )}
+                        </>
+                      )}
+                    </NavLink>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -335,32 +363,44 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Nav list */}
+            {/* Nav list (6 Exact Items: Home, Services, Our Process, Contact, Projects, Settings) */}
             <motion.nav variants={listVariants} className="my-5">
               <ul className="space-y-4">
-                {navLinks.map(link => (
-                  <motion.li key={link.path} variants={itemVariants}>
-                    <NavLink
-                      to={link.path}
-                      onClick={closeMenu}
-                      className={({ isActive }) =>
-                        `flex items-center justify-between font-serif text-xl sm:text-2xl font-light tracking-wide transition-colors py-1 ${
-                          isActive ? 'text-[#00D2FF] font-medium' : 'text-[#F5F1E9] hover:text-[#C2A477]'
-                        }`
-                      }
-                      style={{ fontFamily: "'Playfair Display', serif" }}
-                    >
-                      {({ isActive }) => (
-                        <>
-                          <span>{link.label}</span>
-                          {isActive ? (
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#00D2FF] shadow-[0_0_8px_#00D2FF]" />
-                          ) : (
-                            <span className="text-white/30 text-xs">→</span>
-                          )}
-                        </>
-                      )}
-                    </NavLink>
+                {navItems.map((item) => (
+                  <motion.li key={item.path} variants={itemVariants}>
+                    {item.isHash ? (
+                      <a
+                        href={item.path}
+                        onClick={(e) => handleNavClick(e, item)}
+                        className="flex items-center justify-between font-serif text-xl sm:text-2xl font-light tracking-wide transition-colors py-1 text-[#EDE3D3] hover:text-[#C7A45D]"
+                        style={{ fontFamily: "'Playfair Display', serif" }}
+                      >
+                        <span>{item.label}</span>
+                        <span className="text-[#C7A45D] text-xs">→</span>
+                      </a>
+                    ) : (
+                      <NavLink
+                        to={item.path}
+                        onClick={(e) => handleNavClick(e, item)}
+                        className={({ isActive }) =>
+                          `flex items-center justify-between font-serif text-xl sm:text-2xl font-light tracking-wide transition-colors py-1 ${
+                            isActive ? 'text-[#C7A45D] font-medium' : 'text-[#EDE3D3] hover:text-[#C7A45D]'
+                          }`
+                        }
+                        style={{ fontFamily: "'Playfair Display', serif" }}
+                      >
+                        {({ isActive }) => (
+                          <>
+                            <span>{item.label}</span>
+                            {isActive ? (
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A45D] shadow-[0_0_8px_#C7A45D]" />
+                            ) : (
+                              <span className="text-white/30 text-xs">→</span>
+                            )}
+                          </>
+                        )}
+                      </NavLink>
+                    )}
                   </motion.li>
                 ))}
               </ul>
