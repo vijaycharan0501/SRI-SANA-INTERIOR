@@ -2,7 +2,7 @@ import React from 'react';
 import HeroSection from '@components/sections/HeroSection';
 import AboutSection from '@components/sections/AboutSection';
 import ProjectsSection from '@components/sections/ProjectsSection';
-import ServicesSection from '@components/sections/ServicesSection';
+import InstagramReelsSection from '@components/sections/InstagramReelsSection';
 import DesignJourneySection from '@components/sections/DesignJourneySection';
 import WhyChooseUs from '@components/sections/WhyChooseUs';
 import LocationSection from '@components/sections/LocationSection';
@@ -20,8 +20,8 @@ export default function Home() {
       {/* 3. Featured Interior Design Projects (Digital Showroom) */}
       <ProjectsSection />
 
-      {/* 4. Provided Services (7 Verified Disciplines) */}
-      <ServicesSection />
+      {/* 4. Behind The Designs — Watch Our Latest Creations (Instagram Reels Showcase) */}
+      <InstagramReelsSection />
 
       {/* 5. The SRI SANA Design Journey (New Interactive 6-Stage Roadmap) */}
       <DesignJourneySection />
