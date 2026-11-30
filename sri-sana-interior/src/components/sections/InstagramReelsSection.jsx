@@ -12,6 +12,7 @@ export const INSTAGRAM_REELS = [
     titleTe: 'టర్న్‌కీ మోడ్యులర్ ఇంటీరియర్ ఆర్కిటెక్చర్',
     subtitle: 'Full home transformation & spatial execution',
     url: 'https://www.instagram.com/reel/DeJYTVHxO-1/',
+    thumbnail: '/images/reels/reel-01-thumbnail.jpg',
   },
   {
     id: 'reel-02',
@@ -21,6 +22,7 @@ export const INSTAGRAM_REELS = [
     titleTe: 'లగ్జరీ మోడ్యులర్ కిచెన్ వాక్‌త్రూ',
     subtitle: 'Precision joinery, acrylic finishes & custom storage',
     url: 'https://www.instagram.com/reel/DegTcVzAMkP/',
+    thumbnail: '/images/reels/reel-02-thumbnail.jpg',
   },
   {
     id: 'reel-03',
@@ -30,6 +32,7 @@ export const INSTAGRAM_REELS = [
     titleTe: 'కస్టమ్ లివింగ్ రూమ్ & స్పేషియల్ ట్రాన్స్‌ఫర్మేషన్',
     subtitle: 'Architectural fluted paneling & ambient cove lighting',
     url: 'https://www.instagram.com/reel/DdlYGADAOQi/',
+    thumbnail: '/images/reels/reel-03-thumbnail.jpg',
   },
 ];
 
@@ -113,22 +116,24 @@ export default function InstagramReelsSection() {
               onClick={() => setActiveReel(reel)}
             >
               {/* 9:16 Portrait Aspect Ratio Container */}
-              <div className="relative aspect-[9/16] overflow-hidden rounded-xs border-2 border-[#D8CFBF] bg-gradient-to-b from-[#1F262F] via-[#252B35] to-[#171C22] shadow-xl transition-all duration-300 group-hover:border-[#C7A45D] group-hover:shadow-[0_18px_40px_rgba(199,164,93,0.25)] flex flex-col justify-between p-5 sm:p-6">
+              <div className="relative aspect-[9/16] overflow-hidden rounded-xs border-2 border-[#D8CFBF] bg-[#252B35] shadow-xl transition-all duration-300 group-hover:border-[#C7A45D] group-hover:shadow-[0_18px_40px_rgba(199,164,93,0.3)] flex flex-col justify-between p-5 sm:p-6">
 
-                {/* Subtle Architectural Grid Texture Inside Card */}
-                <div
-                  className="absolute inset-0 opacity-[0.06] pointer-events-none"
-                  style={{
-                    backgroundImage: 'linear-gradient(#C7A45D 1px, transparent 1px), linear-gradient(to right, #C7A45D 1px, transparent 1px)',
-                    backgroundSize: '28px 28px',
-                  }}
+                {/* ── ACTUAL HIGH-RESOLUTION REEL VIDEO THUMBNAIL ── */}
+                <img
+                  src={reel.thumbnail}
+                  alt={reel.title}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                  loading="lazy"
                 />
 
+                {/* ── CINEMATIC LUXURY GRADIENT OVERLAY ── */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#161a20] via-[#161a20]/45 to-black/35 transition-opacity duration-300 group-hover:opacity-90" />
+
                 {/* Gold Accent Corner Lines */}
-                <div className="absolute top-2.5 left-2.5 w-6 h-6 border-t-2 border-l-2 border-[#C7A45D]/60 pointer-events-none group-hover:border-[#C7A45D] transition-colors" />
-                <div className="absolute top-2.5 right-2.5 w-6 h-6 border-t-2 border-r-2 border-[#C7A45D]/60 pointer-events-none group-hover:border-[#C7A45D] transition-colors" />
-                <div className="absolute bottom-2.5 left-2.5 w-6 h-6 border-b-2 border-l-2 border-[#C7A45D]/60 pointer-events-none group-hover:border-[#C7A45D] transition-colors" />
-                <div className="absolute bottom-2.5 right-2.5 w-6 h-6 border-b-2 border-r-2 border-[#C7A45D]/60 pointer-events-none group-hover:border-[#C7A45D] transition-colors" />
+                <div className="absolute top-2.5 left-2.5 w-6 h-6 border-t-2 border-l-2 border-[#C7A45D]/60 pointer-events-none group-hover:border-[#C7A45D] transition-colors z-10" />
+                <div className="absolute top-2.5 right-2.5 w-6 h-6 border-t-2 border-r-2 border-[#C7A45D]/60 pointer-events-none group-hover:border-[#C7A45D] transition-colors z-10" />
+                <div className="absolute bottom-2.5 left-2.5 w-6 h-6 border-b-2 border-l-2 border-[#C7A45D]/60 pointer-events-none group-hover:border-[#C7A45D] transition-colors z-10" />
+                <div className="absolute bottom-2.5 right-2.5 w-6 h-6 border-b-2 border-r-2 border-[#C7A45D]/60 pointer-events-none group-hover:border-[#C7A45D] transition-colors z-10" />
 
                 {/* Top Card Bar: Instagram Monogram & Reel Milestone */}
                 <div className="relative z-10 flex items-center justify-between text-white">
