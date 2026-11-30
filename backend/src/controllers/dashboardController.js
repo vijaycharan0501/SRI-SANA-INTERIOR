@@ -38,18 +38,20 @@ export async function getDashboardAnalytics(req, res) {
         ]);
       } catch (e) {
         projectsCount = 4;
-        inquiriesCount = 12;
-        newInquiriesCount = 3;
+        inquiriesCount = 0;
+        newInquiriesCount = 0;
         testimonialsCount = 4;
         articlesCount = 3;
+        recentInquiries = [];
       }
     } else {
       // Memory fallback if MongoDB offline
       projectsCount = 4;
-      inquiriesCount = 12;
-      newInquiriesCount = 3;
+      inquiriesCount = 0;
+      newInquiriesCount = 0;
       testimonialsCount = 4;
       articlesCount = 3;
+      recentInquiries = [];
     }
 
     res.json({
@@ -57,8 +59,8 @@ export async function getDashboardAnalytics(req, res) {
       data: {
         summary: {
           totalProjects: projectsCount || 4,
-          totalInquiries: inquiriesCount || 12,
-          newInquiries: newInquiriesCount || 3,
+          totalInquiries: inquiriesCount,
+          newInquiries: newInquiriesCount,
           totalTestimonials: testimonialsCount || 4,
           totalArticles: articlesCount || 3,
           totalServices: servicesCount,

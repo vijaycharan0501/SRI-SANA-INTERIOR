@@ -1,50 +1,8 @@
 import mongoose from 'mongoose';
 import { Inquiry } from '../models/Inquiry.js';
 
-let inMemoryInquiries = [
-  {
-    _id: 'inq-sample-01',
-    name: 'K. Rajesh Varma',
-    phone: '+91 98490 12345',
-    email: 'rajesh.varma@example.com',
-    service: 'Turnkey Luxury Villa Interior',
-    projectType: 'Turnkey Luxury Villa Interior',
-    projectLocation: 'Jubilee Hills, Hyderabad',
-    propertyType: '4 BHK Independent Villa',
-    area: '4,200 sq.ft.',
-    status: 'new',
-    adminNotes: 'Requested 3D walkthrough for living lounge and modular kitchen.',
-    createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
-  },
-  {
-    _id: 'inq-sample-02',
-    name: 'Dr. Sunita Reddy',
-    phone: '+91 97012 34567',
-    email: 'sunita.reddy@example.com',
-    service: 'Luxury Modular Kitchen & Joinery',
-    projectType: 'Luxury Modular Kitchen & Joinery',
-    projectLocation: 'Financial District, Gachibowli',
-    propertyType: '3 BHK High-rise Luxury Apartment',
-    area: '2,650 sq.ft.',
-    status: 'contacted',
-    adminNotes: 'Sample finishes sent via WhatsApp. Follow-up scheduled.',
-    createdAt: new Date(Date.now() - 3600000 * 18).toISOString(),
-  },
-  {
-    _id: 'inq-sample-03',
-    name: 'Anand Kumar Choudhary',
-    phone: '+91 91234 56789',
-    email: 'anand.choudhary@example.com',
-    service: 'Living Area & False Ceiling Architecture',
-    projectType: 'Living Area & False Ceiling Architecture',
-    projectLocation: 'Pragathi Nagar, Hyderabad',
-    propertyType: 'Villa Renovation',
-    area: '3,100 sq.ft.',
-    status: 'converted',
-    adminNotes: 'Design proposal finalized. Execution starts next Monday.',
-    createdAt: new Date(Date.now() - 3600000 * 48).toISOString(),
-  },
-];
+// In-memory inquiries store (cleared of all trial inquiries; real customer consultations appear here)
+let inMemoryInquiries = [];
 
 export async function getInquiries(req, res) {
   try {

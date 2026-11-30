@@ -214,6 +214,33 @@ export default function AdminDashboard() {
     }
   };
 
+  // Handle Delete Inquiry
+  const handleDeleteInquiry = async (inqId) => {
+    if (!window.confirm('Are you sure you want to delete this customer inquiry?')) return;
+    try {
+      await api.deleteInquiry(inqId);
+      setInquiries((prev) => prev.filter((item) => item._id !== inqId));
+      showNotice('Inquiry removed successfully.');
+    } catch (err) {
+      setInquiries((prev) => prev.filter((item) => item._id !== inqId));
+      showNotice('Inquiry removed.');
+    }
+  };
+
+  // Handle Clear All Inquiries
+  const handleClearAllInquiries = async () => {
+    if (!window.confirm('Are you sure you want to remove all existing inquiries?')) return;
+    try {
+      for (const inq of inquiries) {
+        await api.deleteInquiry(inq._id);
+      }
+    } catch (e) {
+      // ignore
+    }
+    setInquiries([]);
+    showNotice('All inquiries cleared.');
+  };
+
   // Handle D2R Project Update
   const handleUpdateD2RField = (projectId, stageKey, field, value) => {
     setD2rProjects((prev) =>
@@ -785,7 +812,7 @@ export default function AdminDashboard() {
             {/* 6. CUSTOMER INQUIRIES & 10-STAGE WORKFLOW */}
             {activeTab === 'inquiries' && (
               <div className="space-y-6">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between flex-wrap gap-3">
                   <div>
                     <h3 className="font-serif text-xl font-bold text-[#242424] mb-1">
                       6. Customer Consultation Inquiries & Workflow Stages
@@ -794,12 +821,29 @@ export default function AdminDashboard() {
                       Manage inquiries across all 10 stages: Inquiry → Discussion → Site Visit → 3D Design → Approval → Handover.
                     </p>
                   </div>
+                  {inquiries.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleClearAllInquiries}
+                      className="text-[0.7rem] px-3.5 py-2 bg-red-50 text-red-700 hover:bg-red-100 border border-red-300 font-semibold transition-colors uppercase tracking-wider rounded-2xs"
+                    >
+                      Clear All Inquiries
+                    </button>
+                  )}
                 </div>
 
                 <div className="space-y-4">
                   {inquiries.length === 0 ? (
-                    <div className="p-8 text-center bg-[#FAF7F2] border border-[#E8E0D6] text-xs text-[#6B6B6B]">
-                      No inquiries currently pending. New inquiries will appear here in real-time.
+                    <div className="p-10 text-center bg-[#FAF7F2] border border-[#E8E0D6] rounded-xs space-y-2">
+                      <div className="w-12 h-12 rounded-full bg-[#E8E0D6] text-[#A8894F] flex items-center justify-center mx-auto text-xl">
+                        ✉️
+                      </div>
+                      <h4 className="font-serif text-base font-bold text-[#242424]">
+                        No Inquiries Currently Pending
+                      </h4>
+                      <p className="text-xs text-[#6B6B6B] max-w-md mx-auto">
+                        All previous trial inquiries have been removed. New customer consultations submitted from the website or WhatsApp will appear here automatically in real time.
+                      </p>
                     </div>
                   ) : (
                     inquiries.map((inq) => (
@@ -838,10 +882,18 @@ export default function AdminDashboard() {
                               href={`https://wa.me/${inq.phone ? inq.phone.replace(/[^0-9]/g, '') : ''}`}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[0.7rem] px-3.5 py-2 bg-green-700 text-white font-medium hover:bg-green-800 transition-colors uppercase tracking-wider"
+                              className="text-[0.7rem] px-3.5 py-2 bg-green-700 text-white font-medium hover:bg-green-800 transition-colors uppercase tracking-wider rounded-2xs"
                             >
                               WhatsApp Lead
                             </a>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteInquiry(inq._id)}
+                              className="text-[0.7rem] px-3 py-2 bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 font-medium transition-colors uppercase tracking-wider rounded-2xs"
+                              title="Delete inquiry"
+                            >
+                              Delete
+                            </button>
                           </div>
                         </div>
 
