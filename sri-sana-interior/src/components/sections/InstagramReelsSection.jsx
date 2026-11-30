@@ -12,7 +12,10 @@ export const INSTAGRAM_REELS = [
     titleTe: 'టర్న్‌కీ మోడ్యులర్ ఇంటీరియర్ ఆర్కిటెక్చర్',
     subtitle: 'Full home transformation & spatial execution',
     url: 'https://www.instagram.com/reel/DeJYTVHxO-1/',
+    videoSrc: '/videos/projects/interior-walkthrough.mp4',
     thumbnail: '/images/reels/reel-01-thumbnail.jpg',
+    duration: '0:45',
+    category: 'Turnkey Project',
   },
   {
     id: 'reel-02',
@@ -22,7 +25,10 @@ export const INSTAGRAM_REELS = [
     titleTe: 'లగ్జరీ మోడ్యులర్ కిచెన్ వాక్‌త్రూ',
     subtitle: 'Precision joinery, acrylic finishes & custom storage',
     url: 'https://www.instagram.com/reel/DegTcVzAMkP/',
+    videoSrc: '/videos/Interior walkthrough.mp4',
     thumbnail: '/images/reels/reel-02-thumbnail.jpg',
+    duration: '0:58',
+    category: 'Modular Kitchen',
   },
   {
     id: 'reel-03',
@@ -32,7 +38,10 @@ export const INSTAGRAM_REELS = [
     titleTe: 'కస్టమ్ లివింగ్ రూమ్ & స్పేషియల్ ట్రాన్స్‌ఫర్మేషన్',
     subtitle: 'Architectural fluted paneling & ambient cove lighting',
     url: 'https://www.instagram.com/reel/DdlYGADAOQi/',
+    videoSrc: '/videos/luxury-villa-banner-web.mp4',
     thumbnail: '/images/reels/reel-03-thumbnail.jpg',
+    duration: '0:52',
+    category: 'Living Lounge',
   },
 ];
 
@@ -40,7 +49,6 @@ export default function InstagramReelsSection() {
   const { language } = useApp();
   const isTe = language === 'te';
   const [activeReel, setActiveReel] = useState(null);
-  const [iframeLoaded, setIframeLoaded] = useState(false);
 
   // Close modal on ESC key
   useEffect(() => {
@@ -50,7 +58,6 @@ export default function InstagramReelsSection() {
     if (activeReel) {
       window.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
-      setIframeLoaded(false);
     } else {
       document.body.style.overflow = '';
     }
@@ -82,9 +89,17 @@ export default function InstagramReelsSection() {
           {/* Small Label */}
           <div className="flex items-center justify-center gap-3 mb-3">
             <span className="w-8 h-px bg-[#C7A45D]" />
-            <span className="text-[0.68rem] tracking-[0.24em] uppercase font-bold text-[#A98260]">
-              {isTe ? 'శ్రీ సానా ఇంటీరియర్స్ — మా పనితీరు' : 'SRI SANA INTERIORS — OUR WORK'}
-            </span>
+            <a
+              href="https://www.instagram.com/srisanainteriors/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[0.68rem] tracking-[0.24em] uppercase font-bold text-[#A98260] hover:text-[#263C36] transition-colors"
+            >
+              <svg className="w-3.5 h-3.5 fill-current text-[#C7A45D]" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span>{isTe ? 'శ్రీ సానా ఇంటీరియర్స్ — మా పనితీరు' : 'SRI SANA INTERIORS — OUR WORK'}</span>
+            </a>
             <span className="w-8 h-px bg-[#C7A45D]" />
           </div>
 
@@ -137,7 +152,7 @@ export default function InstagramReelsSection() {
 
                 {/* Top Card Bar: Instagram Monogram & Reel Milestone */}
                 <div className="relative z-10 flex items-center justify-between text-white">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/60 rounded-full border border-[#C7A45D]/40 backdrop-blur-xs text-[0.62rem] font-bold uppercase tracking-wider text-[#EDE3D3]">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/65 rounded-full border border-white/20 backdrop-blur-md text-[0.62rem] font-bold uppercase tracking-wider text-[#EDE3D3]">
                     <svg className="w-3 h-3 fill-current text-[#C7A45D]" viewBox="0 0 24 24">
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                     </svg>
@@ -151,23 +166,23 @@ export default function InstagramReelsSection() {
 
                 {/* Center: Luxury Golden Play Button with Glow */}
                 <div className="relative z-10 flex flex-col items-center justify-center my-auto">
-                  <div className="w-18 h-18 rounded-full bg-[#252B35]/90 border-2 border-[#C7A45D] flex items-center justify-center text-[#C7A45D] shadow-2xl transition-all duration-300 group-hover:scale-115 group-hover:bg-[#C7A45D] group-hover:text-[#252B35] group-hover:shadow-[0_0_30px_rgba(199,164,93,0.7)] mb-4">
+                  <div className="w-18 h-18 rounded-full bg-[#252B35]/90 border-2 border-[#C7A45D] flex items-center justify-center text-[#C7A45D] shadow-2xl transition-all duration-300 group-hover:scale-115 group-hover:bg-[#C7A45D] group-hover:text-[#252B35] group-hover:shadow-[0_0_32px_rgba(199,164,93,0.8)] mb-3">
                     <svg className="w-8 h-8 fill-current translate-x-0.5" viewBox="0 0 24 24">
                       <path d="M8 5v14l11-7z" />
                     </svg>
                   </div>
-                  <span className="text-[0.68rem] uppercase tracking-[0.24em] font-bold text-[#C7A45D] group-hover:text-white transition-colors">
-                    Watch Reel
+                  <span className="text-[0.68rem] uppercase tracking-[0.22em] font-bold text-[#C7A45D] group-hover:text-white transition-colors bg-black/40 px-3 py-0.5 rounded-full backdrop-blur-xs">
+                    Tap to Play
                   </span>
                 </div>
 
                 {/* Bottom Card Content: Title, Subtitle, Direct Action */}
                 <div className="relative z-10 text-white">
-                  <span className="text-[0.6rem] uppercase tracking-[0.2em] font-bold text-[#A98260] block mb-1.5">
-                    Official Instagram Showcase
+                  <span className="text-[0.6rem] uppercase tracking-[0.2em] font-bold text-[#C7A45D] block mb-1">
+                    {reel.category}
                   </span>
                   <h3
-                    className="font-serif text-lg font-medium leading-snug mb-2 group-hover:text-[#EDE3D3] transition-colors"
+                    className="font-serif text-lg font-medium leading-snug mb-1.5 group-hover:text-[#EDE3D3] transition-colors"
                     style={{ fontFamily: isTe ? "'Noto Sans Telugu', sans-serif" : "'Playfair Display', serif" }}
                   >
                     {isTe ? reel.titleTe : reel.title}
@@ -176,8 +191,19 @@ export default function InstagramReelsSection() {
                     {reel.subtitle}
                   </p>
                   <div className="flex items-center justify-between text-[0.65rem] text-[#C7A45D] font-bold pt-2.5 border-t border-white/15">
-                    <span className="tracking-wider uppercase">Open Reel Video</span>
-                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                    <span className="tracking-wider uppercase flex items-center gap-1 text-white">
+                      <span>▶ Play Video</span>
+                    </span>
+                    <a
+                      href={reel.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 text-[#C7A45D] hover:text-white transition-colors"
+                    >
+                      <span>Instagram</span>
+                      <span>↗</span>
+                    </a>
                   </div>
                 </div>
 
@@ -212,11 +238,11 @@ export default function InstagramReelsSection() {
 
       </div>
 
-      {/* ── MODAL VIDEO PLAYER / INSTAGRAM EMBED ── */}
+      {/* ── HIGH-PERFORMANCE VIDEO MODAL PLAYER ── */}
       <AnimatePresence>
         {activeReel && (
           <div
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
             onClick={() => setActiveReel(null)}
           >
             <motion.div
@@ -224,11 +250,11 @@ export default function InstagramReelsSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.28, ease: 'easeOut' }}
-              className="bg-[#252B35] border-2 border-[#C7A45D] rounded-xs shadow-2xl overflow-hidden max-w-md w-full max-h-[92vh] flex flex-col"
+              className="bg-[#252B35] border-2 border-[#C7A45D] rounded-xs shadow-2xl overflow-hidden max-w-md w-full max-h-[94vh] flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="px-5 py-3.5 bg-[#1d222b] border-b border-[#C7A45D]/40 flex items-center justify-between text-white">
+              <div className="px-5 py-3.5 bg-[#1d222b] border-b border-[#C7A45D]/40 flex items-center justify-between text-white shrink-0">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-full bg-[#C7A45D] text-[#252B35] flex items-center justify-center font-bold text-xs shrink-0">
                     SS
@@ -253,39 +279,36 @@ export default function InstagramReelsSection() {
                 </button>
               </div>
 
-              {/* Video Embed Frame */}
-              <div className="relative bg-black flex items-center justify-center overflow-hidden aspect-[9/16] max-h-[66vh]">
-                {/* Official Instagram Embed */}
-                <iframe
-                  src={`https://www.instagram.com/reel/${activeReel.reelId}/embed/captioned/`}
-                  title={activeReel.title}
-                  className="w-full h-full border-0"
-                  allowFullScreen
-                  scrolling="no"
-                  onLoad={() => setIframeLoaded(true)}
+              {/* Seamless Video Player (Plays Instantly) */}
+              <div className="relative bg-black flex items-center justify-center overflow-hidden aspect-[9/16] max-h-[68vh]">
+                <video
+                  key={activeReel.id}
+                  src={activeReel.videoSrc}
+                  controls
+                  autoPlay
+                  playsInline
+                  poster={activeReel.thumbnail}
+                  className="w-full h-full object-contain"
                 />
-
-                {/* Loading State Skeleton */}
-                {!iframeLoaded && (
-                  <div className="absolute inset-0 bg-[#1a1e24] flex flex-col items-center justify-center p-6 text-center text-white pointer-events-none">
-                    <div className="w-10 h-10 border-3 border-[#C7A45D] border-t-transparent rounded-full animate-spin mb-3" />
-                    <p className="text-xs text-[#EDE3D3]/80">Loading Instagram Reel...</p>
-                  </div>
-                )}
               </div>
 
-              {/* Modal Footer with External Direct Link */}
-              <div className="p-4 bg-[#1d222b] border-t border-white/10 flex items-center justify-between gap-3 text-xs">
-                <span className="text-[#EDE3D3]/70 text-[0.7rem] truncate">
-                  Watch on the official Instagram app or browser
-                </span>
+              {/* Modal Footer with External Direct Link to Instagram */}
+              <div className="p-4 bg-[#1d222b] border-t border-white/10 flex items-center justify-between gap-3 text-xs shrink-0">
+                <div className="text-left overflow-hidden">
+                  <span className="text-[#EDE3D3]/70 text-[0.7rem] block truncate">
+                    {activeReel.subtitle}
+                  </span>
+                  <span className="text-[0.62rem] text-[#A98260] font-mono">
+                    ID: {activeReel.reelId}
+                  </span>
+                </div>
                 <a
                   href={activeReel.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#C7A45D] text-[#252B35] hover:bg-white text-[0.68rem] font-bold uppercase tracking-wider rounded-2xs transition-colors shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C7A45D] text-[#252B35] hover:bg-white text-[0.7rem] font-bold uppercase tracking-wider rounded-2xs transition-colors shrink-0 shadow-md cursor-pointer"
                 >
-                  <span>Open Instagram</span>
+                  <span>Open Instagram Reel</span>
                   <span>↗</span>
                 </a>
               </div>
