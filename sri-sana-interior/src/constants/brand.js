@@ -148,7 +148,7 @@ export const FEATURED_PROJECTS = [
     title: 'Contemporary Modular Kitchen Studio',
     category: 'Modular Kitchen',
     location: 'Bachupally, Hyderabad',
-    image: '/images/projects/kitchens/sri-sana-modular-kitchen-atelier.jpg',
+    image: '/images/projects/kitchens/luxury-modular-kitchen-island.jpg',
     size: 'small',
   },
   {
@@ -384,7 +384,7 @@ export const ALL_PROJECTS = [
     clientBrief: 'An ergonomic, heat and moisture resistant modular kitchen designed for multi-generational Indian culinary preparations with clean modern aesthetics.',
     materialsUsed: ['High-Gloss Acrylic Shutters', 'Stain-Resistant Engineered Quartz', 'Under-Cabinet Profile Lights', 'Tandem Drawers with Cutlery Organizers'],
     images: [
-      '/images/projects/kitchens/sri-sana-modular-kitchen-atelier.jpg',
+      '/images/projects/kitchens/luxury-modular-kitchen-island.jpg',
       '/images/projects/commercial/sri-sana-studio-atelier-showcase.jpg',
       '/images/projects/commercial/built-in-display-niche-cabinet.jpg',
     ],
@@ -829,7 +829,7 @@ export const PROCESS_STEPS_DETAILED = [
     ],
     desc: 'Approved work is carried out by skilled craftsmen, including carpentry, granite installations, electrical lighting, and architectural finishing.',
     descTe: 'ఆమోదించబడిన పనిని నైపుణ్యం కలిగిన బృందం పూర్తి చేస్తుంది — కార్పెంట్రీ, గ్రానైట్, లైటింగ్ మరియు ఫినిషింగ్.',
-    image: '/images/projects/kitchens/sri-sana-modular-kitchen-atelier.jpg',
+    image: '/images/projects/kitchens/luxury-modular-kitchen-island.jpg',
     imageType: 'Completed Interior Project',
   },
   {
@@ -1002,7 +1002,7 @@ export const DESIGN_TO_REALITY_PROJECTS = [
         badge: 'Stage 3: Completed Interior',
         title: 'Factory-Pressed Modular Joinery Handover',
         desc: 'Actual completed modular kitchen with seamless acrylic finishes, calibrated granite counters, and silent soft-close drawer movements.',
-        image: '/images/projects/kitchens/sri-sana-modular-kitchen-atelier.jpg',
+        image: '/images/projects/kitchens/luxury-modular-kitchen-island.jpg',
         date: 'Project Handover',
       },
     },

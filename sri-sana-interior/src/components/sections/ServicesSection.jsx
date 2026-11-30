@@ -22,7 +22,7 @@ export const PROVIDED_SERVICES = [
     titleTe: 'మాడ్యులర్ కిచెన్‌లు & వార్డ్‌రోబ్‌లు',
     shortDesc: 'Factory-pressed calibrated marine ply, anti-scratch acrylic finishes, tandem drawers, and certified European soft-close joinery.',
     shortDescTe: 'ఫ్యాక్టరీ-ఫినిష్డ్ మెరైన్ ప్లై, యాక్రిలిక్ షట్టర్లు మరియు యూరోపియన్ సాఫ్ట్-క్లోజ్ హార్డ్‌వేర్.',
-    image: '/images/projects/kitchens/sri-sana-modular-kitchen-atelier.jpg',
+    image: '/images/projects/kitchens/luxury-modular-kitchen-island.jpg',
     path: '/services/architectural-design',
     highlight: 'IS 710 Calibrated Joinery',
   },

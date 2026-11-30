@@ -18,7 +18,7 @@ const INTERIOR_SERVICES = [
   {
     title: 'Modular Kitchen & Carpentry',
     desc: 'Precision modular cabinetry, acrylic gloss shutters, soft-close hardware, and bespoke bedroom wardrobe joinery.',
-    image: '/images/projects/kitchens/sri-sana-modular-kitchen-atelier.jpg',
+    image: '/images/projects/kitchens/luxury-modular-kitchen-island.jpg',
     tag: 'Custom Joinery',
   },
   {
