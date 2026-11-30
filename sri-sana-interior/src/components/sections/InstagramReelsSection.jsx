@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '@context/AppContext';
 
 // The exact 3 approved SRI SANA Instagram Reels
-export const INSTAGRAM_REELS = [
+const INSTAGRAM_REELS = [
   {
     id: 'reel-01',
     reelId: 'DeJYTVHxO-1',
