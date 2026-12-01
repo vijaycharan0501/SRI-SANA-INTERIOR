@@ -33,6 +33,8 @@ app.use(
 
 // Production-ready CORS with allowed origins list
 const allowedOrigins = [
+  'https://srisanainteriors.in',
+  'https://www.srisanainteriors.in',
   'https://sri-sana-interior.vercel.app',
   'https://srisanainterior.com',
   'https://www.srisanainterior.com',

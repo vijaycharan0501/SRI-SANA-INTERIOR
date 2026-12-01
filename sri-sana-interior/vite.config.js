@@ -2,11 +2,24 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { writeSitemap } from './scripts/generate-sitemap.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
+function sitemapPlugin() {
+  return {
+    name: 'sri-sana-sitemap-generator',
+    buildStart() {
+      writeSitemap([path.resolve(__dirname, 'public')])
+    },
+    configureServer() {
+      writeSitemap([path.resolve(__dirname, 'public')])
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), sitemapPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

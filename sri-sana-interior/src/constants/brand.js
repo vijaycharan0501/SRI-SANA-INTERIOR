@@ -7,6 +7,7 @@
 export const BRAND = {
   name: 'SRI SANA Interiors',
   fullName: 'SRI SANA Interiors',
+  website: 'https://srisanainteriors.in',
   tagline: 'Designing Dreams',
   taglineTelugu: 'డిజైనింగ్ డ్రీమ్స్ — కలలను సాకారం చేస్తున్నాం',
   logo: '/images/logo/sri-sana-logo.jpg',

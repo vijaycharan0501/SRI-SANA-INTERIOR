@@ -3,10 +3,11 @@ import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingWhatsApp from '@components/ui/FloatingWhatsApp';
-import { useScrollToTop } from '@hooks/index';
+import { useScrollToTop, usePageSEO } from '@hooks/index';
 
 export default function Layout({ children }) {
   useScrollToTop();
+  usePageSEO();
   const { pathname } = useLocation();
   const isServices = pathname === '/services';
 

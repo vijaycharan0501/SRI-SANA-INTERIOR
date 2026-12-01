@@ -48,3 +48,4 @@ export function useInView(options = {}) {
 }
 
 export { useTranslation } from './useTranslation';
+export { usePageSEO } from './usePageSEO';
