@@ -7,7 +7,7 @@ const DEFAULT_IMAGE = `${SITE_URL}/images/about/sri-sana-modular-interior-showca
 
 const ROUTE_SEO = {
   '/': {
-    title: 'SRI SANA Interiors | Designing Dreams | Luxury Interior Architecture, Hyderabad',
+    title: 'SRI SANA Interiors | Modular Interior Designers Hyderabad',
     description:
       'SRI SANA Interiors — Premier luxury interior architecture studio located at GSR Pride, 1st Floor, Pragathi Nagar, Near Bajaj Electronics, Bachupally, Hyderabad – 500090. Designing Dreams with bespoke residential and commercial spaces.',
   },
